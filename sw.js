@@ -1,4 +1,4 @@
-const CACHE = 'travel-maker-v1';
+const CACHE = 'travel-maker-v7';
 const ASSETS = ['./', 'index.html', 'app.js', 'app.css', 'kit.css', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 self.addEventListener('install', (event) => {
     event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(ASSETS)).then(() => self.skipWaiting()));
