@@ -53,12 +53,15 @@ html[dir=rtl] .phone select{padding-right:8px;padding-left:26px}
 .done p{margin:0 0 12px}
 .contact{margin:18px 0 0;padding:16px 0 0;border-top:1px solid var(--hair)}
 .contact h3{font:inherit;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);margin:0 0 10px;text-align:center}
-.contact .links{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.contact .links{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .social .links{grid-template-columns:repeat(3,1fr);gap:6px}
-.social a{padding:0 6px;font-size:12px;min-height:46px}
+.social a{padding:0 8px;font-size:12px;min-height:56px;gap:7px}
 .social a .nm b{font-size:12px}
-.contact a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 10px;border:1px solid var(--navy);border-radius:12px;background:#fff;color:var(--navy);text-decoration:none;font-size:13.5px;font-weight:600}
-.contact a svg{width:17px;height:17px;flex:none;fill:currentColor}
+.social a svg{width:16px;height:16px;padding:6px;border-radius:10px}
+.contact a{display:flex;align-items:center;justify-content:center;gap:9px;min-height:58px;padding:0 12px;border:1px solid rgba(27,53,64,.07);border-radius:15px;background:#fff;color:var(--navy);text-decoration:none;font-size:13.5px;font-weight:600;box-shadow:0 2px 10px rgba(27,53,64,.07);transition:transform .12s ease,box-shadow .12s ease}
+.contact a:hover{box-shadow:0 4px 14px rgba(27,53,64,.10)}
+.contact a:active{transform:scale(.982);box-shadow:0 1px 4px rgba(27,53,64,.10)}
+.contact a svg{width:18px;height:18px;flex:none;padding:7px;box-sizing:content-box;border-radius:11px;background:rgba(241,119,36,.13);fill:var(--orange)}
 .contact .nm{display:flex;flex-direction:column;align-items:center;line-height:1.25}
 .contact .nm b{font-weight:600;font-size:13.5px}
 .contact .nm em{font-style:normal;font-weight:400;font-size:11.5px;color:var(--ink2);direction:ltr;unicode-bidi:embed;white-space:nowrap}
@@ -174,7 +177,6 @@ footer{margin:22px 0 0;color:var(--ink2);font-size:12px;line-height:1.6;border-t
     <h2 id="doneTitle" hidden>تم استلام طلبك</h2>
     <div class="refbox"><span id="refLabel">رقم الطلب</span><b id="refCode">TM-0000</b></div>
     <p id="doneLine"></p>
-    <a class="btn ghost" id="waBtn" href="#" target="_blank" rel="noopener" style="display:block;text-align:center;line-height:50px;text-decoration:none">واتساب</a>
     <p class="hint" id="doneHint"></p>
 
     <div class="contact" id="contact">
@@ -203,7 +205,11 @@ footer{margin:22px 0 0;color:var(--ink2);font-size:12px;line-height:1.6;border-t
   var T = {
     ar: {
       title: 'احجز مع Travel Maker',
-      sub: 'إقامة مختارة بعناية — نظافة ومراجعة قبل كل وصول، وأمان ووضوح من أول رسالة.',
+      subs: {
+        apartment: 'أماكن مختارة بعناية، بنظفها ونراجعها قبل كل وصول. أمان ووضوح ومن غير مفاجآت.',
+        transport: 'مواصلات موثوقة بسعر واضح وسائق محترف. محجوزة ومؤكدة قبل ما تسافر.',
+        venue: 'أماكن للمجموعات وأعياد الميلاد والمناسبات، بنرتبها من الأول للآخر. مسؤول واحد معاك من الحجز ليوم المناسبة.'
+      },
       tabs: { apartment: 'إقامة', transport: 'المواصلات', venue: 'الفعاليات' },
       headings: {
         apartment: 'طلب إقامة',
@@ -254,7 +260,11 @@ footer{margin:22px 0 0;color:var(--ink2);font-size:12px;line-height:1.6;border-t
     },
     en: {
       title: 'Book with Travel Maker',
-      sub: 'Handpicked stays, cleaned and checked before every arrival. Safe, clear, and no surprises.',
+      subs: {
+        apartment: 'Handpicked stays, cleaned and checked before every arrival. Safe, clear, and no surprises.',
+        transport: 'Reliable transport at a clear price, with a professional driver. Booked and confirmed before you travel.',
+        venue: 'Venues for groups, birthdays and occasions, arranged end to end. One contact with you from booking to the day.'
+      },
       tabs: { apartment: 'Accommodation', transport: 'Transportation', venue: 'Venues' },
       headings: {
         apartment: 'Accommodation request',
@@ -425,7 +435,7 @@ footer{margin:22px 0 0;color:var(--ink2);font-size:12px;line-height:1.6;border-t
     document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
     $('langBtn').textContent = lang === 'ar' ? 'EN' : 'عربي';
     $('h1').textContent = t.headings[tab];
-    $('sub').textContent = t.sub;
+    $('sub').textContent = t.subs[tab];
     document.title = t.title + ' · ' + t.tabs[tab];
 
     $('tabApartment').textContent = t.tabs.apartment;
@@ -458,7 +468,6 @@ footer{margin:22px 0 0;color:var(--ink2);font-size:12px;line-height:1.6;border-t
     $('refLabel').textContent = t.refLabel;
     $('doneLine').textContent = t.doneLine;
     $('doneHint').textContent = t.doneHint;
-    $('waBtn').textContent = t.waBtn;
     $('contactTitle').textContent = t.contactTitle;
     $('socialTitle').textContent = t.socialTitle;
     if (!$('done').hidden) { $('h1').textContent = t.doneTitle; $('sub').textContent = ''; }
@@ -678,18 +687,15 @@ footer{margin:22px 0 0;color:var(--ink2);font-size:12px;line-height:1.6;border-t
     $('err').textContent = '';
 
     var b = out.booking;
-    var waUrl = waMessage(b);
-    var opened = window.open(waUrl, '_blank');
 
     $('refCode').textContent = b.reference;
-    $('waBtn').href = waUrl;
     $('form').hidden = true;
     $('tabs').hidden = true;
     $('social').hidden = true;
     $('h1').textContent = t.doneTitle;
     $('sub').textContent = '';
     $('doneTitle').hidden = true;
-    $('doneHint').textContent = opened ? '' : t.doneHint;
+    $('doneHint').textContent = '';
     $('done').hidden = false;
     window.scrollTo(0, 0);
 
