@@ -1,13 +1,23 @@
-/* Travel Maker — footer wording fix.
+/* Travel Maker - small runtime patch for the old single-page app.
  *
- * The app bundle (app.js) still tells visitors their details go to the team
- * "on WhatsApp only". They are actually saved in the Travel Maker bookings
- * system, and the team follows up on WhatsApp. This swaps that one sentence
- * for the corrected one, in every language the form offers, as soon as the
- * footer renders. When the bundle is rebuilt with the new wording, this file
- * finds nothing to change and does nothing.
+ * Two jobs, both of them workarounds for the bundle (app.js is 1.4 MB and the
+ * GitHub web upload cannot commit it):
+ *
+ * 1. Footer wording. The bundle still tells visitors their details go to the
+ *    team "on WhatsApp only". They are saved in the Travel Maker bookings
+ *    system, and the team follows up on WhatsApp. This swaps that one sentence
+ *    in every language the form offers as soon as it renders.
+ *
+ * 2. Home page cards. The old app catches clicks on the Accommodation,
+ *    Transportation and Events cards and opens its retired chat flow inside the
+ *    single-page app. The real form pages now live at /apartment, /transport and
+ *    /venue, each opening on its own tab, so those clicks are sent there as a
+ *    normal page load. Nothing about the cards themselves changes.
+ *
+ * When the bundle is rebuilt without the old chat flow, this file does nothing.
  */
 (function () {
+  /* ---- 1. footer wording ---- */
   var PAIRS = [
     [
       'Price and availability are confirmed before any payment. Your details go to the Travel Maker team on WhatsApp only.',
@@ -62,6 +72,36 @@
       characterData: true
     });
   }
+
+  /* ---- 2. home page cards -> the form pages ---- */
+  var FORM_PATHS = { '/apartment': '/apartment/', '/transport': '/transport/', '/venue': '/venue/' };
+
+  function formDestination(href) {
+    if (!href) return null;
+    var path;
+    try {
+      path = new URL(href, location.href).pathname;
+    } catch (e) {
+      return null;
+    }
+    path = path.replace(/\/+$/, '').toLowerCase();
+    return FORM_PATHS[path] || null;
+  }
+
+  function routeCards(event) {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    var node = event.target;
+    while (node && node.nodeType === 3) node = node.parentNode;
+    var link = node && node.closest ? node.closest('a[href]') : null;
+    if (!link) return;
+    var destination = formDestination(link.getAttribute('href'));
+    if (!destination) return;
+    event.preventDefault();
+    event.stopPropagation();
+    location.assign(destination);
+  }
+
+  document.addEventListener('click', routeCards, true);
 
   start();
 })();
