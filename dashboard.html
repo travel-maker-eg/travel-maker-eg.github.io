@@ -77,6 +77,10 @@ footer{border-top:1px solid var(--hairline);margin:36px 0 0;padding:14px 0 0;col
 .ovrow .l2{margin-top:4px;font-size:12.5px;color:var(--ink2);display:flex;gap:8px;flex-wrap:wrap}
 .ovrow .badge{font-size:11px;padding:2px 8px;border-radius:999px;background:#f2eee8;color:var(--ink2);font-weight:600}
 .ovempty{font-size:13px;color:var(--ink2);margin:0 0 6px}
+.ovsub{margin:0 0 4px;padding-inline-start:2px}
+.ovsub h3{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink2);margin:0 0 8px;display:flex;align-items:center;gap:7px}
+.ovsub h3 .cnt{background:#f4f0ea;color:var(--ink2);border-radius:999px;padding:1px 8px;font-size:11px;font-weight:700;letter-spacing:0}
+html[lang="ar"] .ovsub h3{flex-direction:row-reverse;justify-content:flex-end}
 html[lang="ar"] #overviewView h2{flex-direction:row-reverse;justify-content:flex-end}
 html[lang="ar"] #overviewView .ovempty{text-align:right}
 html[lang="ar"] #ovMoney>div{direction:rtl}
@@ -113,7 +117,7 @@ html[lang="ar"] #ovMoney>div{direction:rtl}
       </div>
     </div>
 <div class="tabs" id="tabs"><button class="tabbtn" type="button" data-view="overview" aria-selected="true" id="tabOverview">Overview</button><button class="tabbtn" type="button" data-view="list" aria-selected="false" id="tabList">Bookings</button><button class="langbtn" type="button" id="langBtn" aria-label="Language">AR</button></div>
-<div id="overviewView"><div id="ovMoney" class="note" style="margin-top:14px"></div><div class="ov" id="ovToday"></div><div class="ov" id="ovTomorrow"></div><div class="ov" id="ovStayover"></div><div class="ov" id="ovDepart"></div><div class="ov" id="ovNew"></div></div>
+<div id="overviewView"><div id="ovMoney" class="note" style="margin-top:14px"></div><div class="ov" id="ovToday"></div><div class="ov" id="ovTomorrow"></div><div class="ov" id="ovStayover"></div><div class="ov" id="ovNew"></div></div>
 <div id="listView" hidden><div class="filters" id="filters"></div>
     <div class="note" id="cpPanel" hidden>
       <b style="display:block;margin:0 0 10px">Change your password</b>
@@ -159,7 +163,7 @@ html[lang="ar"] #ovMoney>div{direction:rtl}
 
   <footer>
     Bookings come from the Travel Maker booking form and are saved in the Travel Maker bookings Google Sheet. Status, team note and price save straight to the sheet.<br>
-    <span style="font-size:11.5px;opacity:.75">Build 2026-12-15 23:18</span>
+    <span style="font-size:11.5px;opacity:.75">Build 2026-12-15 23:22</span>
   </footer>
 </div>
 <script>
@@ -373,10 +377,10 @@ var TXT = {
   en: {
     overview: 'Overview', list: 'Bookings',
     today: 'Today', tomorrow: 'Tomorrow', needAction: 'Reservations need actions',
-    emptyToday: 'Nothing arriving today.',
-    emptyTomorrow: 'Nothing arriving tomorrow.',
+    arrival: 'Arrival', departure: 'Departure',
+    emptyArrToday: 'No arrivals today.', emptyDepToday: 'No departures today.',
+    emptyArrTomorrow: 'No arrivals tomorrow.', emptyDepTomorrow: 'No departures tomorrow.',
     stayover: 'Stay over', emptyStay: 'No guests staying over.',
-    depart: 'Departures today', emptyDepart: 'No guests leaving today.',
     emptyNew: 'No new requests waiting.',
     moneyTitle: 'Money', moneyNote: 'cancelled bookings left out',
     revenue: 'Total revenue', payment: 'Total payment', outstanding: 'Outstanding',
@@ -385,10 +389,10 @@ var TXT = {
   ar: {
     overview: 'نظرة عامة', list: 'الحجوزات',
     today: 'اليوم', tomorrow: 'بكرة', needAction: 'حجوزات محتاجة إجراء',
-    emptyToday: 'مفيش وصول النهاردة.',
-    emptyTomorrow: 'مفيش وصول بكرة.',
+    arrival: 'وصول', departure: 'مغادرة',
+    emptyArrToday: 'مفيش وصول النهاردة.', emptyDepToday: 'مفيش مغادرة النهاردة.',
+    emptyArrTomorrow: 'مفيش وصول بكرة.', emptyDepTomorrow: 'مفيش مغادرة بكرة.',
     stayover: 'مقيم حالياً', emptyStay: 'مفيش ضيوف مقيمين حاليًا.',
-    depart: 'مغادرة اليوم', emptyDepart: 'مفيش مغادرة النهاردة.',
     emptyNew: 'مفيش طلبات جديدة مستنية.',
     moneyTitle: 'الفلوس', moneyNote: 'الحجوزات الملغية مش محسوبة',
     revenue: 'إجمالي الإيراد', payment: 'إجمالي المدفوع', outstanding: 'المتبقي',
@@ -447,6 +451,16 @@ function ovRow(r) {
     '<span>·</span><span>' + esc(ovDates(r)) + '</span></span>' +
     '</button>';
 }
+function ovGroup(id, title, subs) {
+  var total = 0;
+  subs.forEach(function (s) { total += s.list.length; });
+  var html = '<h2>' + esc(title) + '<span class="cnt">' + total + '</span></h2>';
+  html += subs.map(function (s) {
+    return '<div class="ovsub"><h3>' + esc(s.title) + '<span class="cnt">' + s.list.length + '</span></h3>' +
+      (s.list.length ? s.list.map(ovRow).join('') : '<p class="ovempty">' + esc(s.empty) + '</p>') + '</div>';
+  }).join('');
+  $(id).innerHTML = html;
+}
 function ovSection(id, title, list, emptyText) {
   var head = '<h2>' + esc(title) + '<span class="cnt">' + list.length + '</span></h2>';
   var body = list.length
@@ -470,10 +484,16 @@ function moneyTotalsHtml() {
 function paintOverview() {
   var today = dayShift(0), tomorrow = dayShift(1);
   $('ovMoney').innerHTML = moneyTotalsHtml();
-  ovSection('ovToday', t('today'), rows.filter(function (r) { return r.status !== 'Cancelled' && onDay(r, today); }), t('emptyToday'));
-  ovSection('ovTomorrow', t('tomorrow'), rows.filter(function (r) { return r.status !== 'Cancelled' && onDay(r, tomorrow); }), t('emptyTomorrow'));
-  ovSection('ovStayover', t('stayover'), rows.filter(function (r) { return r.status !== 'Cancelled' && stayingOver(r, today); }), t('emptyStay'));
-  ovSection('ovDepart', t('depart'), rows.filter(function (r) { return r.status !== 'Cancelled' && leavingToday(r, today); }), t('emptyDepart'));
+  var live = function (r) { return r.status !== 'Cancelled'; };
+  ovGroup('ovToday', t('today'), [
+    { title: t('arrival'), list: rows.filter(function (r) { return live(r) && onDay(r, today); }), empty: t('emptyArrToday') },
+    { title: t('departure'), list: rows.filter(function (r) { return live(r) && leavingToday(r, today); }), empty: t('emptyDepToday') }
+  ]);
+  ovGroup('ovTomorrow', t('tomorrow'), [
+    { title: t('arrival'), list: rows.filter(function (r) { return live(r) && onDay(r, tomorrow); }), empty: t('emptyArrTomorrow') },
+    { title: t('departure'), list: rows.filter(function (r) { return live(r) && leavingToday(r, tomorrow); }), empty: t('emptyDepTomorrow') }
+  ]);
+  ovSection('ovStayover', t('stayover'), rows.filter(function (r) { return live(r) && stayingOver(r, today); }), t('emptyStay'));
   ovSection('ovNew', t('needAction'), rows.filter(function (r) { return r.status === 'New'; }), t('emptyNew'));
 }
 function paintTabs() {
