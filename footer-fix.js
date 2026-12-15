@@ -12,7 +12,8 @@
  *    Transportation and Events cards and opens its retired chat flow inside the
  *    single-page app. The real form pages now live at /apartment, /transport and
  *    /venue, each opening on its own tab, so those clicks are sent there as a
- *    normal page load. Nothing about the cards themselves changes.
+ *    normal page load, carrying the language the visitor picked on the home page
+ *    (?lang=ar / ?lang=en). Nothing about the cards themselves changes.
  *
  * When the bundle is rebuilt without the old chat flow, this file does nothing.
  */
@@ -76,6 +77,27 @@
   /* ---- 2. home page cards -> the form pages ---- */
   var FORM_PATHS = { '/apartment': '/apartment/', '/transport': '/transport/', '/venue': '/venue/' };
 
+  /* The home page keeps its language in React state only, so read it from the
+     language button ("Language: English" / "اللغة: العربية" and so on). */
+  var LANG_NAMES = [
+    ['العربية', 'ar'],
+    ['English', 'en'],
+    ['Italiano', 'it'],
+    ['Español', 'es'],
+    ['Deutsch', 'de']
+  ];
+
+  function pageLanguage() {
+    var buttons = document.querySelectorAll('button[aria-label]');
+    for (var i = 0; i < buttons.length; i++) {
+      var label = buttons[i].getAttribute('aria-label') || '';
+      for (var j = 0; j < LANG_NAMES.length; j++) {
+        if (label.indexOf(LANG_NAMES[j][0]) >= 0) return LANG_NAMES[j][1];
+      }
+    }
+    return document.documentElement.lang || 'en';
+  }
+
   function formDestination(href) {
     if (!href) return null;
     var path;
@@ -85,7 +107,8 @@
       return null;
     }
     path = path.replace(/\/+$/, '').toLowerCase();
-    return FORM_PATHS[path] || null;
+    if (!FORM_PATHS[path]) return null;
+    return FORM_PATHS[path] + '?lang=' + encodeURIComponent(pageLanguage());
   }
 
   function routeCards(event) {
