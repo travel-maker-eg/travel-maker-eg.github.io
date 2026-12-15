@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<title>Dashboard — Travel Maker</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#1b3540;--ink2:#5c6b73;--hairline:#e8e4df;--accent:#f17724;--sand:#faf7f2;--page:#fff;--warn:#b4552d;--navy:#1b3540}
+html,body{margin:0;background:var(--page);color:var(--ink)}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:14px;line-height:24px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:760px;margin:0 auto;padding:20px 20px 72px}
+@media(min-width:768px){.wrap{padding:36px 36px 80px}}
+.logo{display:block;width:170px;max-width:60%;height:auto;margin:0 0 22px}
+h1{font-weight:600;font-size:26px;line-height:1.2;letter-spacing:-.01em;margin:0 0 6px}
+@media(min-width:768px){h1{font-size:30px}}
+.sub{color:var(--ink2);margin:0 0 20px}
+.login{max-width:340px;margin:24px 0 0}
+label{display:block;font-size:13px;color:var(--ink2);margin:0 0 6px}
+input[type=password],input[type=text],input[type=number]{font-family:inherit;font-size:16px;color:var(--ink);width:100%;padding:12px 14px;border:1px solid #d8d5d6;border-radius:10px;background:#fff}
+input:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.field{margin:0 0 16px}
+.btn{border:1px solid var(--hairline);background:#fff;color:var(--ink);border-radius:999px;padding:9px 16px;font-size:14px;cursor:pointer;font-family:inherit}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.btn.ghost{border-color:transparent;color:var(--ink2);padding:9px 8px}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--hairline);padding:0 0 14px;margin:0 0 6px}
+.filters{display:flex;flex-wrap:wrap;gap:6px}
+.pill{border:1px solid var(--hairline);background:#fff;color:var(--ink2);border-radius:999px;padding:7px 13px;font-size:13px;cursor:pointer;font-family:inherit}
+.pill[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.meta{color:var(--ink2);font-size:13px;margin:12px 0 4px}
+.card{border-top:1px solid var(--hairline);padding:18px 0;cursor:pointer}
+.card:last-child{border-bottom:1px solid var(--hairline)}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.nm{font-weight:600}
+.when{color:var(--ink2);font-size:13px}
+.badge{display:inline-block;font-size:11px;line-height:18px;padding:0 9px;border-radius:999px;background:var(--sand);color:var(--ink2);margin-left:8px;vertical-align:2px;font-weight:600}
+.badge[data-s=Confirmed]{background:var(--navy);color:#fff}
+.badge[data-s=Cancelled]{background:var(--warn);color:#fff}
+.badge[data-s=Tentative]{background:#f6d3bb;color:#8a3d0d}
+.line{margin:6px 0 0;color:var(--ink2)}
+.line b{color:var(--ink);font-weight:600}
+.line .k{color:var(--ink2)}
+.line a{color:var(--ink)}
+.note{background:var(--sand);border-radius:10px;padding:10px 12px;margin:10px 0 0;font-size:13.5px;line-height:1.5;white-space:pre-line}
+.error{display:none;color:var(--warn);font-size:13px;margin:10px 0 0}
+.empty{color:var(--ink2);padding:24px 0}
+.status{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
+.sbtn{border:1px solid var(--hairline);background:#fff;color:var(--ink2);border-radius:999px;padding:6px 12px;font-size:12.5px;cursor:pointer;font-family:inherit}
+.sbtn[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.fb{display:flex;gap:8px;align-items:center;margin:10px 0 0}
+.fb input{font-size:13.5px;padding:9px 11px}
+.saved{font-size:12px;color:var(--ink2);min-width:56px}
+.saved.bad{color:var(--warn)}
+footer{border-top:1px solid var(--hairline);margin:36px 0 0;padding:14px 0 0;color:var(--ink2);font-size:12px;line-height:1.7}
+#sumBody{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+#sumBody>div{padding:0 10px;border-left:1px solid #e6e2e2}
+#sumBody>div:first-child{padding-left:0;border-left:0}
+@media (max-width:560px){#sumBody{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:12px}#sumBody>div:nth-child(3){padding-left:0;border-left:0;padding-top:10px;border-top:1px solid #e6e2e2;grid-column:1 / -1}}
+.tabstrip{border:1px solid var(--hairline);border-radius:10px;padding:10px 12px;margin:12px 0 0;font-size:13px;color:var(--ink2);display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
+.tabstrip b{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <img class="logo" src="tm-dashboard-logo.png" alt="Travel Maker">
+
+  <div id="loginView">
+    <h1>Dashboard</h1>
+    <p class="sub" id="loginSub">Every booking request that came in lands here.</p>
+    <div class="login">
+      <div class="field" id="pwField"><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password"></div>
+      <p style="margin:0" id="goRow"><button class="btn primary" id="go" type="button">Open</button></p>
+      <p class="error" id="loginErr"></p>
+    </div>
+    <div class="note" id="setupPanel" hidden style="max-width:420px">
+      <b style="display:block;margin:0 0 8px">Choose your password</b>
+      <p style="margin:0 0 12px;font-size:13.5px;line-height:1.5">This dashboard has no password yet. Pick one now; only you will know it.</p>
+      <div class="field"><label for="suNew">Password (8 characters or more)</label><input id="suNew" type="password" autocomplete="new-password"></div>
+      <div class="field"><label for="suNew2">Repeat the password</label><input id="suNew2" type="password" autocomplete="new-password"></div>
+      <p style="margin:0"><button class="btn primary" id="suSave" type="button">Save password</button> <span class="saved" id="suMsg"></span></p>
+    </div>
+  </div>
+
+  <div id="dashView" hidden>
+    <h1>Dashboard</h1>
+    <p class="sub" id="counts">Loading…</p>
+    <div class="toolbar">
+      <div class="filters" id="filters"></div>
+      <div style="display:flex;gap:6px">
+        <button class="btn" id="refresh" type="button">Refresh</button>
+        <button class="btn" id="cpBtn" type="button">Change password</button>
+        <button class="btn ghost" id="logout" type="button">Lock</button>
+      </div>
+    </div>
+    <div class="note" id="cpPanel" hidden>
+      <b style="display:block;margin:0 0 10px">Change your password</b>
+      <div class="field"><label for="cpCur">Current password</label><input id="cpCur" type="password" autocomplete="current-password"></div>
+      <div class="field"><label for="cpNew">New password (8 characters or more)</label><input id="cpNew" type="password" autocomplete="new-password"></div>
+      <div class="field"><label for="cpNew2">Repeat the new password</label><input id="cpNew2" type="password" autocomplete="new-password"></div>
+      <p style="margin:0"><button class="btn primary" id="cpSave" type="button">Save password</button> <button class="btn" id="cpCancel" type="button">Cancel</button> <span class="saved" id="cpMsg"></span></p>
+    </div>
+    <p class="meta" id="stamp"></p>
+    <div class="error" id="listErr"></div>
+
+    <div class="note" id="summary" hidden style="padding:12px;margin:10px 0 0;white-space:normal;line-height:1.3">
+      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 8px;flex-wrap:wrap">
+        <b style="font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)">Summary</b>
+        <span id="sumNote" style="font-size:11.5px;color:var(--ink2)">Every request that came in, whatever its status</span>
+      </div>
+      <div id="sumBody"></div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px;padding-top:9px;border-top:1px solid #e6e2e2">
+        <button class="pill" type="button" data-cur="EGP" aria-pressed="true" style="padding:4px 10px;font-size:12.5px">EGP</button>
+        <button class="pill" type="button" data-cur="USD" aria-pressed="false" style="padding:4px 10px;font-size:12.5px">USD</button>
+        <span style="font-size:12px;color:var(--ink2)">1 USD =</span>
+        <input id="sumRate" type="number" min="1" step="0.01" inputmode="decimal" style="width:70px;padding:4px 6px;font-size:12.5px;border:1px solid #d8d5d6;border-radius:6px;font-family:inherit">
+        <span style="font-size:12px;color:var(--ink2)">EGP</span>
+        <span class="saved" id="rateMsg"></span>
+      </div>
+    </div>
+
+    <div class="tabstrip" id="strip" hidden></div>
+    <div id="list"></div>
+    <div class="empty" id="empty" hidden></div>
+  </div>
+
+  <div id="detail" hidden style="position:fixed;inset:0;background:rgba(27,53,64,.45);z-index:50;overflow:auto;padding:16px">
+    <div style="max-width:560px;margin:16px auto;background:#fff;border-radius:12px;padding:18px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin:0 0 8px">
+        <b style="font-size:19px">Booking details</b>
+        <button class="btn" id="detailClose" type="button">Close</button>
+      </div>
+      <div id="detailBody"></div>
+    </div>
+  </div>
+
+  <footer>
+    Bookings come from the Travel Maker booking form and are saved in the Travel Maker bookings Google Sheet. Status, team note and price save straight to the sheet.<br>
+    <span style="font-size:11.5px;opacity:.75">Build 2026-12-15 16:10</span>
+  </footer>
+</div>
+<script>
+var ENDPOINT = 'https://script.google.com/macros/s/AKfycbxjyKuAdkCen6Ws0yaLwMy_64qrNC-C5iKuPL5qlc1WZ3YyMbLFRLWgEBYdhvh2XM-a/exec';
+var USER = 'Travel Maker';
+var STATUSES = ['New', 'Confirmed', 'Tentative', 'Cancelled'];
+var pw = '';
+var rows = [];
+var filter = 'All';
+var timer = null;
+var rate = 0;
+var revCur = 'EGP';
+
+var $ = function (id) { return document.getElementById(id); };
+
+function post(body) {
+  return fetch(ENDPOINT, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(body)
+  }).then(function (r) { return r.json(); });
+}
+
+function esc(text) {
+  return String(text == null ? '' : text).replace(/[&<>"']/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+  });
+}
+
+function fmtDate(iso) {
+  if (!iso) return '';
+  var p = String(iso).split('-');
+  if (p.length !== 3) return String(iso);
+  var months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var m = Number(p[1]) - 1;
+  if (!months[m]) return String(iso);
+  return Number(p[2]) + ' ' + months[m] + ' ' + p[0];
+}
+
+function money(total, currency) {
+  if (total === '' || total === null || total === undefined) return '';
+  var n = Number(total);
+  if (!isFinite(n)) return String(total);
+  var text = n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  return currency === 'USD' ? 'US$ ' + text : 'EGP ' + text;
+}
+
+function nightsOf(r) {
+  var n = Number(r.nights);
+  if (isFinite(n) && n > 0) return n;
+  var a = String(r.checkin || '').split('-'), b = String(r.checkout || '').split('-');
+  if (a.length === 3 && b.length === 3) {
+    var d1 = Date.UTC(Number(a[0]), Number(a[1]) - 1, Number(a[2]));
+    var d2 = Date.UTC(Number(b[0]), Number(b[1]) - 1, Number(b[2]));
+    var diff = Math.round((d2 - d1) / 86400000);
+    if (isFinite(diff) && diff > 0) return diff;
+  }
+  return 0;
+}
+
+function egpOf(r) {
+  var n = Number(r.total);
+  if (!isFinite(n) || n <= 0) return 0;
+  return r.currency === 'USD' ? (rate ? n * rate : 0) : n;
+}
+
+function anyPrice() {
+  for (var i = 0; i < rows.length; i += 1) {
+    var n = Number(rows[i].total);
+    if (isFinite(n) && n > 0) return true;
+  }
+  return false;
+}
+
+function cash(egp) {
+  if (!anyPrice()) return '—';
+  var fmt = function (n) { return n.toLocaleString('en-US', { maximumFractionDigits: 0 }); };
+  if (revCur === 'USD') {
+    if (!rate) return '—';
+    return 'US$ ' + fmt(egp / rate);
+  }
+  return 'EGP ' + fmt(egp);
+}
+
+function counts() {
+  var out = { All: rows.length };
+  STATUSES.forEach(function (s) { out[s] = 0; });
+  rows.forEach(function (r) {
+    if (out[r.status] === undefined) out[r.status] = 0;
+    out[r.status] += 1;
+  });
+  return out;
+}
+
+function paintFilters() {
+  var c = counts();
+  var html = '';
+  ['All'].concat(STATUSES).forEach(function (s) {
+    html += '<button class="pill" type="button" data-f="' + s + '" aria-pressed="' + (filter === s) + '">' + s + ' ' + (c[s] || 0) + '</button>';
+  });
+  $('filters').innerHTML = html;
+  $('counts').textContent = rows.length + (rows.length === 1 ? ' booking' : ' bookings') + ' · ' + (c['New'] || 0) + ' new';
+}
+
+function bucket(list) {
+  var b = { n: 0, nights: 0, egp: 0 };
+  list.forEach(function (r) {
+    b.n += 1;
+    b.nights += nightsOf(r);
+    b.egp += egpOf(r);
+  });
+  return b;
+}
+
+function pct(a, b) { return b ? Math.round((a / b) * 100) + '%' : '—'; }
+
+function paintSummary() {
+  if (!rows.length || filter !== 'All') { $('summary').hidden = true; return; }
+  var reached = bucket(rows);
+  var confirmed = bucket(rows.filter(function (r) { return r.status === 'Confirmed'; }));
+  var cancelled = bucket(rows.filter(function (r) { return r.status === 'Cancelled'; }));
+  function column(label, b, shares) {
+    var shareLine = shares
+      ? '<div style="margin-top:7px;font-size:11.5px;line-height:1.45;color:var(--ink2)">' + shares + '</div>'
+      : '<div style="margin-top:7px;font-size:11.5px;line-height:1.45;color:transparent">.</div>';
+    return '<div>' +
+      '<div style="font-size:12.5px;font-weight:700;color:var(--ink)">' + label + '</div>' +
+      '<div style="display:grid;grid-template-columns:auto 1fr;gap:3px 8px;margin-top:6px;font-size:12.5px;color:var(--ink2)">' +
+      '<span>Bookings</span><b style="text-align:right;color:var(--ink)">' + b.n + '</b>' +
+      '<span>Room nights</span><b style="text-align:right;color:var(--ink)">' + b.nights + '</b>' +
+      '<span>Revenue</span><b style="text-align:right;color:var(--ink);white-space:nowrap">' + cash(b.egp) + '</b>' +
+      '</div>' + shareLine + '</div>';
+  }
+  $('sumBody').innerHTML =
+    column('Total reached', reached, '') +
+    column('Confirmed', confirmed, pct(confirmed.n, reached.n) + ' of bookings<br>' + pct(confirmed.nights, reached.nights) + ' of nights<br>' + pct(confirmed.egp, reached.egp) + ' of revenue') +
+    column('Cancelled', cancelled, pct(cancelled.n, reached.n) + ' of bookings<br>' + pct(cancelled.nights, reached.nights) + ' of nights<br>' + pct(cancelled.egp, reached.egp) + ' of revenue');
+  $('sumNote').textContent = anyPrice()
+    ? ('Every request that came in, whatever its status · 1 USD = EGP ' + (rate || 'not set'))
+    : 'Every request that came in, whatever its status · no price on these bookings yet';
+  $('summary').hidden = false;
+  $('summary').querySelectorAll('[data-cur]').forEach(function (b) {
+    b.setAttribute('aria-pressed', String(b.getAttribute('data-cur') === revCur));
+  });
+}
+
+function paintStrip() {
+  if (filter === 'All') { $('strip').hidden = true; return; }
+  var mine = bucket(rows.filter(function (r) { return r.status === filter; }));
+  var all = bucket(rows);
+  $('strip').innerHTML = '<span><b>' + esc(filter) + '</b></span>' +
+    '<span><b>' + mine.n + '</b> ' + (mine.n === 1 ? 'booking' : 'bookings') + '</span>' +
+    '<span><b>' + mine.nights + '</b> ' + (mine.nights === 1 ? 'night' : 'nights') + '</span>' +
+    '<span><b>' + esc(cash(mine.egp)) + '</b> revenue</span>' +
+    '<span><b>' + pct(mine.n, all.n) + '</b> of bookings</span>' +
+    '<span><b>' + pct(mine.nights, all.nights) + '</b> of nights</span>';
+  $('strip').hidden = false;
+}
+
+function paintList() {
+  var shown = rows.filter(function (r) { return filter === 'All' || r.status === filter; });
+  $('empty').hidden = shown.length > 0;
+  $('empty').textContent = rows.length ? 'Nothing with this status.' : 'No bookings yet. Every request sent from the Travel Maker form appears here.';
+  var html = '';
+  shown.forEach(function (r) {
+    var bits = [];
+    if (r.type) bits.push(r.type + (r.area ? ', ' + r.area : ''));
+    if (r.people) bits.push(r.people + (String(r.people) === '1' ? ' person' : ' people'));
+    if (r.children && String(r.children) !== '0') bits.push(r.children + ' child' + (String(r.children) === '1' ? '' : 'ren'));
+    var nights = nightsOf(r);
+    var dates = (r.checkin || r.checkout)
+      ? '<b>' + esc(fmtDate(r.checkin) || '—') + ' → ' + esc(fmtDate(r.checkout) || '—') + '</b> · ' + nights + (nights === 1 ? ' night' : ' nights')
+      : '';
+    html += '<article class="card" data-ref="' + esc(r.reference) + '" data-row="' + esc(r.row) + '">' +
+      '<div class="top"><div><span class="nm">' + esc(r.guest || 'No name') + '</span><span class="badge" data-s="' + esc(r.status) + '">' + esc(r.status) + '</span> <span class="when">· ' + esc(r.reference) + '</span></div><div class="when">' + esc(r.when) + '</div></div>' +
+      (dates ? '<p class="line">' + dates + (bits.length ? ' · ' + esc(bits.join(' · ')) : '') + '</p>' : (bits.length ? '<p class="line">' + esc(bits.join(' · ')) + '</p>' : '')) +
+      ((r.phone || r.email) ? '<p class="line">' + (r.phone ? '<a href="tel:' + esc(String(r.phone).replace(/[^+0-9]/g, '')) + '">' + esc(r.phone) + '</a>' : '') + (r.email ? (r.phone ? ' · ' : '') + '<a href="mailto:' + esc(r.email) + '">' + esc(r.email) + '</a>' : '') + '</p>' : '') +
+      (r.total ? '<p class="line"><span class="k">Price:</span> <b>' + esc(money(r.total, r.currency)) + '</b></p>' : '') +
+      (r.note ? '<p class="note">' + esc(r.note) + '</p>' : '') +
+      '<div class="status">' + STATUSES.map(function (s) {
+        return '<button class="sbtn" type="button" data-s="' + s + '" aria-pressed="' + (r.status === s) + '">' + s + '</button>';
+      }).join('') + '</div>' +
+      '<div class="fb"><input type="text" placeholder="Note for the team" value="' + esc(r.feedback) + '" maxlength="1000"><span class="saved"></span></div>' +
+      '</article>';
+  });
+  $('list').innerHTML = html;
+  paintSummary();
+  paintStrip();
+}
+
+function lock() {
+  pw = '';
+  if (timer) clearInterval(timer);
+  timer = null;
+  $('dashView').hidden = true;
+  $('loginView').hidden = false;
+  $('pw').value = '';
+  $('cpPanel').hidden = true;
+  $('detail').hidden = true;
+  $('pw').focus();
+}
+
+function showDash() {
+  $('loginView').hidden = true;
+  $('dashView').hidden = false;
+  load();
+  if (timer) clearInterval(timer);
+  timer = setInterval(function () { if (document.visibilityState === 'visible') load(true); }, 60000);
+}
+
+function login() {
+  var value = $('pw').value;
+  if (!value) { $('pw').focus(); return; }
+  $('loginErr').style.display = 'none';
+  $('go').disabled = true;
+  $('go').textContent = 'Opening…';
+  post({ action: 'login', username: USER, password: value }).then(function (data) {
+    $('go').disabled = false;
+    $('go').textContent = 'Open';
+    if (data && data.ok) {
+      pw = value;
+      try { sessionStorage.setItem('tmreg', value); } catch (e) {}
+      showDash();
+      return;
+    }
+    if (data && data.error === 'setup') { openSetup(); return; }
+    $('loginErr').textContent = (data && data.error === 'locked') ? 'Too many tries. Try again in 15 minutes.' : 'Wrong password.';
+    $('loginErr').style.display = 'block';
+  }).catch(function () {
+    $('go').disabled = false;
+    $('go').textContent = 'Open';
+    $('loginErr').textContent = 'Could not reach the server. Check the connection and try again.';
+    $('loginErr').style.display = 'block';
+  });
+}
+
+function openSetup() {
+  $('pwField').hidden = true;
+  $('goRow').hidden = true;
+  $('loginErr').style.display = 'none';
+  $('loginView').querySelector('h1').textContent = 'Choose your password';
+  $('loginSub').textContent = 'This dashboard has no password yet. Pick one now; only you will know it.';
+  $('setupPanel').hidden = false;
+  $('suNew').focus();
+}
+
+$('suSave').addEventListener('click', function () {
+  var next = $('suNew').value, again = $('suNew2').value;
+  if (next.length < 8) { $('suMsg').textContent = 'at least 8 characters'; return; }
+  if (next !== again) { $('suMsg').textContent = 'the two do not match'; return; }
+  $('suMsg').textContent = 'saving';
+  $('suSave').disabled = true;
+  post({ action: 'setPassword', username: USER, password: '', next: next, confirm: again }).then(function (data) {
+    $('suSave').disabled = false;
+    if (data && data.ok) {
+      pw = next;
+      try { sessionStorage.setItem('tmreg', next); } catch (e) {}
+      $('setupPanel').hidden = true;
+      $('loginView').querySelector('h1').textContent = 'Dashboard';
+      $('loginSub').textContent = 'Every booking request that came in lands here.';
+      showDash();
+      return;
+    }
+    $('suMsg').textContent = (data && data.error) ? data.error : 'could not save';
+  }).catch(function () {
+    $('suSave').disabled = false;
+    $('suMsg').textContent = 'could not save';
+  });
+});
+
+function load(silent) {
+  if (!pw) return;
+  if (!silent) $('stamp').textContent = 'Loading…';
+  post({ action: 'list', username: USER, password: pw }).then(function (data) {
+    if (!data || !data.ok) {
+      if (data && (data.error === 'bad login' || data.error === 'locked')) { lock(); return; }
+      $('listErr').textContent = 'Could not load the list. Try Refresh.';
+      $('listErr').style.display = 'block';
+      return;
+    }
+    $('listErr').style.display = 'none';
+    rows = data.rows || [];
+    if (typeof data.rate === 'number') rate = data.rate;
+    if (!$('sumRate').value && rate) $('sumRate').value = rate;
+    paintFilters();
+    paintList();
+    $('stamp').textContent = 'Updated ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  }).catch(function () {
+    $('listErr').textContent = 'Could not reach the server. Try Refresh.';
+    $('listErr').style.display = 'block';
+  });
+}
+
+function update(reference, body, done) {
+  body.action = 'update';
+  body.username = USER;
+  body.password = pw;
+  body.reference = reference;
+  post(body).then(function (data) {
+    if (data && data.ok) { if (done) done(true); return; }
+    if (data && (data.error === 'bad login' || data.error === 'locked')) { lock(); return; }
+    if (done) done(false);
+  }).catch(function () { if (done) done(false); });
+}
+
+$('go').addEventListener('click', login);
+$('pw').addEventListener('keydown', function (e) { if (e.key === 'Enter') login(); });
+
+$('cpBtn').addEventListener('click', function () {
+  $('cpPanel').hidden = !$('cpPanel').hidden;
+  if (!$('cpPanel').hidden) { $('cpCur').value = ''; $('cpNew').value = ''; $('cpNew2').value = ''; $('cpMsg').textContent = ''; $('cpCur').focus(); }
+});
+$('cpCancel').addEventListener('click', function () { $('cpPanel').hidden = true; });
+$('cpSave').addEventListener('click', function () {
+  var cur = $('cpCur').value, next = $('cpNew').value, again = $('cpNew2').value;
+  if (next.length < 8) { $('cpMsg').textContent = 'at least 8 characters'; return; }
+  if (next !== again) { $('cpMsg').textContent = 'the two do not match'; return; }
+  $('cpSave').disabled = true;
+  $('cpMsg').textContent = 'saving';
+  post({ action: 'setPassword', username: USER, password: cur, next: next, confirm: again }).then(function (data) {
+    $('cpSave').disabled = false;
+    if (data && data.ok) {
+      pw = next;
+      try { sessionStorage.setItem('tmreg', next); } catch (e) {}
+      $('cpMsg').textContent = 'saved';
+      $('cpPanel').hidden = true;
+      return;
+    }
+    $('cpMsg').textContent = (data && data.error) ? data.error : 'could not save';
+  }).catch(function () {
+    $('cpSave').disabled = false;
+    $('cpMsg').textContent = 'could not save';
+  });
+});
+
+$('refresh').addEventListener('click', function () { load(); });
+$('logout').addEventListener('click', lock);
+
+$('filters').addEventListener('click', function (e) {
+  var b = e.target.closest('[data-f]');
+  if (!b) return;
+  filter = b.getAttribute('data-f');
+  paintFilters();
+  paintList();
+});
+
+$('summary').addEventListener('click', function (e) {
+  var b = e.target.closest('[data-cur]');
+  if (!b) return;
+  revCur = b.getAttribute('data-cur');
+  paintSummary();
+  paintStrip();
+});
+
+$('sumRate').addEventListener('change', function () {
+  var value = Number(this.value);
+  if (!isFinite(value) || value <= 0) { $('rateMsg').textContent = 'needs a number'; return; }
+  $('rateMsg').textContent = 'saving';
+  post({ action: 'setRate', username: USER, password: pw, rate: value }).then(function (data) {
+    if (data && data.ok) {
+      rate = data.rate;
+      $('rateMsg').textContent = 'saved';
+      paintList();
+      setTimeout(function () { if ($('rateMsg').textContent === 'saved') $('rateMsg').textContent = ''; }, 2500);
+      return;
+    }
+    $('rateMsg').textContent = 'not saved';
+  }).catch(function () { $('rateMsg').textContent = 'not saved'; });
+});
+
+$('list').addEventListener('click', function (e) {
+  var b = e.target.closest('.sbtn');
+  if (!b) {
+    if (e.target.closest('.fb, input, button, a')) return;
+    var card = e.target.closest('.card');
+    if (card) openDetail(card.getAttribute('data-ref'));
+    return;
+  }
+  var card2 = b.closest('.card');
+  var reference = card2.getAttribute('data-ref');
+  var status = b.getAttribute('data-s');
+  var row = rows.filter(function (r) { return r.reference === reference; })[0];
+  if (!row) return;
+  var previous = row.status;
+  row.status = status;
+  card2.querySelectorAll('.sbtn').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+  paintFilters();
+  update(reference, { status: status }, function (ok) {
+    if (ok) { paintSummary(); paintStrip(); return; }
+    row.status = previous;
+    paintList();
+    $('listErr').textContent = 'That status did not save. Try again.';
+    $('listErr').style.display = 'block';
+  });
+});
+
+$('list').addEventListener('change', function (e) {
+  var input = e.target.closest('.fb input');
+  if (!input) return;
+  var card = input.closest('.card');
+  var reference = card.getAttribute('data-ref');
+  var saved = input.parentNode.querySelector('.saved');
+  saved.className = 'saved';
+  saved.textContent = 'saving';
+  var row = rows.filter(function (r) { return r.reference === reference; })[0];
+  update(reference, { feedback: input.value }, function (ok) {
+    if (ok && row) row.feedback = input.value;
+    saved.textContent = ok ? 'saved' : 'not saved';
+    if (!ok) saved.className = 'saved bad';
+    if (ok) setTimeout(function () { if (saved.textContent === 'saved') saved.textContent = ''; }, 2500);
+  });
+});
+
+function openDetail(ref) {
+  var r = rows.filter(function (x) { return x.reference === ref; })[0];
+  if (!r) return;
+  var nights = nightsOf(r);
+  var fields = [
+    ['Reference', r.reference], ['Received', r.when], ['Guest name', r.guest],
+    ['Phone', r.phone], ['Email', r.email], ['Instagram', r.instagram],
+    ['Type', r.type], ['Area or venue', r.area],
+    ['Check-in', fmtDate(r.checkin)], ['Check-out', fmtDate(r.checkout)], ['Nights', nights || ''],
+    ['Arrival', [r.arrivalDate, r.arrivalTime].filter(Boolean).join(' ')],
+    ['From', r.from], ['To', r.to], ['People', r.people], ['Children', r.children],
+    ['Adults', r.adults], ['Luggage', r.luggage], ['Car type', r.carType],
+    ['Group type', r.groupType], ['Gender', r.gender],
+    ['Source', r.source], ['Status', r.status], ['Guest note', r.note], ['Team note', r.feedback]
+  ];
+  var body = fields.map(function (f) {
+    var value = (f[1] === undefined || f[1] === null || f[1] === '') ? '—' : f[1];
+    var shown;
+    if (f[0] === 'Phone' && f[1]) {
+      var digits = String(f[1]).replace(/[^0-9]/g, '');
+      shown = '<a href="tel:' + esc(String(f[1]).replace(/[^+0-9]/g, '')) + '">' + esc(f[1]) + '</a> · <a href="https://wa.me/' + esc(digits) + '" target="_blank" rel="noopener">WhatsApp</a>';
+    } else if (f[0] === 'Email' && f[1]) {
+      shown = '<a href="mailto:' + esc(f[1]) + '">' + esc(f[1]) + '</a>';
+    } else {
+      shown = esc(value);
+    }
+    return '<div style="display:flex;gap:12px;padding:9px 0;border-top:1px solid var(--hairline)"><span style="flex:0 0 118px;color:var(--ink2);font-size:13px">' + esc(f[0]) + '</span><span style="flex:1;word-break:break-word">' + shown + '</span></div>';
+  }).join('');
+  var price = '<div style="display:flex;gap:8px;align-items:center;padding:12px 0 0;border-top:1px solid var(--hairline);margin-top:4px">' +
+    '<span style="flex:0 0 118px;color:var(--ink2);font-size:13px">Price</span>' +
+    '<input id="dtTotal" type="number" min="0" step="0.01" inputmode="decimal" value="' + esc(r.total) + '" placeholder="0" style="width:110px;padding:7px 9px;font-size:14px;border:1px solid #d8d5d6;border-radius:8px;font-family:inherit">' +
+    '<select id="dtCur" style="padding:7px 9px;font-size:14px;border:1px solid #d8d5d6;border-radius:8px;font-family:inherit;background:#fff"><option value="EGP"' + (r.currency === 'USD' ? '' : ' selected') + '>EGP</option><option value="USD"' + (r.currency === 'USD' ? ' selected' : '') + '>USD</option></select>' +
+    '<button class="btn" id="dtSave" type="button">Save price</button><span class="saved" id="dtMsg"></span></div>';
+  $('detailBody').innerHTML = body + price;
+  $('detail').hidden = false;
+  $('dtSave').addEventListener('click', function () {
+    var total = $('dtTotal').value;
+    var currency = $('dtCur').value;
+    $('dtMsg').textContent = 'saving';
+    update(ref, { total: total, currency: currency }, function (ok) {
+      if (!ok) { $('dtMsg').textContent = 'not saved'; return; }
+      r.total = total;
+      r.currency = currency;
+      $('dtMsg').textContent = 'saved';
+      paintList();
+    });
+  });
+}
+
+$('detailClose').addEventListener('click', function () { $('detail').hidden = true; });
+$('detail').addEventListener('click', function (e) { if (e.target === $('detail')) $('detail').hidden = true; });
+
+document.addEventListener('visibilitychange', function () {
+  if (document.visibilityState === 'visible' && pw) load(true);
+});
+
+post({ action: 'status' }).then(function (data) {
+  if (data && data.ok && data.setup) { openSetup(); return; }
+  try {
+    var kept = sessionStorage.getItem('tmreg');
+    if (kept) { pw = kept; showDash(); }
+  } catch (e) {}
+}).catch(function () {
+  try {
+    var kept2 = sessionStorage.getItem('tmreg');
+    if (kept2) { pw = kept2; showDash(); }
+  } catch (e) {}
+});
+</script>
+</body>
+</html>
