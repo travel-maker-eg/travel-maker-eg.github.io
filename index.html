@@ -105,13 +105,17 @@
   background:linear-gradient(180deg,#fc8c06,#fc5d04);border-radius:999px;
   color:#fff;text-decoration:none;direction:ltr;letter-spacing:.045em;
   font-family:"GT America",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-weight:700;
-  line-height:1;pointer-events:auto;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.16)}
+  line-height:1;pointer-events:auto;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.16);
+  white-space:nowrap;overflow:hidden}
 .tm-go::after{content:"";position:absolute;inset:-9px -6px}
 .tm-go:focus-visible{outline:3px solid #1b3540;outline-offset:4px}
 .tm-go-ar{flex:0 0 auto;width:1.65em;height:1.65em;border-radius:50%;background:#fff;color:#f26522;
   display:flex;align-items:center;justify-content:center;font-size:.95em;font-weight:800}
 @media(max-width:899px){
-  .tm-home-art{height:calc(100vh - 96px)!important}
+  /* phone: the page ends right under the poster, no strip of backdrop below it */
+  .tm-home{height:auto!important;padding:0!important}
+  .tm-home-art{height:auto!important;aspect-ratio:1024/1280!important;
+    background-size:100% auto!important;background-position:top center!important}
   .tm-home::before{filter:blur(18px) brightness(.6)}
   .tm-book-tabs{width:92%!important;margin-top:16px!important}
 }
