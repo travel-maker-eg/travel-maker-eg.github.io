@@ -59,6 +59,11 @@
   .tm-hero-on .tm-book-tabs { left: 12%; right: 12%; bottom: 10%; height: 132px; max-width: 760px; margin-inline: auto; }
   .tm-hero-on .tm-book-tab { font-size: 15px; }
 }
+
+/* Stacking: film (0) < pointer shield (1) < words (2) < tabs (3), so hovering or
+   tapping the film never reaches the player, and the tabs stay clickable. */
+.tm-hero-on .tm-hero-band { z-index: 2; }
+.tm-hero-on .tm-book-tabs { z-index: 3; }
 </style>
 </head>
 <body>
@@ -97,7 +102,12 @@
     'background:transparent;pointer-events:none;z-index:0}',
     '#tm-hero-video.is-on{opacity:1}',
     '#tm-hero-video iframe,#tm-hero-video video{position:absolute;top:50%;left:50%;',
-    'transform:translate(-50%,-50%);border:0;pointer-events:none}',
+    'transform:translate(-50%,-50%);border:0;pointer-events:none!important;',
+    'user-select:none;-webkit-user-select:none}',
+    /* A transparent shield over the film. Nothing under it is clickable, and it
+       means the player can never take a hover, a tap or a focus, so it can never
+       paint its controls, its title chip or a play button. */
+    '#tm-hero-shield{position:absolute;inset:0;z-index:1;background:transparent;cursor:default}',
     '#tm-hero-video video{width:100%;height:100%;object-fit:cover}'
   ].join('');
 
@@ -124,13 +134,46 @@
     frame.style.height = Math.ceil(h) + 'px';
   }
 
-  function reveal(why) {
+  var startedOnce = false;
+  var hideTimer = null;
+
+  function show(via) {
     if (!layer) return;
+    clearTimeout(hideTimer);
     layer.classList.add('is-on');
     document.documentElement.classList.add('tm-hero-on');
     cover();
     setTimeout(cover, 120);
-    window.__hero = { mode: mode, playing: true, via: why };
+    window.__hero = { mode: mode, playing: true, via: via };
+  }
+
+  function reveal(why) {
+    if (!layer) return;
+    if (startedOnce) { show(why); return; }
+    startedOnce = true;
+    window.__hero = { mode: mode, playing: true, pending: true, via: why };
+    /* The player paints its own controls for about a second when it starts.
+       Keep the layer invisible through that, then fade in on nothing but film. */
+    setTimeout(function () { show(why); }, 1500);
+  }
+
+  /* If the player ever stops (a stray pause, a lost focus, a browser pausing it),
+     put the poster back rather than leave a paused frame with its play button. */
+  function holdPoster() {
+    clearTimeout(hideTimer);
+    hideTimer = setTimeout(function () {
+      if (!layer) return;
+      layer.classList.remove('is-on');
+      window.__hero = { mode: mode, playing: false, why: 'stopped' };
+    }, 900);
+  }
+
+  function addShield() {
+    if (document.getElementById('tm-hero-shield')) return;
+    var sh = document.createElement('div');
+    sh.id = 'tm-hero-shield';
+    sh.setAttribute('aria-hidden', 'true');
+    if (layer && layer.parentNode) layer.insertAdjacentElement('afterend', sh);
   }
 
   function buildYT(art) {
@@ -140,7 +183,7 @@
     frame = document.createElement('iframe');
     frame.src = 'https://www.youtube-nocookie.com/embed/' + VIDEO_ID +
       '?autoplay=1&mute=1&loop=1&playlist=' + VIDEO_ID +
-      '&controls=0&modestbranding=1&playsinline=1&rel=0&disablekb=1&iv_load_policy=3&fs=0&enablejsapi=1';
+      '&controls=0&modestbranding=1&playsinline=1&rel=0&disablekb=1&iv_load_policy=3&fs=0&autohide=1&enablejsapi=1';
     frame.title = 'Travel Maker - Egypt film';
     frame.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture');
     frame.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
@@ -149,6 +192,7 @@
     layer.appendChild(frame);
     var img = art.querySelector('.tm-home-img');
     if (img) img.insertAdjacentElement('afterend', layer); else art.appendChild(layer);
+    addShield();
     cover();
     window.addEventListener('resize', cover);
 
@@ -166,6 +210,10 @@
       if (!data || !data.event) return;
       if (data.event === 'onReady') { try { frame.contentWindow.postMessage('{"event":"command","func":"playVideo","args":""}', '*'); } catch (err) {} }
       if (data.event === 'onStateChange' && (data.info === 1 || data.info === 3)) reveal('player state ' + data.info);
+      if (data.event === 'onStateChange' && (data.info === 2 || data.info === 0)) {
+        try { frame.contentWindow.postMessage('{"event":"command","func":"playVideo","args":""}', '*'); } catch (err) {}
+        if (startedOnce) holdPoster();
+      }
       /* The player also reports its state inside infoDelivery messages. */
       if (data.event === 'infoDelivery' && data.info && data.info.playerState === 1) reveal('infoDelivery playing');
     });
@@ -188,6 +236,7 @@
     src.src = FILE_SRC; src.type = 'video/mp4';
     v.appendChild(src);
     layer.appendChild(v);
+    addShield();
     var img2 = art.querySelector('.tm-home-img');
     if (img2) img2.insertAdjacentElement('afterend', layer); else art.appendChild(layer);
     frame = v;
