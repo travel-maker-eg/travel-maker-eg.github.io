@@ -88,6 +88,28 @@
   transform:translateX(-50%);width:min(92%,520px)!important;height:auto!important;
   margin-top:18px!important;border-radius:20px}
 .tm-book-tab{padding:16px 8px!important}
+/* The site's own tab row is gone from the home page: the poster's own icons and
+   its orange button are the navigation. Each is a real tap target laid over the
+   picture, positioned as a percentage of the image so it stays on the artwork at
+   every screen size. JS keeps .tm-poster exactly over the painted image. */
+.tm-book-tabs{display:none!important}
+.tm-poster{position:absolute;z-index:2;pointer-events:none}
+.tm-hot{position:absolute;pointer-events:auto;display:block;border-radius:16px;
+  -webkit-tap-highlight-color:transparent;text-decoration:none;cursor:pointer}
+.tm-hot:focus-visible{outline:3px solid #ff8f3c;outline-offset:3px}
+.tm-hot-acc{left:12.695%;top:76.172%;width:24.414%;height:10.156%}
+.tm-hot-tra{left:41.992%;top:76.172%;width:23.438%;height:10.156%}
+.tm-hot-eve{left:70.313%;top:76.172%;width:17.578%;height:10.156%}
+.tm-go{position:absolute;left:24.316%;top:89.297%;width:50.586%;height:5.703%;
+  display:flex;align-items:center;justify-content:center;gap:.5em;
+  background:linear-gradient(180deg,#fc8c06,#fc5d04);border-radius:999px;
+  color:#fff;text-decoration:none;direction:ltr;letter-spacing:.045em;
+  font-family:"GT America",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-weight:700;
+  line-height:1;pointer-events:auto;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.16)}
+.tm-go::after{content:"";position:absolute;inset:-9px -6px}
+.tm-go:focus-visible{outline:3px solid #1b3540;outline-offset:4px}
+.tm-go-ar{flex:0 0 auto;width:1.65em;height:1.65em;border-radius:50%;background:#fff;color:#f26522;
+  display:flex;align-items:center;justify-content:center;font-size:.95em;font-weight:800}
 @media(max-width:899px){
   .tm-home-art{height:calc(100vh - 96px)!important}
   .tm-home::before{filter:blur(18px) brightness(.6)}
@@ -103,6 +125,79 @@
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
   }
+</script>
+<script>
+/* Home hero hotspots: the three icons inside the poster and its orange button are
+   the navigation. They sit on the painted image (background-size: contain), so the
+   wrapper is sized from the same numbers and re-fitted on resize, and each tap is
+   routed through the site's own tab links so it lands where they went. */
+(function () {
+  var PATHS = ['/apartment', '/transport', '/venue'];
+  var ITEMS = [
+    ['tm-hot-acc', 0, 'Accommodation', false],
+    ['tm-hot-tra', 1, 'Transportation', false],
+    ['tm-hot-eve', 2, 'Events', false],
+    ['tm-go', 0, 'Plan your next stay', true]
+  ];
+  var last = '';
+  function fit(art, p) {
+    var r = art.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    var s = Math.min(r.width / 1024, r.height / 1280);
+    var w = 1024 * s, h = 1280 * s;
+    var key = Math.round(w) + 'x' + Math.round(h) + '@' + Math.round((r.width - w) / 2) + ',' + Math.round((r.height - h) / 2);
+    if (key === last) return;
+    last = key;
+    p.style.left = ((r.width - w) / 2) + 'px';
+    p.style.top = ((r.height - h) / 2) + 'px';
+    p.style.width = w + 'px';
+    p.style.height = h + 'px';
+    p.style.fontSize = (h * 0.0266).toFixed(2) + 'px';
+  }
+  function build() {
+    var art = document.querySelector('.tm-home-art');
+    if (!art) return;
+    var p = art.querySelector('.tm-poster');
+    if (!p) {
+      p = document.createElement('div');
+      p.className = 'tm-poster';
+      ITEMS.forEach(function (it) {
+        var a = document.createElement('a');
+        a.className = (it[3] ? '' : 'tm-hot ') + it[0];
+        a.href = PATHS[it[1]];
+        a.setAttribute('aria-label', it[2]);
+        a.setAttribute('data-tab', it[1]);
+        if (it[3]) {
+          a.innerHTML = '<span class="tm-go-t">PLAN YOUR NEXT STAY</span><span class="tm-go-ar">\u2192</span>';
+        }
+        a.addEventListener('click', function (ev) {
+          ev.preventDefault();
+          var tabs = document.querySelectorAll('.tm-book-tab');
+          if (tabs[it[1]]) tabs[it[1]].click();
+          else window.location.assign(PATHS[it[1]]);
+        });
+        p.appendChild(a);
+      });
+      art.appendChild(p);
+      last = '';
+    }
+    fit(art, p);
+  }
+  function tick() {
+    var art = document.querySelector('.tm-home-art');
+    var p = art && art.querySelector('.tm-poster');
+    if (art && p) fit(art, p);
+  }
+  window.addEventListener('resize', tick);
+  window.addEventListener('orientationchange', tick);
+  try {
+    new MutationObserver(function () {
+      if (!document.querySelector('.tm-poster')) build(); else tick();
+    }).observe(document.documentElement, { childList: true, subtree: true });
+  } catch (e) {}
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
+  setInterval(tick, 800);
+})();
 </script>
 </body>
 </html>
