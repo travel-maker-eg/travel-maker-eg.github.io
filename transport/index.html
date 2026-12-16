@@ -105,7 +105,7 @@ footer{margin:22px 0 0;color:var(--ink2);font-size:12px;line-height:1.6;border-t
   .logo{width:180px;max-width:180px}
   .lang{min-height:44px;padding:0 20px;font-size:14px}
   .cols{display:grid;grid-template-columns:minmax(0,1fr) 600px;column-gap:76px;align-items:start}
-  .side{position:sticky;top:44px;display:flex;flex-direction:column;gap:36px}
+  .side{position:sticky;top:44px;display:flex;flex-direction:column;gap:16px}
   h1{font-size:40px;line-height:1.16;margin:0 0 12px}
   .sub{font-size:16px;line-height:1.6;margin:0;max-width:42ch}
   .tabs{margin:0 0 20px;display:flex;gap:10px}
@@ -138,15 +138,15 @@ html[lang=en] .install .ar{display:none}
 
 /* the card in the left column: a still from the apartment, with a short note.
    One column width, one portrait ratio, even gaps everywhere. */
-.sidecard{background:transparent;border:0;padding:0;display:flex;flex-direction:column;gap:12px;align-items:flex-start;max-width:260px;width:100%}
+.sidecard{background:transparent;border:0;padding:0;display:flex;flex-direction:column;gap:16px;align-items:flex-start;max-width:260px;width:100%;margin:0 0 16px}
 .sidecard-media{margin:0;border-radius:16px;overflow:hidden;background:#0e1b22;box-shadow:0 10px 24px rgba(27,53,64,.14);width:100%;aspect-ratio:4/5}
 .sidecard-media img{display:block;width:100%;height:100%;object-fit:cover}
 .sidecard-txt{width:100%}
-.sidecard-txt h3{font-family:'SeasonMix',Georgia,serif;font-weight:500;font-size:18px;line-height:1.3;margin:0 0 8px;color:var(--ink);text-transform:none;letter-spacing:0}
+.sidecard-txt h3{font-family:'SeasonMix',Georgia,serif;font-weight:500;font-size:18px;line-height:1.3;margin:0 0 16px;color:var(--ink);text-transform:none;letter-spacing:0}
 .sidecard-txt p{margin:0;color:var(--ink2);font-size:13.5px;line-height:1.55}
-.sidecard-gal{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}
+.sidecard-gal{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;width:100%}
 .sidecard-gal img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:10px;display:block}
-@media(max-width:899px){.sidecard{max-width:100%;margin:0 0 12px}.sidecard-txt p{font-size:14px}}
+@media(max-width:899px){.sidecard{max-width:100%;margin:0 0 16px}.sidecard-txt p{font-size:14px}.sub{margin-bottom:16px}}
 
 /* social links moved out of the side column: small and quiet, under the content */
 .foot-social{margin:26px 0 0;padding:18px 0 0;border-top:1px solid var(--hair)}
@@ -155,7 +155,7 @@ html[lang=en] .install .ar{display:none}
 .foot-social a:hover{color:var(--navy)}
 .foot-social a svg{width:16px;height:16px;flex:none;padding:0;box-sizing:border-box;border-radius:0;background:none;fill:currentColor;opacity:.8}
 @media(max-width:430px){.foot-social .links{gap:14px}.foot-social a{font-size:11.5px}}
-@media(max-width:899px){#social.sidecard{margin:0;padding:0;border:0;order:2}}
+@media(max-width:899px){#social.sidecard{margin:0 0 16px;padding:0;border:0;order:2}}
 .sidecard-txt h3{text-transform:none;letter-spacing:0;font-size:18px;line-height:1.3}
 </style>
 </head>
@@ -906,4 +906,4 @@ html[lang=en] .install .ar{display:none}
 })();
 </script>
 </body>
-  </html>
+        </html>
