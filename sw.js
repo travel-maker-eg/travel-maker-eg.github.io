@@ -5,7 +5,7 @@
  * GET is left alone, so a form submit is never replayed from or written to the
  * cache, and script.google.com is always fetched live.
  */
-const VERSION = 'travel-maker-v18';
+const VERSION = 'travel-maker-v19';
 const SHELL = [
   '/',
   '/index.html',
@@ -16,6 +16,8 @@ const SHELL = [
   '/app.css',
   '/kit.css',
   '/footer-fix.js',
+  '/video-band.js',
+  '/video/egypt-poster.jpg',
   '/manifest.webmanifest',
   '/icons/app-icon-192.png',
   '/icons/app-icon-512.png',
