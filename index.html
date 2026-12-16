@@ -65,143 +65,209 @@
 .tm-hero-on .tm-hero-band { z-index: 2; }
 .tm-hero-on .tm-book-tabs { z-index: 3; }
 </style>
-
-<style id="tm-home-hero">
-/* Home hero: the poster he sent is the hero. It carries its own logo, headline,
-   destinations and buttons, so the site's own words are hidden and the poster is
-   never stretched. Full-bleed on a blurred copy of itself, whole poster visible. */
-.tm-home{background:#0b1a21!important;min-height:0!important;overflow:visible!important;
-  display:block!important;padding:0!important;position:relative;
-  height:100vh!important;box-sizing:border-box}
-.tm-home-bg{display:none!important}
-.tm-home::before{content:"";position:absolute;inset:0;z-index:0;
-  background:url('/media/home-hero.jpg') center/cover no-repeat;
-  filter:blur(26px) brightness(.5) saturate(1.1);transform:scale(1.12)}
-.tm-home-art{position:relative;z-index:1;width:100%!important;max-width:none!important;
-  height:calc(100vh - 104px)!important;background:url('/media/home-hero.jpg') center/contain no-repeat;
-  box-shadow:none!important;container-type:normal!important;overflow:visible!important}
-.tm-home-img{display:none!important}
-.tm-hero-band{display:none!important}
-.tm-home-lang{top:16px!important;right:16px!important}
-/* the site's own tab row, below the picture */
-.tm-book-tabs{position:absolute!important;top:100%!important;left:50%!important;right:auto!important;
-  transform:translateX(-50%);width:min(92%,520px)!important;height:auto!important;
-  margin-top:18px!important;border-radius:20px}
-.tm-book-tab{padding:16px 8px!important}
-/* The site's own tab row is gone from the home page: the poster's own icons and
-   its orange button are the navigation. Each is a real tap target laid over the
-   picture, positioned as a percentage of the image so it stays on the artwork at
-   every screen size. JS keeps .tm-poster exactly over the painted image. */
-.tm-book-tabs{display:none!important}
-.tm-poster{position:absolute;z-index:2;pointer-events:none}
-.tm-hot{position:absolute;pointer-events:auto;display:block;border-radius:16px;
-  -webkit-tap-highlight-color:transparent;text-decoration:none;cursor:pointer}
-.tm-hot:focus-visible{outline:3px solid #ff8f3c;outline-offset:3px}
-.tm-hot-acc{left:12.695%;top:76.172%;width:24.414%;height:10.156%}
-.tm-hot-tra{left:41.992%;top:76.172%;width:23.438%;height:10.156%}
-.tm-hot-eve{left:70.313%;top:76.172%;width:17.578%;height:10.156%}
-.tm-go{position:absolute;left:24.316%;top:89.297%;width:50.586%;height:5.703%;
-  display:flex;align-items:center;justify-content:center;gap:.5em;
-  background:linear-gradient(180deg,#fc8c06,#fc5d04);border-radius:999px;
-  color:#fff;text-decoration:none;direction:ltr;letter-spacing:.045em;
-  font-family:"GT America",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-weight:700;
-  line-height:1;pointer-events:auto;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.16);
-  white-space:nowrap;overflow:hidden}
-.tm-go::after{content:"";position:absolute;inset:-9px -6px}
-.tm-go:focus-visible{outline:3px solid #1b3540;outline-offset:4px}
-.tm-go-ar{flex:0 0 auto;width:1.65em;height:1.65em;border-radius:50%;background:#fff;color:#f26522;
-  display:flex;align-items:center;justify-content:center;font-size:.95em;font-weight:800}
-@media(max-width:899px){
-  /* phone: the page ends right under the poster, no strip of backdrop below it */
-  .tm-home{height:auto!important;padding:0!important}
-  .tm-home-art{height:auto!important;aspect-ratio:1024/1280!important;
-    background-size:100% auto!important;background-position:top center!important}
-  .tm-home::before{filter:blur(18px) brightness(.6)}
-  .tm-book-tabs{width:92%!important;margin-top:16px!important}
-}
-</style>
 </head>
 <body>
 <div id="root"></div>
 <script src="/footer-fix.js"></script>
+<script>
+/* Travel Maker - the film behind the home hero (PREVIEW BUILD, not deployed).
+ *
+ * The home poster stays exactly as it is: the cream band with the logo and the
+ * headline, and the three booking tabs, are painted over the artwork. This file
+ * slides a moving picture underneath them, between the artwork and the text.
+ *
+ *   ?hero=yt    the film as a muted, looping YouTube player (no controls)
+ *   ?hero=file  the same film as a self-hosted <video> (needs a licensed clip)
+ *
+ * The artwork underneath is the fallback: the moving layer starts invisible and
+ * only fades in once the player reports that it is actually playing, so a slow
+ * connection, a blocked autoplay, a bot check or a removed video all leave the
+ * poster showing instead of a black box. Reduced motion and data-saver visitors
+ * never get the video at all.
+ */
+(function () {
+  var VIDEO_ID = 'yNtOKPxu77M';
+  var POSTER = '/video/egypt-poster.jpg';
+  var FILE_SRC = '/video/film.mp4';
+
+  var mode = (location.search.match(/hero=([a-z]+)/) || [])[1] || 'yt';
+  var reduce = false;
+  try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+  var saveData = !!(navigator.connection && navigator.connection.saveData);
+  var slow = !!(navigator.connection && /2g/.test(navigator.connection.effectiveType || ''));
+  if (reduce || saveData || slow) { window.__hero = { mode: 'off', reason: 'reduced-motion or data saver' }; return; }
+
+  var CSS = [
+    '#tm-hero-video{position:absolute;inset:0;overflow:hidden;opacity:0;transition:opacity .7s ease;',
+    'background:transparent;pointer-events:none;z-index:0}',
+    '#tm-hero-video.is-on{opacity:1}',
+    '#tm-hero-video iframe,#tm-hero-video video{position:absolute;top:50%;left:50%;',
+    'transform:translate(-50%,-50%);border:0;pointer-events:none!important;',
+    'user-select:none;-webkit-user-select:none}',
+    /* A transparent shield over the film. Nothing under it is clickable, and it
+       means the player can never take a hover, a tap or a focus, so it can never
+       paint its controls, its title chip or a play button. */
+    '#tm-hero-shield{position:absolute;inset:0;z-index:1;background:transparent;cursor:default}',
+    '#tm-hero-video video{width:100%;height:100%;object-fit:cover}'
+  ].join('');
+
+  function injectCSS() {
+    if (document.getElementById('tm-hero-video-css')) return;
+    var s = document.createElement('style');
+    s.id = 'tm-hero-video-css';
+    s.appendChild(document.createTextNode(CSS));
+    (document.head || document.documentElement).appendChild(s);
+  }
+
+  var layer = null;
+  var frame = null;
+
+  function cover() {
+    if (!layer || !frame || layer.tagName !== 'IFRAME' && frame.tagName !== 'IFRAME') return;
+    var box = layer.getBoundingClientRect();
+    if (!box.width || !box.height) return;
+    /* Oversize by 20%: the player's own title bar and bottom bar then sit
+       outside the artwork and are clipped away, leaving only footage. */
+    var h = Math.max(box.height * 1.35, box.width * 9 / 16);
+    var w = h * 16 / 9;
+    frame.style.width = Math.ceil(w) + 'px';
+    frame.style.height = Math.ceil(h) + 'px';
+  }
+
+  var startedOnce = false;
+  var hideTimer = null;
+
+  function show(via) {
+    if (!layer) return;
+    clearTimeout(hideTimer);
+    layer.classList.add('is-on');
+    document.documentElement.classList.add('tm-hero-on');
+    cover();
+    setTimeout(cover, 120);
+    window.__hero = { mode: mode, playing: true, via: via };
+  }
+
+  function reveal(why) {
+    if (!layer) return;
+    if (startedOnce) { show(why); return; }
+    startedOnce = true;
+    window.__hero = { mode: mode, playing: true, pending: true, via: why };
+    /* The player paints its own controls for about a second when it starts.
+       Keep the layer invisible through that, then fade in on nothing but film. */
+    setTimeout(function () { show(why); }, 1500);
+  }
+
+  /* If the player ever stops (a stray pause, a lost focus, a browser pausing it),
+     put the poster back rather than leave a paused frame with its play button. */
+  function holdPoster() {
+    clearTimeout(hideTimer);
+    hideTimer = setTimeout(function () {
+      if (!layer) return;
+      layer.classList.remove('is-on');
+      window.__hero = { mode: mode, playing: false, why: 'stopped' };
+    }, 900);
+  }
+
+  function addShield() {
+    if (document.getElementById('tm-hero-shield')) return;
+    var sh = document.createElement('div');
+    sh.id = 'tm-hero-shield';
+    sh.setAttribute('aria-hidden', 'true');
+    if (layer && layer.parentNode) layer.insertAdjacentElement('afterend', sh);
+  }
+
+  function buildYT(art) {
+    injectCSS();
+    layer = document.createElement('div');
+    layer.id = 'tm-hero-video';
+    frame = document.createElement('iframe');
+    frame.src = 'https://www.youtube-nocookie.com/embed/' + VIDEO_ID +
+      '?autoplay=1&mute=1&loop=1&playlist=' + VIDEO_ID +
+      '&controls=0&modestbranding=1&playsinline=1&rel=0&disablekb=1&iv_load_policy=3&fs=0&autohide=1&enablejsapi=1';
+    frame.title = 'Travel Maker - Egypt film';
+    frame.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture');
+    frame.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+    frame.setAttribute('tabindex', '-1');
+    frame.setAttribute('aria-hidden', 'true');
+    layer.appendChild(frame);
+    var img = art.querySelector('.tm-home-img');
+    if (img) img.insertAdjacentElement('afterend', layer); else art.appendChild(layer);
+    addShield();
+    cover();
+    window.addEventListener('resize', cover);
+
+    /* The player only tells us it is playing if we say we are listening. */
+    var poke = function () {
+      try { frame.contentWindow.postMessage('{"event":"listening","id":"tm-hero"}', '*'); } catch (e) {}
+    };
+    frame.addEventListener('load', function () { poke(); setTimeout(poke, 800); setTimeout(poke, 2000); });
+    var tries = 0, iv = setInterval(function () { poke(); if (++tries > 12) clearInterval(iv); }, 700);
+
+    window.addEventListener('message', function (e) {
+      if (!/youtube(-nocookie)?\.com$/.test((e.origin || '').replace(/^https?:\/\//, ''))) return;
+      var data = e.data;
+      if (typeof data === 'string') { try { data = JSON.parse(data); } catch (err) { return; } }
+      if (!data || !data.event) return;
+      if (data.event === 'onReady') { try { frame.contentWindow.postMessage('{"event":"command","func":"playVideo","args":""}', '*'); } catch (err) {} }
+      if (data.event === 'onStateChange' && (data.info === 1 || data.info === 3)) reveal('player state ' + data.info);
+      if (data.event === 'onStateChange' && (data.info === 2 || data.info === 0)) {
+        try { frame.contentWindow.postMessage('{"event":"command","func":"playVideo","args":""}', '*'); } catch (err) {}
+        if (startedOnce) holdPoster();
+      }
+      /* The player also reports its state inside infoDelivery messages. */
+      if (data.event === 'infoDelivery' && data.info && data.info.playerState === 1) reveal('infoDelivery playing');
+    });
+    /* If the player never answers (autoplay blocked, bot check, video gone),
+       the poster simply stays. */
+  }
+
+  function buildFile(art) {
+    injectCSS();
+    layer = document.createElement('div');
+    layer.id = 'tm-hero-video';
+    var v = document.createElement('video');
+    v.muted = true; v.defaultMuted = true; v.loop = true; v.autoplay = true; v.playsInline = true;
+    v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', '');
+    v.setAttribute('preload', 'auto');
+    v.setAttribute('poster', POSTER);
+    v.setAttribute('aria-hidden', 'true');
+    v.setAttribute('tabindex', '-1');
+    var src = document.createElement('source');
+    src.src = FILE_SRC; src.type = 'video/mp4';
+    v.appendChild(src);
+    layer.appendChild(v);
+    addShield();
+    var img2 = art.querySelector('.tm-home-img');
+    if (img2) img2.insertAdjacentElement('afterend', layer); else art.appendChild(layer);
+    frame = v;
+    v.addEventListener('playing', function () { reveal('video playing'); });
+    v.addEventListener('loadeddata', function () { v.play().catch(function () {}); });
+    v.play().catch(function () {});
+    window.__hero = { mode: 'file', playing: false };
+  }
+
+  function ensure() {
+    var art = document.querySelector('.tm-home-art');
+    if (!art) {
+      if (layer && layer.parentNode) layer.parentNode.removeChild(layer);
+      layer = null; frame = null;
+      return;
+    }
+    if (layer && layer.parentNode === art) return;
+    if (mode === 'file') buildFile(art); else buildYT(art);
+  }
+
+  ensure();
+  document.addEventListener('DOMContentLoaded', ensure);
+  window.addEventListener('load', function () { ensure(); setTimeout(ensure, 600); });
+  try { new MutationObserver(function () { setTimeout(ensure, 50); }).observe(document.documentElement, { childList: true, subtree: true }); } catch (e) {}
+})();
+</script>
 <script type="module" src="app.js"></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
   }
-</script>
-<script>
-/* Home hero hotspots: the three icons inside the poster and its orange button are
-   the navigation. They sit on the painted image (background-size: contain), so the
-   wrapper is sized from the same numbers and re-fitted on resize, and each tap is
-   routed through the site's own tab links so it lands where they went. */
-(function () {
-  var PATHS = ['/apartment', '/transport', '/venue'];
-  var ITEMS = [
-    ['tm-hot-acc', 0, 'Accommodation', false],
-    ['tm-hot-tra', 1, 'Transportation', false],
-    ['tm-hot-eve', 2, 'Events', false],
-    ['tm-go', 0, 'Plan your next stay', true]
-  ];
-  var last = '';
-  function fit(art, p) {
-    var r = art.getBoundingClientRect();
-    if (!r.width || !r.height) return;
-    var s = Math.min(r.width / 1024, r.height / 1280);
-    var w = 1024 * s, h = 1280 * s;
-    var key = Math.round(w) + 'x' + Math.round(h) + '@' + Math.round((r.width - w) / 2) + ',' + Math.round((r.height - h) / 2);
-    if (key === last) return;
-    last = key;
-    p.style.left = ((r.width - w) / 2) + 'px';
-    p.style.top = ((r.height - h) / 2) + 'px';
-    p.style.width = w + 'px';
-    p.style.height = h + 'px';
-    p.style.fontSize = (h * 0.0266).toFixed(2) + 'px';
-  }
-  function build() {
-    var art = document.querySelector('.tm-home-art');
-    if (!art) return;
-    var p = art.querySelector('.tm-poster');
-    if (!p) {
-      p = document.createElement('div');
-      p.className = 'tm-poster';
-      ITEMS.forEach(function (it) {
-        var a = document.createElement('a');
-        a.className = (it[3] ? '' : 'tm-hot ') + it[0];
-        a.href = PATHS[it[1]];
-        a.setAttribute('aria-label', it[2]);
-        a.setAttribute('data-tab', it[1]);
-        if (it[3]) {
-          a.innerHTML = '<span class="tm-go-t">PLAN YOUR NEXT STAY</span><span class="tm-go-ar">\u2192</span>';
-        }
-        a.addEventListener('click', function (ev) {
-          ev.preventDefault();
-          var tabs = document.querySelectorAll('.tm-book-tab');
-          if (tabs[it[1]]) tabs[it[1]].click();
-          else window.location.assign(PATHS[it[1]]);
-        });
-        p.appendChild(a);
-      });
-      art.appendChild(p);
-      last = '';
-    }
-    fit(art, p);
-  }
-  function tick() {
-    var art = document.querySelector('.tm-home-art');
-    var p = art && art.querySelector('.tm-poster');
-    if (art && p) fit(art, p);
-  }
-  window.addEventListener('resize', tick);
-  window.addEventListener('orientationchange', tick);
-  try {
-    new MutationObserver(function () {
-      if (!document.querySelector('.tm-poster')) build(); else tick();
-    }).observe(document.documentElement, { childList: true, subtree: true });
-  } catch (e) {}
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
-  setInterval(tick, 800);
-})();
 </script>
 </body>
 </html>
