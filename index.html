@@ -118,7 +118,7 @@
     if (!box.width || !box.height) return;
     /* Oversize by 20%: the player's own title bar and bottom bar then sit
        outside the artwork and are clipped away, leaving only footage. */
-    var h = Math.max(box.height * 1.2, box.width * 9 / 16);
+    var h = Math.max(box.height * 1.35, box.width * 9 / 16);
     var w = h * 16 / 9;
     frame.style.width = Math.ceil(w) + 'px';
     frame.style.height = Math.ceil(h) + 'px';
