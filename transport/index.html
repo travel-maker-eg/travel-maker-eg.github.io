@@ -417,17 +417,22 @@ body.social-open .pill-2{opacity:1;pointer-events:auto;visibility:visible;transf
     width:152px;height:78px;border-radius:999px;gap:0}
   .fabcluster .navfab .fab-txt,.fabcluster .navfab-2 .fab-txt{font-size:9px}
   /* phone: no floating social strip, and the book/contact buttons dock to the corner */
-  .navfab-2,#social-menu,.fabcluster{display:none!important}
-  .fabcluster{position:fixed!important;left:auto!important;right:12px!important;top:auto!important;
-    bottom:calc(12px + env(safe-area-inset-bottom))!important;transform:none!important;
-    width:124px;height:62px;border-radius:999px}
-  .fabcluster .navfab,.fabcluster .navfab-2{height:26px}
-  .fabcluster .navfab .fab-txt{font-size:8.5px}
-  [dir="rtl"] .fabcluster{right:auto!important;left:12px!important}
-  .engine .wrap{padding-bottom:104px}
-  .fabcluster .navfab,.fabcluster .navfab-2{height:33px;gap:5px}
-  .fabcluster .navfab svg,.fabcluster .navfab-2 svg{width:11px;height:11px}
-  .fabcluster .navfab .fab-txt,.fabcluster .navfab-2 .fab-txt{font-size:8.5px;letter-spacing:.05em}
+  .navfab-2,#social-menu{display:none!important}
+  /* phone: BOOK NOW docks as a solid bottom bar; the page pads below it so nothing hides under it */
+  #fabcluster{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;
+    position:fixed!important;left:0!important;right:0!important;top:auto!important;bottom:0!important;
+    transform:none!important;width:100%!important;height:auto!important;overflow:visible!important;
+    border-radius:0!important;padding:8px 12px calc(8px + env(safe-area-inset-bottom))!important;
+    background:#fff!important;border-top:1px solid rgba(9,28,38,.12)!important;
+    box-shadow:0 -8px 22px rgba(9,28,38,.1)!important;z-index:95!important;gap:8px!important}
+  #fabcluster .navfab{position:static!important;display:flex!important;flex:0 0 auto!important;width:100%!important;
+    height:46px!important;min-height:46px!important;border-radius:999px!important;background:var(--orange)!important;
+    color:#fff!important;transform:none!important;left:auto!important;top:auto!important;right:auto!important;
+    box-shadow:0 6px 18px rgba(241,119,36,.3)!important}
+  #fabcluster .navfab-2,#fabcluster .fabcluster-sep{display:none!important}
+  #fabcluster .navfab .fab-txt{display:block!important;font-size:10px!important;letter-spacing:.12em!important;color:#fff!important}
+  .engine .wrap{padding-bottom:calc(84px + env(safe-area-inset-bottom))!important}
+  body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
   .pill-2{min-width:0;top:calc(84px + env(safe-area-inset-top));left:50%;right:auto;
     transform:translate(-50%,-6px);max-height:calc(100vh - 200px);overflow:auto}
   body.social-open .pill-2{transform:translate(-50%,0)}
@@ -841,16 +846,7 @@ body.social-open .pill-2{opacity:1;pointer-events:auto;visibility:visible;transf
     <p class="copy" data-i18n="© 2026 Travel Maker">© 2026 Travel Maker</p>
   </footer>
 </section>
-<div class="fabcluster" id="fabcluster">
-<button class="navfab navfab-book" type="button" aria-label="Book now" aria-expanded="false" aria-controls="section-menu">
-  <svg viewBox="0 0 24 24"><rect x="3.6" y="5.2" width="16.8" height="15.2" rx="2.6"/><path d="M3.6 10.4h16.8M8.2 3.2v4M15.8 3.2v4"/></svg><span class="fab-txt" data-i18n="Book Now">Book Now</span>
-</button>
-<span class="fabcluster-sep" aria-hidden="true"></span>
 
-<button class="navfab navfab-2" type="button" aria-label="Contact us on social media" aria-expanded="false" aria-controls="social-menu">
-  <svg viewBox="0 0 24 24"><path d="M4.4 5.4h15.2v10.4H9.2L4.4 20z"/></svg><span class="fab-txt" data-i18n="Contact us">Contact us</span>
-</button>
-</div>
 <nav class="pill" id="section-menu" aria-label="Sections">
   <a class="main" data-nav="apartment" href="#apartment"><svg viewBox="0 0 24 24"><path d="M3 21V7l9-4 9 4v14"/><path d="M9 21v-6h6v6"/></svg><span class="s" data-i18n="Stays">Stays</span><span class="l" data-i18n="Accommodation service">Accommodation</span></a>
   <a class="main" data-nav="transport" href="#transport"><svg viewBox="0 0 24 24"><path d="M4 16h16M6 16v3M18 16v3"/><path d="M5 16l1.5-6h11L19 16"/></svg><span class="s" data-i18n="Transport">Transport</span><span class="l" data-i18n="Transportation service">Transportation</span></a>
@@ -1540,5 +1536,15 @@ body.social-open .pill-2{opacity:1;pointer-events:auto;visibility:visible;transf
   apply(LANGS.indexOf(initial) < 0 ? 'en' : initial);
 })();
 </script>
+<div class="fabcluster" id="fabcluster">
+<button class="navfab navfab-book" type="button" aria-label="Book now" aria-expanded="false" aria-controls="section-menu">
+  <svg viewBox="0 0 24 24"><rect x="3.6" y="5.2" width="16.8" height="15.2" rx="2.6"/><path d="M3.6 10.4h16.8M8.2 3.2v4M15.8 3.2v4"/></svg><span class="fab-txt" data-i18n="Book Now">Book Now</span>
+</button>
+<span class="fabcluster-sep" aria-hidden="true"></span>
+
+<button class="navfab navfab-2" type="button" aria-label="Contact us on social media" aria-expanded="false" aria-controls="social-menu">
+  <svg viewBox="0 0 24 24"><path d="M4.4 5.4h15.2v10.4H9.2L4.4 20z"/></svg><span class="fab-txt" data-i18n="Contact us">Contact us</span>
+</button>
+</div>
 </body>
 </html>
