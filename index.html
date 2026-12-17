@@ -904,7 +904,11 @@ body.social-open .pill-2{opacity:1;pointer-events:auto;visibility:visible;transf
 
   /* ---------- navigation ---------- */
   function show(){
-    var h=(location.hash||'#home').replace('#','');
+    var h=(location.hash||'').replace('#','');
+    if(!h){
+      var pm=(location.pathname||'').match(/\/(apartment|transport|venue|contact)\/?$/i);
+      h=pm?pm[1].toLowerCase():'home';
+    }
     var pages=document.querySelectorAll('.page');
     var found=false;
     pages.forEach(function(p){ var on=p.getAttribute('data-page')===h; p.classList.toggle('on',on); if(on) found=true; });
