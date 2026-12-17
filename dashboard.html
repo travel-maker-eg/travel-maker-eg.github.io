@@ -128,6 +128,11 @@ body.on-home footer a{color:#fff}
 .hcard .st{font-size:12.5px;font-weight:600;color:var(--accent)}
 .hcard[data-todo="1"]{cursor:default}
 .hcard[data-todo="1"] .st{color:#98a1a6}
+.tday{max-width:760px;margin:18px 0 0}
+.tday h1{font-size:26px;line-height:1.2;margin:0 0 6px}
+@media(min-width:768px){.tday h1{font-size:30px}}
+.tday p{color:var(--ink2);margin:0}
+.tday .tline{font-size:13px;color:var(--ink2);margin:6px 0 0}
 .hnote{max-width:900px;margin:18px auto 0;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:#fff;border-radius:12px;padding:13px 16px;font-size:13.5px;line-height:1.5}
 .fchip{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#faf7f2;border:1px solid var(--hairline);border-radius:10px;padding:9px 12px;margin:12px 0 2px;font-size:13px;color:var(--ink2)}
 .fchip b{color:var(--ink)}
@@ -194,7 +199,7 @@ body.on-home footer a{color:#fff}
         <button class="btn ghost" id="logout" type="button">Lock</button>
       </div>
     </div>
-<div class="tabs" id="tabs"><button class="tabbtn" type="button" data-view="home" aria-selected="true" id="tabHome">Home</button><button class="tabbtn" type="button" data-view="overview" aria-selected="false" id="tabOverview">Overview</button><button class="tabbtn" type="button" data-view="list" aria-selected="false" id="tabList">Bookings</button><button class="langbtn" type="button" id="langBtn" aria-label="Language">AR</button></div>
+<div class="tabs" id="tabs"><button class="tabbtn" type="button" data-view="home" aria-selected="true" id="tabHome">Home</button><button class="tabbtn" type="button" data-view="today" aria-selected="false" id="tabToday">Today</button><button class="tabbtn" type="button" data-view="overview" aria-selected="false" id="tabOverview">Overview</button><button class="tabbtn" type="button" data-view="list" aria-selected="false" id="tabList">Bookings</button><button class="langbtn" type="button" id="langBtn" aria-label="Language">AR</button></div>
 <div id="homeView">
 <div class="hwrap">
 <h1 class="htitle">Travel work</h1>
@@ -210,15 +215,24 @@ body.on-home footer a{color:#fff}
 <div class="hnote" id="hNote" hidden></div>
 </div>
 </div>
+<div id="todayView" hidden></div>
+<div id="settingsView" hidden>
+<div class="tday"><h1 id="setTitle">Settings</h1><p id="setSub">Password and language. Nothing else lives here.</p></div>
+<div class="ov"><h2>Language</h2>
+<p style="margin:0 0 4px"><button class="btn" type="button" id="setEn">English</button> <button class="btn" type="button" id="setAr">العربية</button></p>
+<p class="ovempty" style="margin:6px 0 0">The whole dashboard follows this, and every request page too.</p></div>
+<div class="ov"><h2>Password</h2>
+<div class="note" id="cpPanel">
+  <b style="display:block;margin:0 0 10px">Change your password</b>
+  <div class="field"><label for="cpCur">Current password</label><input id="cpCur" type="password" autocomplete="current-password"></div>
+  <div class="field"><label for="cpNew">New password (8 characters or more)</label><input id="cpNew" type="password" autocomplete="new-password"></div>
+  <div class="field"><label for="cpNew2">Repeat the new password</label><input id="cpNew2" type="password" autocomplete="new-password"></div>
+  <p style="margin:0"><button class="btn primary" id="cpSave" type="button">Save password</button> <button class="btn" id="cpCancel" type="button">Cancel</button> <span class="saved" id="cpMsg"></span></p>
+</div>
+</div>
+</div>
 <div id="overviewView"><div id="ovMoney" class="note" style="margin-top:14px"></div><div class="ov" id="ovToday"></div><div class="ov" id="ovTomorrow"></div><div class="ov" id="ovStayover"></div><div class="ov" id="ovNew"></div></div>
 <div id="listView" hidden><div class="filters" id="filters"></div>
-    <div class="note" id="cpPanel" hidden>
-      <b style="display:block;margin:0 0 10px">Change your password</b>
-      <div class="field"><label for="cpCur">Current password</label><input id="cpCur" type="password" autocomplete="current-password"></div>
-      <div class="field"><label for="cpNew">New password (8 characters or more)</label><input id="cpNew" type="password" autocomplete="new-password"></div>
-      <div class="field"><label for="cpNew2">Repeat the new password</label><input id="cpNew2" type="password" autocomplete="new-password"></div>
-      <p style="margin:0"><button class="btn primary" id="cpSave" type="button">Save password</button> <button class="btn" id="cpCancel" type="button">Cancel</button> <span class="saved" id="cpMsg"></span></p>
-    </div>
     <p class="meta" id="stamp"></p>
     <div class="error" id="listErr"></div>
 
@@ -485,6 +499,7 @@ try { LANG = localStorage.getItem('tmDashLang') || 'en'; } catch (e) {}
 var TXT = {
   en: {
     overview: 'Overview', list: 'Bookings',
+    setTitle: 'Settings', setSub: 'Password and language. Nothing else lives here.', setLangLbl: 'Language', setPwLbl: 'Password',
     today: 'Today', tomorrow: 'Tomorrow', needAction: 'Reservations need actions',
     arrival: 'Arrival', departure: 'Departure',
     emptyArrToday: 'No arrivals today.', emptyDepToday: 'No departures today.',
@@ -497,6 +512,7 @@ var TXT = {
   },
   ar: {
     overview: 'نظرة عامة', list: 'الحجوزات',
+    setTitle: 'الإعدادات', setSub: 'كلمة السر واللغة. مفيش حاجة تانية هنا.', setLangLbl: 'اللغة', setPwLbl: 'كلمة السر',
     today: 'اليوم', tomorrow: 'بكرة', needAction: 'حجوزات محتاجة إجراء',
     arrival: 'وصول', departure: 'مغادرة',
     emptyArrToday: 'مفيش وصول النهاردة.', emptyDepToday: 'مفيش مغادرة النهاردة.',
@@ -561,11 +577,11 @@ function stayingOver(r, day) {
 }
 function ovDates(r) {
   var kind = kindOf(r);
-  if (kind === 'transport') return cleanDate(r.arrivalDate).slice(0, 10) || '—';
-  if (kind === 'venue') return cleanDate(r.checkin).slice(0, 10) || '—';
+  if (kind === 'transport') return shortDate(cleanDate(r.arrivalDate).slice(0, 10)) || '—';
+  if (kind === 'venue') return shortDate(cleanDate(r.checkin).slice(0, 10)) || '—';
   var a = cleanDate(r.checkin).slice(0, 10);
   var b = cleanDate(r.checkout).slice(0, 10);
-  return (a || '—') + (b ? ' → ' + b : '');
+  return spanText(a, b) || '—';
 }
 function ovRow(r) {
   return '<button class="ovrow" type="button" data-ref="' + esc(r.reference) + '">' +
@@ -605,6 +621,44 @@ function moneyTotalsHtml() {
     '<span>' + esc(t('outstanding')) + '</span><b style="text-align:end;color:var(--ink);white-space:nowrap">' + cash(feesEgp - paidEgp) + '</b>' +
     '</div></div>';
 }
+function paintSettings() {
+  if ($('setTitle')) $('setTitle').textContent = t('setTitle');
+  if ($('setSub')) $('setSub').textContent = t('setSub');
+  var en = $('setEn'), ar = $('setAr');
+  if (en) en.setAttribute('aria-pressed', String(LANG !== 'ar'));
+  if (ar) ar.setAttribute('aria-pressed', String(LANG === 'ar'));
+}
+function setLang(next) {
+  LANG = next;
+  try { localStorage.setItem('tmDashLang', LANG); } catch (err) {}
+  paintTabs();
+  paintOverview();
+  paintSummary();
+  if (typeof paintToday === 'function') paintToday();
+  if (typeof paintHome === 'function') paintHome();
+  if (typeof paintSettings === 'function') paintSettings();
+  paintList();
+}
+function needsActionToday(r, day) {
+  if (r.status !== 'New') return false;
+  return onDay(r, day) || stayingOver(r, day);
+}
+function paintToday() {
+  var box = $('todayView');
+  if (!box) return;
+  var day = dayShift(0);
+  var live = function (r) { return r.status !== 'Cancelled'; };
+  var arr = rows.filter(function (r) { return live(r) && onDay(r, day); });
+  var dep = rows.filter(function (r) { return live(r) && leavingToday(r, day); });
+  var act = rows.filter(function (r) { return needsActionToday(r, day); });
+  box.innerHTML = '<div class="tday"><h1>' + esc(t('today')) + '</h1>' +
+    '<p>' + esc(fmtDate(day)) + '</p>' +
+    '<p class="tline">' + arr.length + ' arriving · ' + dep.length + ' leaving · ' + act.length + ' need action</p></div>' +
+    '<div class="ov" id="tdArr"></div><div class="ov" id="tdDep"></div><div class="ov" id="tdAct"></div>';
+  ovSection('tdArr', t('arrival'), arr, t('emptyArrToday'));
+  ovSection('tdDep', t('departure'), dep, t('emptyDepToday'));
+  ovSection('tdAct', t('needAction'), act, t('emptyNew'));
+}
 function paintOverview() {
   var today = dayShift(0), tomorrow = dayShift(1);
   $('ovMoney').innerHTML = moneyTotalsHtml();
@@ -627,6 +681,9 @@ function paintTabs() {
   $('tabList').setAttribute('aria-selected', String(VIEW === 'list'));
   $('langBtn').textContent = t('lang');
   $('overviewView').hidden = VIEW !== 'overview';
+  if ($('todayView')) $('todayView').hidden = VIEW !== 'today';
+  if ($('settingsView')) $('settingsView').hidden = VIEW !== 'settings';
+  if ($('tabToday')) { $('tabToday').textContent = t('today'); $('tabToday').setAttribute('aria-selected', String(VIEW === 'today')); }
   $('listView').hidden = VIEW !== 'list';
   if ($('homeView')) $('homeView').hidden = VIEW !== 'home';
   if ($('tabHome')) { $('tabHome').textContent = 'Home'; $('tabHome').setAttribute('aria-selected', String(VIEW === 'home')); }
@@ -640,6 +697,9 @@ function setView(next) {
   VIEW = next;
   paintTabs();
   if (VIEW === 'overview') paintOverview();
+  if (VIEW === 'list') paintList();
+  if (VIEW === 'today' && typeof paintToday === 'function') paintToday();
+  if (VIEW === 'settings' && typeof paintSettings === 'function') paintSettings();
   if (VIEW === 'home' && typeof paintHome === 'function') paintHome();
   window.scrollTo(0, 0);
 }
@@ -675,13 +735,13 @@ function paintList() {
   if (typeof paintTabs === 'function') paintTabs();
   paintSummary();
   paintStrip();
+  if (typeof paintChip === 'function') paintChip();
 }
 
 
 /* ---------- Home page ---------- */
 var KIND = '';
 var RANGE = null;
-
 function rowStart(r) { return arrivalOf(r); }
 function rowEnd(r) {
   if (kindOf(r) !== 'apartment') return arrivalOf(r);
@@ -736,6 +796,7 @@ function paintHome() {
   var fresh = rows.filter(function (r) { return r.status === 'New'; });
   var arriving = live.filter(function (r) { return onDay(r, today); }).length;
   var leaving = live.filter(function (r) { return leavingToday(r, today); }).length;
+  var actNow = rows.filter(function (r) { return needsActionToday(r, today); }).length;
   var apt = rows.filter(function (r) { return kindOf(r) === 'apartment'; }).length;
   var tra = rows.filter(function (r) { return kindOf(r) === 'transport'; }).length;
   var ven = rows.filter(function (r) { return kindOf(r) === 'venue'; }).length;
@@ -744,7 +805,7 @@ function paintHome() {
   html += homeCard('Overview', "Today's bookings, requests and money at a glance",
     rows.length + (rows.length === 1 ? ' request' : ' requests') + ' · ' + fresh.length + ' new', false, 'overview');
   html += homeCard('Today', 'What is arriving, going out and needs action today',
-    arriving + ' arriving · ' + leaving + ' leaving today', false, 'today');
+    arriving + ' arriving · ' + leaving + ' leaving · ' + actNow + ' need action', false, 'today');
   html += homeCard('Requests', 'Every request sent from the three pages, newest first, with its reference and status',
     rows.length + (rows.length === 1 ? ' request' : ' requests') + ' · ' + fresh.length + ' waiting', false, 'requests');
   html += homeCard('Apartments', 'The apartment inventory and how many are free tonight',
@@ -756,7 +817,7 @@ function paintHome() {
   html += homeCard('Availability', 'The calendar behind the strip at the top',
     'Calendar not built yet', true, 'availability');
   html += homeCard('Files', 'Sheets and documents for the bookings', 'Not built yet', true, 'files');
-  html += homeCard('Settings', 'Password, language and the sheet behind the dashboard',
+  html += homeCard('Settings', 'The password for this dashboard and the language it speaks',
     'Password and language', false, 'settings');
   grid.innerHTML = html;
   paintChip();
@@ -766,19 +827,14 @@ function homeGo(act) {
   var note = $('hNote');
   if (note) { note.hidden = true; note.textContent = ''; }
   if (act === 'overview') { clearScope(); setView('overview'); return; }
-  if (act === 'today') {
-    clearScope(); setView('overview');
-    var el = $('ovToday');
-    if (el && el.scrollIntoView) el.scrollIntoView({ block: 'start', behavior: 'smooth' });
-    return;
-  }
+  if (act === 'today') { clearScope(); setView('today'); return; }
   if (act === 'requests') { clearScope(); filter = 'All'; paintFilters(); setView('list'); paintList(); return; }
   if (act === 'apartments') { RANGE = null; KIND = 'apartment'; filter = 'All'; paintFilters(); setView('list'); paintList(); return; }
   if (act === 'transport') { RANGE = null; KIND = 'transport'; filter = 'All'; paintFilters(); setView('list'); paintList(); return; }
   if (act === 'venues') { RANGE = null; KIND = 'venue'; filter = 'All'; paintFilters(); setView('list'); paintList(); return; }
   if (act === 'settings') {
-    clearScope(); setView('list'); paintList();
-    if ($('cpPanel')) { $('cpPanel').hidden = false; $('cpCur').value = ''; $('cpNew').value = ''; $('cpNew2').value = ''; $('cpMsg').textContent = ''; }
+    clearScope(); setView('settings');
+    if ($('cpCur')) { $('cpCur').value = ''; $('cpNew').value = ''; $('cpNew2').value = ''; $('cpMsg').textContent = ''; }
     return;
   }
   if (note) {
@@ -960,6 +1016,7 @@ function load(silent) {
     paintList();
     if (typeof paintHome === 'function') paintHome();
     if (typeof paintLook === 'function') paintLook();
+    if (typeof paintToday === 'function' && VIEW === 'today') paintToday();
     $('stamp').textContent = 'Updated ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
   }).catch(function () {
     $('listErr').textContent = 'Could not reach the server. Try Refresh.';
@@ -983,10 +1040,11 @@ $('go').addEventListener('click', login);
 $('pw').addEventListener('keydown', function (e) { if (e.key === 'Enter') login(); });
 
 $('cpBtn').addEventListener('click', function () {
-  $('cpPanel').hidden = !$('cpPanel').hidden;
-  if (!$('cpPanel').hidden) { $('cpCur').value = ''; $('cpNew').value = ''; $('cpNew2').value = ''; $('cpMsg').textContent = ''; $('cpCur').focus(); }
+  setView('settings');
+  $('cpCur').value = ''; $('cpNew').value = ''; $('cpNew2').value = ''; $('cpMsg').textContent = '';
+  $('cpCur').focus();
 });
-$('cpCancel').addEventListener('click', function () { $('cpPanel').hidden = true; });
+$('cpCancel').addEventListener('click', function () { $('cpCur').value = ''; $('cpNew').value = ''; $('cpNew2').value = ''; $('cpMsg').textContent = ''; });
 $('cpSave').addEventListener('click', function () {
   var cur = $('cpCur').value, next = $('cpNew').value, again = $('cpNew2').value;
   if (next.length < 8) { $('cpMsg').textContent = 'at least 8 characters'; return; }
@@ -1053,15 +1111,8 @@ function cardRest(card) {
 
 $('tabs').addEventListener('click', function (e) {
   var b = e.target.closest('[data-view]');
-  if (b) { setView(b.getAttribute('data-view')); return; }
-  if (e.target.closest('#langBtn')) {
-    LANG = LANG === 'ar' ? 'en' : 'ar';
-    try { localStorage.setItem('tmDashLang', LANG); } catch (err) {}
-    paintTabs();
-    paintOverview();
-    paintSummary();
-    paintList();
-  }
+  if (b) { clearScope(); setView(b.getAttribute('data-view')); return; }
+  if (e.target.closest('#langBtn')) { setLang(LANG === 'ar' ? 'en' : 'ar'); }
 });
 
 $('overviewView').addEventListener('click', function (e) {
@@ -1210,6 +1261,12 @@ if ($('hGo')) $('hGo').addEventListener('click', checkRequests);
 if ($('hGrid')) $('hGrid').addEventListener('click', function (e) {
   var b = e.target.closest('[data-act]');
   if (b) homeGo(b.getAttribute('data-act'));
+});
+if ($('setEn')) $('setEn').addEventListener('click', function () { setLang('en'); });
+if ($('setAr')) $('setAr').addEventListener('click', function () { setLang('ar'); });
+if ($('todayView')) $('todayView').addEventListener('click', function (e) {
+  var row = e.target.closest('[data-ref]');
+  if (row && row.getAttribute('data-ref')) openDetail(row.getAttribute('data-ref'));
 });
 if ($('hLook')) $('hLook').addEventListener('click', function (e) {
   var row = e.target.closest('[data-ref]');
