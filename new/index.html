@@ -283,6 +283,16 @@ body.social-open .pill-2{opacity:1;pointer-events:auto;visibility:visible;transf
 .ref .sub{flex-basis:100%;font-size:12.5px;line-height:1.75;color:var(--soft)}
 .ref.warn{border-color:#e0c3ae}
 .ref.warn .sub{color:var(--orange-ink)}
+.ref-act{grid-column:1 / -1;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:4px}
+.ref-btn{display:inline-flex;align-items:center;justify-content:center;background:var(--navy);color:#fff;
+  text-decoration:none;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+  padding:12px 18px;border-radius:2px}
+.ref-btn:hover{background:#0d2a38}
+.ref-copy,.ref-wa{background:transparent;border:1px solid var(--hair);color:var(--navy);font:inherit;
+  font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:11px 14px;
+  border-radius:2px;cursor:pointer;text-decoration:none;line-height:1}
+.ref-wa{border-color:transparent;color:var(--orange-ink);text-decoration:underline;padding:11px 2px}
+[dir="rtl"] .ref-act{justify-content:flex-start}
 
 /* ---------- contact page ---------- */
 .contact-grid .fld{grid-column:span 4}
@@ -991,7 +1001,16 @@ body.social-open .pill-2{opacity:1;pointer-events:auto;visibility:visible;transf
       .catch(function(){ return null; });
   }
 
-  function panel(form,code,state){
+  var DASH='https://travel-maker-eg.github.io/dashboard.html';
+  var PT={
+    en:{k:'Request reference',saving:'Saving your request...',sub:'Your request is saved. Our reservation team will confirm the price and availability.',failed:'We could not reach the dashboard. Send the details on WhatsApp so the team sees them.',dash:'Open dashboard',copy:'Copy',copied:'Copied',wa:'Send it on WhatsApp instead'},
+    ar:{k:'رقم الطلب',saving:'بنسجل طلبك...',sub:'طلبك اتسجل. فريق الحجوزات هيكلمك لتأكيد السعر والإتاحة.',failed:'معرفناش نوصل للداشبورد. ابعتها على واتساب عشان الفريق يشوفها.',dash:'افتح الداشبورد',copy:'نسخ',copied:'اتنسخ',wa:'ابعتها على واتساب بدل كده'},
+    it:{k:'Riferimento richiesta',saving:'Salvataggio della richiesta...',sub:'La tua richiesta è salvata. Il nostro team prenotazioni confermerà prezzo e disponibilità.',failed:'Non siamo riusciti a raggiungere la dashboard. Invia i dettagli su WhatsApp così il team li vede.',dash:'Apri la dashboard',copy:'Copia',copied:'Copiato',wa:'Invia su WhatsApp'},
+    es:{k:'Referencia de la solicitud',saving:'Guardando tu solicitud...',sub:'Tu solicitud está guardada. Nuestro equipo de reservas confirmará el precio y la disponibilidad.',failed:'No pudimos conectar con el panel. Envía los detalles por WhatsApp para que el equipo los vea.',dash:'Abrir el panel',copy:'Copiar',copied:'Copiado',wa:'Enviar por WhatsApp'},
+    de:{k:'Anfragenummer',saving:'Anfrage wird gespeichert...',sub:'Ihre Anfrage ist gespeichert. Unser Reservierungsteam bestätigt Preis und Verfügbarkeit.',failed:'Das Dashboard war nicht erreichbar. Senden Sie die Details per WhatsApp, damit das Team sie sieht.',dash:'Dashboard öffnen',copy:'Kopieren',copied:'Kopiert',wa:'Per WhatsApp senden'}
+  };
+  function ptext(){ var l=document.documentElement.lang||'en'; return PT[l]||PT.en; }
+  function panel(form,code,state,waText){
     var box=form.querySelector('.ref');
     if(!box){
       box=document.createElement('div');
@@ -1000,12 +1019,30 @@ body.social-open .pill-2{opacity:1;pointer-events:auto;visibility:visible;transf
       form.insertBefore(box, m||null);
     }
     box.classList.toggle('warn', state==='failed');
-    var sub = state==='saving' ? 'Saving your request to the Travel Maker dashboard.'
-            : state==='saved'  ? 'Saved to the Travel Maker dashboard. The team answers on WhatsApp.'
-            : 'We could not reach the dashboard, so please send the message on WhatsApp.';
-    box.innerHTML='<div class="k">Request reference</div><div class="code">'+code+
-      '</div><div class="sub">'+sub+'</div>';
+    var T=ptext();
+    if(state==='saving'){
+      box.innerHTML='<div class="k">'+T.k+'</div><div class="code">'+code+'</div><div class="sub">'+T.saving+'</div>';
+      return;
+    }
+    var wa='https://wa.me/'+WA+'?text='+encodeURIComponent(waText||'');
+    var act='<div class="ref-act">'
+      + (state==='failed' ? '' : '<a class="ref-btn" href="'+DASH+'" target="_blank" rel="noopener">'+T.dash+'</a>')
+      + '<button type="button" class="ref-copy" data-copy="'+code+'">'+T.copy+'</button>'
+      + '<a class="ref-wa" href="'+wa+'" target="_blank" rel="noopener">'+T.wa+'</a>'
+      + '</div>';
+    box.innerHTML='<div class="k">'+T.k+'</div><div class="code">'+code+'</div>'
+      + '<div class="sub">'+(state==='failed'?T.failed:T.sub)+'</div>'+act;
   }
+  document.addEventListener('click',function(ev){
+    var b=ev.target.closest?ev.target.closest('.ref-copy'):null;
+    if(!b) return;
+    ev.preventDefault();
+    var txt=b.getAttribute('data-copy')||'';
+    var done=function(){ b.textContent=ptext().copied; setTimeout(function(){ b.textContent=ptext().copy; },1600); };
+    if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done,function(){}); }
+    else{ var ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select();
+          try{ document.execCommand('copy'); done(); }catch(e){} document.body.removeChild(ta); }
+  });
 
   /* ---------- engines ---------- */
   document.querySelectorAll('form[data-kind]').forEach(function(f){
@@ -1122,23 +1159,14 @@ body.social-open .pill-2{opacity:1;pointer-events:auto;visibility:visible;transf
       });
       lines.push('','*Request reference*: '+ref,'','(Sent from the Travel Maker preview page.)');
       var sendText=lines.join('\n');
-      if(!TM_NOTIFY_ON){ window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(sendText),'_blank'); }
 
       panel(f,ref,'saving');
       var btn=f.querySelector('button[type="submit"]');
       if(btn){ btn.disabled=true; }
-      var sent=TM_NOTIFY_ON?notifyTeam(sendText):Promise.resolve(false);
+      notifyTeam(sendText);
       saveRequest(booking).then(function(res){
         if(btn){ btn.disabled=false; }
-        panel(f,ref,(res&&res.ok)?'saved':'failed');
-        if(TM_NOTIFY_ON){
-          sent.then(function(ok){
-            var sub=f.querySelector('.ref .sub');
-            if(sub){ sub.textContent = ok
-              ? 'Sent to the Travel Maker team on WhatsApp.'
-              : 'Saved to the dashboard. The WhatsApp copy did not go through, but the team sees it in the dashboard.'; }
-          });
-        }
+        panel(f,ref,(res&&res.ok)?'saved':'failed',sendText);
       });
     });
   });
