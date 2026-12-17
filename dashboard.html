@@ -203,12 +203,10 @@ body.on-home footer a{color:#fff}
     <div class="toolbar">
       
       <div style="display:flex;gap:6px">
-        <button class="btn" id="refresh" type="button">Refresh</button>
         <button class="btn" id="cpBtn" type="button">Change password</button>
-        <button class="btn ghost" id="logout" type="button">Lock</button>
       </div>
     </div>
-<div class="tabs" id="tabs"><button class="tabbtn" type="button" data-view="home" aria-selected="true" id="tabHome">Home</button><button class="tabbtn" type="button" data-view="today" aria-selected="false" id="tabToday">Today</button><button class="tabbtn" type="button" data-view="overview" aria-selected="false" id="tabOverview">Overview</button><button class="tabbtn" type="button" data-view="list" aria-selected="false" id="tabList">Bookings</button><button class="langbtn" type="button" id="langBtn" aria-label="Language">AR</button></div>
+<div class="tabs" id="tabs"><button class="tabbtn" type="button" data-view="home" aria-selected="true" id="tabHome">Home</button><button class="tabbtn" type="button" data-view="overview" aria-selected="false" id="tabOverview">Overview</button></div>
 <div id="homeView">
 <div class="hwrap">
 <h1 class="htitle">Travel work</h1>
@@ -757,17 +755,14 @@ function paintOverview() {
 }
 function paintTabs() {
   $('tabOverview').textContent = t('overview');
-  $('tabList').textContent = t('list');
   $('tabOverview').setAttribute('aria-selected', String(VIEW === 'overview'));
-  $('tabList').setAttribute('aria-selected', String(VIEW === 'list'));
-  $('langBtn').textContent = t('lang');
   $('overviewView').hidden = VIEW !== 'overview';
   if ($('todayView')) $('todayView').hidden = VIEW !== 'today';
   if ($('settingsView')) $('settingsView').hidden = VIEW !== 'settings';
   var isSvc = VIEW === 'apartments' || VIEW === 'transport' || VIEW === 'venues';
   if ($('svcView')) $('svcView').hidden = !isSvc;
   if ($('infoView')) $('infoView').hidden = !(VIEW === 'availability' || VIEW === 'files');
-  if ($('tabToday')) { $('tabToday').textContent = t('today'); $('tabToday').setAttribute('aria-selected', String(VIEW === 'today')); }
+
   $('listView').hidden = VIEW !== 'list';
   if ($('homeView')) $('homeView').hidden = VIEW !== 'home';
   if ($('tabHome')) { $('tabHome').textContent = 'Home'; $('tabHome').setAttribute('aria-selected', String(VIEW === 'home')); }
@@ -1158,8 +1153,8 @@ $('cpSave').addEventListener('click', function () {
   });
 });
 
-$('refresh').addEventListener('click', function () { load(); });
-$('logout').addEventListener('click', lock);
+if ($('refresh')) $('refresh').addEventListener('click', function () { load(); });
+if ($('logout')) $('logout').addEventListener('click', lock);
 
 $('filters').addEventListener('click', function (e) {
   var b = e.target.closest('[data-f]');
