@@ -212,6 +212,7 @@ body.social-open .pill-2{opacity:1;pointer-events:auto;visibility:visible;transf
 
 /* ---------- booking engine ---------- */
 .engine{background:var(--paper);border-top:1px solid var(--hair-2)}
+.engine{scroll-margin-top:10px}
 .engine .wrap{padding:clamp(44px,6vw,76px) 22px clamp(40px,5vw,64px)}
 .engine h2{font-family:var(--sans);font-weight:500;letter-spacing:-.01em;font-size:clamp(23px,2.6vw,32px);text-align:center;
   margin:0 0 clamp(26px,3.4vw,40px);color:var(--navy);line-height:1.28}
@@ -878,6 +879,21 @@ body.social-open .pill-2{opacity:1;pointer-events:auto;visibility:visible;transf
   }
   window.addEventListener('hashchange',show);
   document.addEventListener('DOMContentLoaded',show);
+
+  /* the three menu items open that service's booking form straight away */
+  document.querySelectorAll('#section-menu a.main[data-nav]').forEach(function(a){
+    a.addEventListener('click',function(ev){
+      var k=a.getAttribute('data-nav');
+      var target=document.getElementById('engine-'+k);
+      if(!target) return;
+      ev.preventDefault();
+      if((location.hash||'').replace('#','')!==k){ location.hash='#'+k; }
+      else { show(); }
+      var go=function(){ target.scrollIntoView({behavior:'auto',block:'start'}); };
+      requestAnimationFrame(function(){ requestAnimationFrame(go); });
+      setTimeout(go,140);
+    });
+  });
 
   /* ---------- section menu: a small button that opens the pill ---------- */
   var fab=document.querySelector('.navfab-book');
