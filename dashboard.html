@@ -128,6 +128,15 @@ body.on-home footer a{color:#fff}
 .hcard .st{font-size:12.5px;font-weight:600;color:var(--accent)}
 .hcard[data-todo="1"]{cursor:default}
 .hcard[data-todo="1"] .st{color:#98a1a6}
+.svcstrip{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end;border:1px solid var(--hairline);border-radius:12px;padding:12px;margin:14px 0 4px;background:#faf8f6;max-width:760px}
+@media(min-width:768px){.svcstrip{grid-template-columns:1fr 1fr .8fr auto;gap:14px}}
+.svcstrip .f{min-width:0}
+.svcstrip label{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink2);font-weight:700;margin:0 0 5px;display:block}
+.svcstrip input,.svcstrip select{width:100%;min-width:0;font-family:inherit;font-size:15px;padding:9px 11px;border:1px solid #d8d5d6;border-radius:9px;background:#fff;box-sizing:border-box}
+.svcstrip button{height:42px;white-space:nowrap}
+.scount{display:flex;align-items:baseline;gap:10px;margin:16px 0 4px;max-width:760px}
+.scount b{font-size:26px;line-height:1;color:var(--accent);font-variant-numeric:tabular-nums}
+.scount span{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:#8b959a;font-weight:700}
 .tday{max-width:760px;margin:18px 0 0}
 .tday h1{font-size:26px;line-height:1.2;margin:0 0 6px}
 @media(min-width:768px){.tday h1{font-size:30px}}
@@ -216,6 +225,8 @@ body.on-home footer a{color:#fff}
 </div>
 </div>
 <div id="todayView" hidden></div>
+<div id="svcView" hidden></div>
+<div id="infoView" hidden></div>
 <div id="settingsView" hidden>
 <div class="tday"><h1 id="setTitle">Settings</h1><p id="setSub">Password and language. Nothing else lives here.</p></div>
 <div class="ov"><h2>Language</h2>
@@ -501,6 +512,11 @@ var TXT = {
     overview: 'Overview', list: 'Bookings',
     setTitle: 'Settings', setSub: 'Password and language. Nothing else lives here.', setLangLbl: 'Language', setPwLbl: 'Password',
     today: 'Today', tomorrow: 'Tomorrow', needAction: 'Reservations need actions',
+    aptTitle: 'Apartments', traTitle: 'Transport', venTitle: 'Venues', avTitle: 'Availability', fiTitle: 'Files',
+    aptDesc: 'Every apartment request, with the dates and the guests', traDesc: 'Every transfer request, with the pickup and the guests', venDesc: 'Every venue request, with the event date and the guests',
+    guests: 'Guests', svcReq: 'requests', svcOnDates: 'on those dates', svcEmpty: 'Nothing here yet.',
+    avBody: 'The calendar behind the strip. It is not built yet, so this page has nothing on it.',
+    fiBody: 'Sheets and documents for the bookings. Not built yet, so this page has nothing on it.',
     arrival: 'Arrival', departure: 'Departure',
     emptyArrToday: 'No arrivals today.', emptyDepToday: 'No departures today.',
     emptyArrTomorrow: 'No arrivals tomorrow.', emptyDepTomorrow: 'No departures tomorrow.',
@@ -514,6 +530,11 @@ var TXT = {
     overview: 'نظرة عامة', list: 'الحجوزات',
     setTitle: 'الإعدادات', setSub: 'كلمة السر واللغة. مفيش حاجة تانية هنا.', setLangLbl: 'اللغة', setPwLbl: 'كلمة السر',
     today: 'اليوم', tomorrow: 'بكرة', needAction: 'حجوزات محتاجة إجراء',
+    aptTitle: 'الشقق', traTitle: 'المواصلات', venTitle: 'الفينيو', avTitle: 'الإتاحة', fiTitle: 'الملفات',
+    aptDesc: 'كل طلبات الشقق، بالتواريخ والضيوف', traDesc: 'كل طلبات المواصلات، بالمشوار والضيوف', venDesc: 'كل طلبات الفينيو، بتاريخ الحفلة والضيوف',
+    guests: 'ضيوف', svcReq: 'طلبات', svcOnDates: 'في التواريخ دي', svcEmpty: 'مفيش حاجة هنا لسه.',
+    avBody: 'التقويم اللي تحت الشريط. لسه مش موجود، فالصفحة دي فاضية.',
+    fiBody: 'شيتات وملفات الحجوزات. لسه مش موجودة، فالصفحة دي فاضية.',
     arrival: 'وصول', departure: 'مغادرة',
     emptyArrToday: 'مفيش وصول النهاردة.', emptyDepToday: 'مفيش مغادرة النهاردة.',
     emptyArrTomorrow: 'مفيش وصول بكرة.', emptyDepTomorrow: 'مفيش مغادرة بكرة.',
@@ -639,6 +660,66 @@ function setLang(next) {
   if (typeof paintSettings === 'function') paintSettings();
   paintList();
 }
+var SVC = { kind: '', arr: '', dep: '', guests: 2 };
+var SVC_TITLE = { apartment: 'aptTitle', transport: 'traTitle', venue: 'venTitle' };
+var SVC_DESC = { apartment: 'aptDesc', transport: 'traDesc', venue: 'venDesc' };
+function overlapsDates(r, a, b) {
+  if (a && !b) b = a;
+  if (b && !a) a = b;
+  if (!a && !b) return true;
+  var st = rowStart(r), en = rowEnd(r);
+  if (!st) return false;
+  return st <= b && en >= a;
+}
+function guestsOptions(sel) {
+  var out = '';
+  for (var i = 1; i <= 10; i++) out += '<option value="' + i + '"' + (Number(sel) === i ? ' selected' : '') + '>' + i + '</option>';
+  return out;
+}
+function paintSvc() {
+  var box = $('svcView');
+  if (!box || !SVC.kind) return;
+  var all = rows.filter(function (r) { return r.status !== 'Cancelled' && kindOf(r) === SVC.kind; });
+  var hits = all.filter(function (r) {
+    if (SVC.guests > 1) { var p = Number(r.people) || 0; if (p && p < SVC.guests) return false; }
+    return overlapsDates(r, SVC.arr, SVC.dep);
+  });
+  var when = '';
+  if (SVC.arr || SVC.dep) when = fmtDate(SVC.arr) + (SVC.dep && SVC.dep !== SVC.arr ? ' → ' + fmtDate(SVC.dep) : '') + ' · ';
+  var sub = when ? 'Showing ' + when + hits.length + ' of ' + all.length : t(SVC_DESC[SVC.kind] || 'list');
+  box.innerHTML = '<div class="tday"><h1>' + esc(t(SVC_TITLE[SVC.kind] || 'list')) + '</h1>' +
+    '<p class="tline">' + esc(sub) + '</p></div>' +
+    '<form class="svcstrip" id="svcStrip" autocomplete="off">' +
+      '<div class="f"><label for="svcArr">' + esc(t('arrival')) + '</label><input id="svcArr" type="date" value="' + esc(SVC.arr) + '"></div>' +
+      '<div class="f"><label for="svcDep">' + esc(t('departure')) + '</label><input id="svcDep" type="date" value="' + esc(SVC.dep) + '"></div>' +
+      '<div class="f"><label for="svcGuests">' + esc(t('guests')) + '</label><select id="svcGuests">' + guestsOptions(SVC.guests) + '</select></div>' +
+      '<button class="btn primary" type="submit">Check requests</button>' +
+    '</form>' +
+    '<div class="scount"><b>' + hits.length + '</b><span>' + esc(t('svcReq')) + (SVC.arr || SVC.dep ? ' · ' + esc(t('svcOnDates')) : '') + '</span></div>' +
+    '<div class="ov" id="svcRows"></div>';
+  $('svcRows').innerHTML = hits.length
+    ? hits.map(ovRow).join('')
+    : '<p class="ovempty">' + esc(t('svcEmpty')) + '</p>';
+  $('svcStrip').addEventListener('submit', function (e) { e.preventDefault(); readSvc(); });
+  $('svcArr').addEventListener('change', readSvc);
+  $('svcDep').addEventListener('change', readSvc);
+  $('svcGuests').addEventListener('change', readSvc);
+}
+function readSvc() {
+  var a = $('svcArr') ? $('svcArr').value : '';
+  var b = $('svcDep') ? $('svcDep').value : '';
+  if (a && b && b < a) { var t2 = a; a = b; b = t2; }
+  SVC.arr = a; SVC.dep = b;
+  SVC.guests = $('svcGuests') ? Number($('svcGuests').value) || 1 : 1;
+  paintSvc();
+}
+function paintInfo() {
+  var box = $('infoView');
+  if (!box) return;
+  var av = VIEW === 'availability';
+  box.innerHTML = '<div class="tday"><h1>' + esc(t(av ? 'avTitle' : 'fiTitle')) + '</h1>' +
+    '<p>' + esc(t(av ? 'avBody' : 'fiBody')) + '</p></div>';
+}
 function needsActionToday(r, day) {
   if (r.status !== 'New') return false;
   return onDay(r, day) || stayingOver(r, day);
@@ -683,6 +764,9 @@ function paintTabs() {
   $('overviewView').hidden = VIEW !== 'overview';
   if ($('todayView')) $('todayView').hidden = VIEW !== 'today';
   if ($('settingsView')) $('settingsView').hidden = VIEW !== 'settings';
+  var isSvc = VIEW === 'apartments' || VIEW === 'transport' || VIEW === 'venues';
+  if ($('svcView')) $('svcView').hidden = !isSvc;
+  if ($('infoView')) $('infoView').hidden = !(VIEW === 'availability' || VIEW === 'files');
   if ($('tabToday')) { $('tabToday').textContent = t('today'); $('tabToday').setAttribute('aria-selected', String(VIEW === 'today')); }
   $('listView').hidden = VIEW !== 'list';
   if ($('homeView')) $('homeView').hidden = VIEW !== 'home';
@@ -700,6 +784,8 @@ function setView(next) {
   if (VIEW === 'list') paintList();
   if (VIEW === 'today' && typeof paintToday === 'function') paintToday();
   if (VIEW === 'settings' && typeof paintSettings === 'function') paintSettings();
+  if ((VIEW === 'apartments' || VIEW === 'transport' || VIEW === 'venues') && typeof paintSvc === 'function') paintSvc();
+  if ((VIEW === 'availability' || VIEW === 'files') && typeof paintInfo === 'function') paintInfo();
   if (VIEW === 'home' && typeof paintHome === 'function') paintHome();
   window.scrollTo(0, 0);
 }
@@ -808,15 +894,15 @@ function paintHome() {
     arriving + ' arriving · ' + leaving + ' leaving · ' + actNow + ' need action', false, 'today');
   html += homeCard('Requests', 'Every request sent from the three pages, newest first, with its reference and status',
     rows.length + (rows.length === 1 ? ' request' : ' requests') + ' · ' + fresh.length + ' waiting', false, 'requests');
-  html += homeCard('Apartments', 'The apartment inventory and how many are free tonight',
-    apt + (apt === 1 ? ' request' : ' requests') + ' · inventory not built yet', false, 'apartments');
-  html += homeCard('Transport', 'Vehicles and the trips booked',
-    tra + (tra === 1 ? ' request' : ' requests') + ' · vehicles not built yet', false, 'transport');
-  html += homeCard('Venues', 'The venues and the events booked',
-    ven + (ven === 1 ? ' request' : ' requests') + ' · venues not built yet', false, 'venues');
+  html += homeCard('Apartments', 'Every apartment request, with the dates and the guests',
+    apt + (apt === 1 ? ' request' : ' requests'), false, 'apartments');
+  html += homeCard('Transport', 'Every transfer request, with the pickup and the guests',
+    tra + (tra === 1 ? ' request' : ' requests'), false, 'transport');
+  html += homeCard('Venues', 'Every venue request, with the event date and the guests',
+    ven + (ven === 1 ? ' request' : ' requests'), false, 'venues');
   html += homeCard('Availability', 'The calendar behind the strip at the top',
-    'Calendar not built yet', true, 'availability');
-  html += homeCard('Files', 'Sheets and documents for the bookings', 'Not built yet', true, 'files');
+    'Calendar not built yet', false, 'availability');
+  html += homeCard('Files', 'Sheets and documents for the bookings', 'Not built yet', false, 'files');
   html += homeCard('Settings', 'The password for this dashboard and the language it speaks',
     'Password and language', false, 'settings');
   grid.innerHTML = html;
@@ -829,9 +915,14 @@ function homeGo(act) {
   if (act === 'overview') { clearScope(); setView('overview'); return; }
   if (act === 'today') { clearScope(); setView('today'); return; }
   if (act === 'requests') { clearScope(); filter = 'All'; paintFilters(); setView('list'); paintList(); return; }
-  if (act === 'apartments') { RANGE = null; KIND = 'apartment'; filter = 'All'; paintFilters(); setView('list'); paintList(); return; }
-  if (act === 'transport') { RANGE = null; KIND = 'transport'; filter = 'All'; paintFilters(); setView('list'); paintList(); return; }
-  if (act === 'venues') { RANGE = null; KIND = 'venue'; filter = 'All'; paintFilters(); setView('list'); paintList(); return; }
+  if (act === 'apartments' || act === 'transport' || act === 'venues') {
+    var kind = act === 'apartments' ? 'apartment' : (act === 'transport' ? 'transport' : 'venue');
+    clearScope();
+    SVC = { kind: kind, arr: '', dep: '', guests: 1 };
+    setView(act);
+    return;
+  }
+  if (act === 'availability' || act === 'files') { clearScope(); setView(act); return; }
   if (act === 'settings') {
     clearScope(); setView('settings');
     if ($('cpCur')) { $('cpCur').value = ''; $('cpNew').value = ''; $('cpNew2').value = ''; $('cpMsg').textContent = ''; }
@@ -1264,6 +1355,10 @@ if ($('hGrid')) $('hGrid').addEventListener('click', function (e) {
 });
 if ($('setEn')) $('setEn').addEventListener('click', function () { setLang('en'); });
 if ($('setAr')) $('setAr').addEventListener('click', function () { setLang('ar'); });
+if ($('svcView')) $('svcView').addEventListener('click', function (e) {
+  var row = e.target.closest('[data-ref]');
+  if (row && row.getAttribute('data-ref')) openDetail(row.getAttribute('data-ref'));
+});
 if ($('todayView')) $('todayView').addEventListener('click', function (e) {
   var row = e.target.closest('[data-ref]');
   if (row && row.getAttribute('data-ref')) openDetail(row.getAttribute('data-ref'));
