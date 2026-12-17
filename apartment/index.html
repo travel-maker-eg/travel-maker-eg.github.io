@@ -410,6 +410,15 @@ body.social-open .pill-2{opacity:1;pointer-events:auto;visibility:visible;transf
   .fabcluster{top:auto;left:auto;right:16px;bottom:calc(84px + env(safe-area-inset-bottom));transform:none;
     width:152px;height:78px;border-radius:999px;gap:0}
   .fabcluster .navfab .fab-txt,.fabcluster .navfab-2 .fab-txt{font-size:9px}
+  /* phone: no floating social strip, and the book/contact buttons dock to the corner */
+  .navfab-2,#social-menu{display:none!important}
+  .fabcluster{position:fixed!important;left:auto!important;right:12px!important;top:auto!important;
+    bottom:calc(12px + env(safe-area-inset-bottom))!important;transform:none!important;
+    width:124px;height:62px;border-radius:999px}
+  .fabcluster .navfab,.fabcluster .navfab-2{height:26px}
+  .fabcluster .navfab .fab-txt{font-size:8.5px}
+  [dir="rtl"] .fabcluster{right:auto!important;left:12px!important}
+  .engine .wrap{padding-bottom:104px}
   .fabcluster .navfab,.fabcluster .navfab-2{height:33px;gap:5px}
   .fabcluster .navfab svg,.fabcluster .navfab-2 svg{width:11px;height:11px}
   .fabcluster .navfab .fab-txt,.fabcluster .navfab-2 .fab-txt{font-size:8.5px;letter-spacing:.05em}
