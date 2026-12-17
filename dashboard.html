@@ -710,7 +710,7 @@ function paintChip() {
   var bits = [];
   if (KIND) bits.push(KIND.charAt(0).toUpperCase() + KIND.slice(1) + ' only');
   if (RANGE && (RANGE.arr || RANGE.dep)) {
-    bits.push(fmtDate(RANGE.arr) + (RANGE.dep ? ' → ' + fmtDate(RANGE.dep) : ' onwards'));
+    bits.push(fmtDate(RANGE.arr) + (RANGE.dep && RANGE.dep !== RANGE.arr ? ' → ' + fmtDate(RANGE.dep) : ''));
   }
   if (RANGE && RANGE.guests > 1) bits.push(RANGE.guests + ' guests or more');
   if (!bits.length) { el.hidden = true; el.innerHTML = ''; return; }
@@ -808,6 +808,8 @@ function lookRows() {
   var a = $('hArr') ? $('hArr').value : '';
   var b = $('hDep') ? $('hDep').value : '';
   var g = $('hGuests') ? Number($('hGuests').value) : 1;
+  if (a && !b) b = a;
+  if (b && !a) a = b;
   if (a && b && b < a) { var t2 = a; a = b; b = t2; }
   if (!a && !b) return null;
   var scope = { arr: a, dep: b, guests: g || 1 };
@@ -822,7 +824,7 @@ function paintLook() {
   if (!box) return;
   var res = lookRows();
   if (!res) { box.hidden = true; box.innerHTML = ''; return; }
-  var when = fmtDate(res.scope.arr) + (res.scope.dep ? ' → ' + fmtDate(res.scope.dep) : '');
+  var when = fmtDate(res.scope.arr) + (res.scope.dep && res.scope.dep !== res.scope.arr ? ' → ' + fmtDate(res.scope.dep) : '');
   var head = '<div class="lhead"><span class="lnum">' + res.hits.length + '</span>' +
     '<span class="llab">' + (res.hits.length === 1 ? 'request' : 'requests') + ' on ' + esc(when) + '</span></div>';
   var body;
@@ -845,6 +847,8 @@ function checkRequests() {
   var a = $('hArr') ? $('hArr').value : '';
   var b = $('hDep') ? $('hDep').value : '';
   var g = $('hGuests') ? Number($('hGuests').value) : 1;
+  if (a && !b) b = a;
+  if (b && !a) a = b;
   if (a && b && b < a) { var t2 = a; a = b; b = t2; }
   RANGE = (a || b || g > 1) ? { arr: a, dep: b, guests: g || 1 } : null;
   KIND = '';
