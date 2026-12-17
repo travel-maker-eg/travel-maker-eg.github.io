@@ -85,6 +85,79 @@ html[lang="ar"] .ovsub h3{flex-direction:row-reverse;justify-content:flex-end}
 html[lang="ar"] #overviewView h2{flex-direction:row-reverse;justify-content:flex-end}
 html[lang="ar"] #overviewView .ovempty{text-align:right}
 html[lang="ar"] #ovMoney>div{direction:rtl}
+
+/* ---------- Home page (Travel Maker dashboard) ---------- */
+@font-face{font-family:"Season Mix";src:url("SeasonMix-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"GT America";src:url("GT-America-Standard-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"GT America";src:url("GT-America-Standard-Medium.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"GT America";src:url("GT-America-Standard-Bold.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+body.on-home{background:var(--navy);overflow-x:hidden}
+body.on-home .logo{filter:brightness(0) invert(1);opacity:.95}
+body.on-home #dashView > h1,body.on-home #counts{display:none}
+body.on-home .toolbar{border-bottom-color:rgba(255,255,255,.16)}
+body.on-home .toolbar .btn{background:transparent;border-color:rgba(255,255,255,.32);color:#fff}
+body.on-home .toolbar .btn.ghost{color:rgba(255,255,255,.7)}
+body.on-home .tabs{margin-top:12px}
+body.on-home .tabbtn{background:transparent;border-color:rgba(255,255,255,.3);color:rgba(255,255,255,.72)}
+body.on-home .tabbtn[aria-selected=true]{background:#fff;border-color:#fff;color:var(--ink)}
+body.on-home footer{color:rgba(255,255,255,.55);border-top-color:rgba(255,255,255,.14)}
+body.on-home footer a{color:#fff}
+#homeView{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);padding:10px 20px 44px;background:var(--navy)}
+@media(min-width:768px){#homeView{padding:14px 36px 60px}}
+.hwrap{max-width:1180px;margin:0 auto}
+.htitle{font-family:"Season Mix",Georgia,serif;font-weight:400;color:#fff;font-size:38px;line-height:1.08;letter-spacing:-.005em;margin:4px 0 10px;text-align:center}
+@media(min-width:768px){.htitle{font-size:54px;margin:10px 0 12px}}
+.hsub{color:rgba(255,255,255,.74);font-size:15.5px;line-height:1.55;margin:0 auto 24px;max-width:720px;text-align:center}
+@media(min-width:768px){.hsub{font-size:17px;margin-bottom:30px}}
+.hstrip{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end;background:#fff;border-radius:14px;padding:16px;max-width:900px;margin:0 auto 26px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+@media(min-width:768px){.hstrip{grid-template-columns:1fr 1fr .8fr auto;gap:18px;padding:18px 20px;margin-bottom:32px}}
+.hfield label{display:block;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#8b959a;font-weight:700;margin:0 0 7px}
+.hfield input,.hfield select{width:100%;font-family:inherit;font-size:15px;color:var(--ink);padding:11px 12px;border:1px solid #e3e0dc;border-radius:9px;background:#faf8f6;-webkit-appearance:none;appearance:none}
+.hfield select{background-image:linear-gradient(45deg,transparent 50%,#8b959a 50%),linear-gradient(135deg,#8b959a 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+.hfield input:focus,.hfield select:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.hgo{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:13px 20px;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer;white-space:nowrap;min-height:44px}
+.hgo:hover{filter:brightness(1.05)}
+.hgrid{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:720px){.hgrid{grid-template-columns:repeat(2,1fr);gap:16px}}
+@media(min-width:1080px){.hgrid{grid-template-columns:repeat(3,1fr)}}
+.hcard{display:flex;flex-direction:column;gap:9px;text-align:left;background:#fff;border:0;border-radius:14px;padding:18px 18px 16px;font-family:inherit;cursor:pointer;min-height:150px;transition:transform .12s ease,box-shadow .12s ease}
+.hcard:hover{transform:translateY(-1px);box-shadow:0 10px 26px rgba(0,0,0,.22)}
+.hcard:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.hcard .lbl{font-size:11px;letter-spacing:.11em;text-transform:uppercase;font-weight:700;color:var(--ink)}
+.hcard .desc{font-size:13.5px;line-height:1.5;color:#5c6b73;flex:1}
+.hcard .st{font-size:12.5px;font-weight:600;color:var(--accent)}
+.hcard[data-todo="1"]{cursor:default}
+.hcard[data-todo="1"] .st{color:#98a1a6}
+.hnote{max-width:900px;margin:18px auto 0;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:#fff;border-radius:12px;padding:13px 16px;font-size:13.5px;line-height:1.5}
+.fchip{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#faf7f2;border:1px solid var(--hairline);border-radius:10px;padding:9px 12px;margin:12px 0 2px;font-size:13px;color:var(--ink2)}
+.fchip b{color:var(--ink)}
+.fchip button{border:1px solid var(--hairline);background:#fff;border-radius:999px;padding:5px 11px;font-family:inherit;font-size:12.5px;cursor:pointer;color:var(--ink)}
+
+.hlook{max-width:900px;margin:-10px auto 26px;background:#fff;border-radius:14px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.16)}
+.hlook h4{margin:0 0 10px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#8b959a;font-weight:700}
+.hlook .lrow{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:10px 0;border-top:1px solid #efece8;font-size:13.5px;cursor:pointer;text-align:left;width:100%;background:none;border-left:0;border-right:0;border-bottom:0;font-family:inherit}
+.hlook .lrow:hover .who{text-decoration:underline}
+.hlook .lrow:first-of-type{border-top:0}
+.hlook .lrow .who{color:var(--ink);font-weight:600}
+.hlook .lrow .what{color:#5c6b73;font-size:12.5px}
+.hlook .lrow .stt{color:var(--accent);font-weight:600;white-space:nowrap;font-size:12.5px}
+.hlook .lrow .stt[data-s=Cancelled]{color:#98a1a6}
+.hlook .lnone{color:#5c6b73;font-size:13.5px}
+.hlook .lmore{color:#5c6b73;font-size:12.5px;margin-top:8px}
+@media(min-width:1080px){.hlook,.hnote{max-width:1180px}}
+@media(max-width:767px){
+.hstrip{grid-template-columns:1fr 1fr;gap:10px;padding:13px 13px 14px;border-radius:12px;margin-bottom:18px;max-width:100%}
+.hstrip .fld{min-width:0}
+.hstrip input,.hstrip select{width:100%;min-width:0;font-size:15px;box-sizing:border-box}
+.hstrip #hGo{justify-self:stretch;width:100%;height:42px;padding:0 12px;font-size:14px}
+.hgrid{gap:11px}
+.hcard{min-height:0;padding:15px 15px 14px;gap:7px;border-radius:12px}
+.hcard .desc{font-size:13px}
+.htitle{font-size:30px}
+.hsub{font-size:14.5px;padding:0 4px;margin-bottom:18px}
+.hlook{margin:-4px auto 18px;padding:12px 13px;max-width:100%}
+.hlook .lrow{flex-wrap:wrap;gap:4px 10px}
+}
 </style>
 </head>
 <body>
@@ -117,7 +190,22 @@ html[lang="ar"] #ovMoney>div{direction:rtl}
         <button class="btn ghost" id="logout" type="button">Lock</button>
       </div>
     </div>
-<div class="tabs" id="tabs"><button class="tabbtn" type="button" data-view="overview" aria-selected="true" id="tabOverview">Overview</button><button class="tabbtn" type="button" data-view="list" aria-selected="false" id="tabList">Bookings</button><button class="langbtn" type="button" id="langBtn" aria-label="Language">AR</button></div>
+<div class="tabs" id="tabs"><button class="tabbtn" type="button" data-view="home" aria-selected="true" id="tabHome">Home</button><button class="tabbtn" type="button" data-view="overview" aria-selected="false" id="tabOverview">Overview</button><button class="tabbtn" type="button" data-view="list" aria-selected="false" id="tabList">Bookings</button><button class="langbtn" type="button" id="langBtn" aria-label="Language">AR</button></div>
+<div id="homeView">
+<div class="hwrap">
+<h1 class="htitle">Travel work</h1>
+<p class="hsub">The whole business on one page: what came in, what is moving today, and what needs you.</p>
+<form class="hstrip" id="hStrip" autocomplete="off">
+<div class="hfield"><label for="hArr">Arrival</label><input id="hArr" type="date"></div>
+<div class="hfield"><label for="hDep">Departure</label><input id="hDep" type="date"></div>
+<div class="hfield"><label for="hGuests">Guests</label><select id="hGuests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></div>
+<button class="hgo" id="hGo" type="button">Check requests</button>
+</form>
+<div class="hlook" id="hLook" hidden></div>
+<div class="hgrid" id="hGrid"></div>
+<div class="hnote" id="hNote" hidden></div>
+</div>
+</div>
 <div id="overviewView"><div id="ovMoney" class="note" style="margin-top:14px"></div><div class="ov" id="ovToday"></div><div class="ov" id="ovTomorrow"></div><div class="ov" id="ovStayover"></div><div class="ov" id="ovNew"></div></div>
 <div id="listView" hidden><div class="filters" id="filters"></div>
     <div class="note" id="cpPanel" hidden>
@@ -146,7 +234,8 @@ html[lang="ar"] #ovMoney>div{direction:rtl}
       </div>
     </div>
 
-    <div class="tabstrip" id="strip" hidden></div>
+    <div class="fchip" id="fChip" hidden></div>
+<div class="tabstrip" id="strip" hidden></div>
     <div id="list"></div>
     <div class="empty" id="empty" hidden></div>
 </div>
@@ -385,7 +474,7 @@ function moneyBlock(r) {
     '</div>';
 }
 
-var VIEW = 'overview';
+var VIEW = 'home';
 var LANG = 'en';
 try { LANG = localStorage.getItem('tmDashLang') || 'en'; } catch (e) {}
 
@@ -535,6 +624,9 @@ function paintTabs() {
   $('langBtn').textContent = t('lang');
   $('overviewView').hidden = VIEW !== 'overview';
   $('listView').hidden = VIEW !== 'list';
+  if ($('homeView')) $('homeView').hidden = VIEW !== 'home';
+  if ($('tabHome')) { $('tabHome').textContent = 'Home'; $('tabHome').setAttribute('aria-selected', String(VIEW === 'home')); }
+  document.body.classList.toggle('on-home', VIEW === 'home');
   document.documentElement.lang = LANG;
   if ($('detailTitle')) $('detailTitle').textContent = dl('Booking details');
   if ($('detailClose')) $('detailClose').textContent = dl('Close');
@@ -544,10 +636,12 @@ function setView(next) {
   VIEW = next;
   paintTabs();
   if (VIEW === 'overview') paintOverview();
+  if (VIEW === 'home' && typeof paintHome === 'function') paintHome();
+  window.scrollTo(0, 0);
 }
 
 function paintList() {
-  var shown = rows.filter(function (r) { return filter === 'All' || r.status === filter; });
+  var shown = rows.filter(function (r) { return (filter === 'All' || r.status === filter) && inScope(r); });
   $('empty').hidden = shown.length > 0;
   $('empty').textContent = rows.length ? 'Nothing with this status.' : 'No bookings yet. Every request sent from the Travel Maker form appears here.';
   var html = '';
@@ -579,6 +673,183 @@ function paintList() {
   paintStrip();
 }
 
+
+/* ---------- Home page ---------- */
+var KIND = '';
+var RANGE = null;
+
+function rowStart(r) { return arrivalOf(r); }
+function rowEnd(r) {
+  if (kindOf(r) !== 'apartment') return arrivalOf(r);
+  return cleanDate(r.checkout).slice(0, 10) || arrivalOf(r);
+}
+function inScope(r) {
+  if (KIND && kindOf(r) !== KIND) return false;
+  if (!RANGE) return true;
+  if (RANGE.guests > 1) {
+    var p = Number(r.people) || 0;
+    if (p && p < RANGE.guests) return false;
+  }
+  var a = RANGE.arr, b = RANGE.dep;
+  if (!a && !b) return true;
+  var st = rowStart(r), en = rowEnd(r);
+  if (!st) return false;
+  if (a && b) return st <= b && en >= a;
+  if (a) return en >= a;
+  return st <= b;
+}
+function clearScope() { KIND = ''; RANGE = null; }
+
+function paintChip() {
+  var el = $('fChip');
+  if (!el) return;
+  var bits = [];
+  if (KIND) bits.push(KIND.charAt(0).toUpperCase() + KIND.slice(1) + ' only');
+  if (RANGE && (RANGE.arr || RANGE.dep)) {
+    bits.push(fmtDate(RANGE.arr) + (RANGE.dep ? ' → ' + fmtDate(RANGE.dep) : ' onwards'));
+  }
+  if (RANGE && RANGE.guests > 1) bits.push(RANGE.guests + ' guests or more');
+  if (!bits.length) { el.hidden = true; el.innerHTML = ''; return; }
+  el.innerHTML = '<span>Showing <b>' + esc(bits.join(' · ')) + '</b></span><button type="button" id="fClear">Clear</button>';
+  el.hidden = false;
+  var b = $('fClear');
+  if (b) b.addEventListener('click', function () { clearScope(); paintList(); paintHome(); });
+}
+
+function homeCard(label, desc, status, todo, action) {
+  return '<button class="hcard" type="button" data-todo="' + (todo ? '1' : '0') + '" data-act="' + esc(action) + '">' +
+    '<span class="lbl">' + esc(label) + '</span>' +
+    '<span class="desc">' + esc(desc) + '</span>' +
+    '<span class="st">' + esc(status) + '</span>' +
+    '</button>';
+}
+
+function paintHome() {
+  var grid = $('hGrid');
+  if (!grid) return;
+  var today = dayShift(0);
+  var live = rows.filter(function (r) { return r.status !== 'Cancelled'; });
+  var fresh = rows.filter(function (r) { return r.status === 'New'; });
+  var arriving = live.filter(function (r) { return onDay(r, today); }).length;
+  var leaving = live.filter(function (r) { return leavingToday(r, today); }).length;
+  var apt = rows.filter(function (r) { return kindOf(r) === 'apartment'; }).length;
+  var tra = rows.filter(function (r) { return kindOf(r) === 'transport'; }).length;
+  var ven = rows.filter(function (r) { return kindOf(r) === 'venue'; }).length;
+  var newest = rows.length ? fmtDate(rows[0].checkin || rows[0].arrivalDate) : '';
+  var html = '';
+  html += homeCard('Overview', "Today's bookings, requests and money at a glance",
+    rows.length + (rows.length === 1 ? ' request' : ' requests') + ' · ' + fresh.length + ' new', false, 'overview');
+  html += homeCard('Today', 'What is arriving, going out and needs action today',
+    arriving + ' arriving · ' + leaving + ' leaving today', false, 'today');
+  html += homeCard('Requests', 'Every request sent from the three pages, newest first, with its reference and status',
+    rows.length + (rows.length === 1 ? ' request' : ' requests') + ' · ' + fresh.length + ' waiting', false, 'requests');
+  html += homeCard('Apartments', 'The apartment inventory and how many are free tonight',
+    apt + (apt === 1 ? ' request' : ' requests') + ' · inventory not built yet', false, 'apartments');
+  html += homeCard('Transport', 'Vehicles and the trips booked',
+    tra + (tra === 1 ? ' request' : ' requests') + ' · vehicles not built yet', false, 'transport');
+  html += homeCard('Venues', 'The venues and the events booked',
+    ven + (ven === 1 ? ' request' : ' requests') + ' · venues not built yet', false, 'venues');
+  html += homeCard('Availability', 'The calendar behind the strip at the top',
+    'Calendar not built yet', true, 'availability');
+  html += homeCard('Files', 'Sheets and documents for the bookings', 'Not built yet', true, 'files');
+  html += homeCard('Settings', 'Password, language and the sheet behind the dashboard',
+    'Password and language', false, 'settings');
+  grid.innerHTML = html;
+  paintChip();
+}
+
+function homeGo(act) {
+  var note = $('hNote');
+  if (note) { note.hidden = true; note.textContent = ''; }
+  if (act === 'overview') { clearScope(); setView('overview'); return; }
+  if (act === 'today') {
+    clearScope(); setView('overview');
+    var el = $('ovToday');
+    if (el && el.scrollIntoView) el.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    return;
+  }
+  if (act === 'requests') { clearScope(); filter = 'All'; paintFilters(); setView('list'); paintList(); return; }
+  if (act === 'apartments') { RANGE = null; KIND = 'apartment'; filter = 'All'; paintFilters(); setView('list'); paintList(); return; }
+  if (act === 'transport') { RANGE = null; KIND = 'transport'; filter = 'All'; paintFilters(); setView('list'); paintList(); return; }
+  if (act === 'venues') { RANGE = null; KIND = 'venue'; filter = 'All'; paintFilters(); setView('list'); paintList(); return; }
+  if (act === 'settings') {
+    clearScope(); setView('list'); paintList();
+    if ($('cpPanel')) { $('cpPanel').hidden = false; $('cpCur').value = ''; $('cpNew').value = ''; $('cpNew2').value = ''; $('cpMsg').textContent = ''; }
+    return;
+  }
+  if (note) {
+    note.textContent = act === 'availability'
+      ? 'The availability calendar is not built yet. Until it is, check the requests list for the dates you need.'
+      : 'This page is not built yet. Nothing is hidden behind it.';
+    note.hidden = false;
+  }
+}
+
+
+function shortDate(iso) {
+  var full = fmtDate(iso);
+  if (!full) return '';
+  var p = full.split(' ');
+  return p.length === 3 ? p[0] + ' ' + p[1] : full;
+}
+function spanText(a, b) {
+  if (!a) return '';
+  if (!b || b === a) return shortDate(a);
+  var pa = String(a).split('-'), pb = String(b).split('-');
+  if (pa[0] === pb[0] && pa[1] === pb[1]) return Number(pa[2]) + '–' + shortDate(b);
+  return shortDate(a) + ' → ' + shortDate(b);
+}
+
+function lookRows() {
+  var a = $('hArr') ? $('hArr').value : '';
+  var b = $('hDep') ? $('hDep').value : '';
+  var g = $('hGuests') ? Number($('hGuests').value) : 1;
+  if (a && b && b < a) { var t2 = a; a = b; b = t2; }
+  if (!a && !b) return null;
+  var scope = { arr: a, dep: b, guests: g || 1 };
+  var keep = RANGE, keepK = KIND;
+  RANGE = scope; KIND = '';
+  var hits = rows.filter(function (r) { return r.status !== 'Cancelled' && inScope(r); });
+  RANGE = keep; KIND = keepK;
+  return { scope: scope, hits: hits };
+}
+function paintLook() {
+  var box = $('hLook');
+  if (!box) return;
+  var res = lookRows();
+  if (!res) { box.hidden = true; box.innerHTML = ''; return; }
+  var when = fmtDate(res.scope.arr) + (res.scope.dep ? ' → ' + fmtDate(res.scope.dep) : '');
+  var head = '<h4>' + esc(when) + ' · ' + res.hits.length + (res.hits.length === 1 ? ' on those dates' : ' on those dates') + '</h4>';
+  var body;
+  if (!res.hits.length) {
+    body = '<p class="lnone">Nothing booked or requested on those dates.</p>';
+  } else {
+    body = res.hits.slice(0, 6).map(function (r) {
+      var span = spanText(rowStart(r), rowEnd(r));
+      return '<div class="lrow" data-ref="' + esc(r.reference || '') + '"><span><span class="who">' + esc(r.guest || 'No name') + '</span> ' +
+        '<span class="what">· ' + esc(r.reference || '') + ' · ' + esc(r.type || '') + ' · ' + esc(span) + '</span></span>' +
+        '<span class="stt" data-s="' + esc(r.status) + '">' + esc(r.status || '') + '</span></div>';
+    }).join('');
+    if (res.hits.length > 6) body += '<div class="lmore">+' + (res.hits.length - 6) + ' more. Check requests to see them all.</div>';
+  }
+  box.innerHTML = head + body;
+  box.hidden = false;
+}
+
+function checkRequests() {
+  var a = $('hArr') ? $('hArr').value : '';
+  var b = $('hDep') ? $('hDep').value : '';
+  var g = $('hGuests') ? Number($('hGuests').value) : 1;
+  if (a && b && b < a) { var t2 = a; a = b; b = t2; }
+  RANGE = (a || b || g > 1) ? { arr: a, dep: b, guests: g || 1 } : null;
+  KIND = '';
+  filter = 'All';
+  paintFilters();
+  setView('list');
+  paintList();
+  paintChip();
+}
+
 function lock() {
   pw = '';
   if (timer) clearInterval(timer);
@@ -594,6 +865,9 @@ function lock() {
 function showDash() {
   $('loginView').hidden = true;
   $('dashView').hidden = false;
+  VIEW = 'home';
+  paintTabs();
+  if (typeof paintHome === 'function') paintHome();
   load();
   if (timer) clearInterval(timer);
   timer = setInterval(function () { if (document.visibilityState === 'visible') load(true); }, 60000);
@@ -675,6 +949,8 @@ function load(silent) {
     if (!$('sumRate').value && rate) $('sumRate').value = rate;
     paintFilters();
     paintList();
+    if (typeof paintHome === 'function') paintHome();
+    if (typeof paintLook === 'function') paintLook();
     $('stamp').textContent = 'Updated ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
   }).catch(function () {
     $('listErr').textContent = 'Could not reach the server. Try Refresh.';
@@ -859,16 +1135,21 @@ $('list').addEventListener('change', function (e) {
   });
 });
 
+function isoOrDate(v) {
+  var t = cleanDate(v);
+  return /^\d{4}-\d{2}-\d{2}$/.test(t) ? fmtDate(t) : t;
+}
+
 function openDetail(ref) {
   var r = rows.filter(function (x) { return x.reference === ref; })[0];
   if (!r) return;
   var nights = nightsOf(r);
   var fields = [
-    ['Reference', r.reference], ['Received', r.when], ['Guest name', r.guest],
+    ['Reference', r.reference], ['Received', isoOrDate(r.when)], ['Guest name', r.guest],
     ['Phone', r.phone], ['Email', r.email], ['Instagram', r.instagram],
     ['Type', r.type], ['Area or venue', r.area],
     ['Check-in', fmtDate(r.checkin)], ['Check-out', fmtDate(r.checkout)], ['Nights', nights || ''],
-    ['Arrival', [cleanDate(r.arrivalDate), cleanTime(r.arrivalTime)].filter(Boolean).join(' ')],
+    ['Arrival', [isoOrDate(r.arrivalDate), cleanTime(r.arrivalTime)].filter(Boolean).join(' ')],
     ['From', r.from], ['To', r.to], ['People', r.people], ['Children', r.children],
     ['Adults', r.adults], ['Luggage', r.luggage], ['Car type', r.carType],
     ['Group type', r.groupType], ['Gender', r.gender],
@@ -914,6 +1195,20 @@ $('detail').addEventListener('click', function (e) { if (e.target === $('detail'
 document.addEventListener('visibilitychange', function () {
   if (document.visibilityState === 'visible' && pw) load(true);
 });
+
+
+if ($('hGo')) $('hGo').addEventListener('click', checkRequests);
+if ($('hGrid')) $('hGrid').addEventListener('click', function (e) {
+  var b = e.target.closest('[data-act]');
+  if (b) homeGo(b.getAttribute('data-act'));
+});
+if ($('hLook')) $('hLook').addEventListener('click', function (e) {
+  var row = e.target.closest('[data-ref]');
+  if (row && row.getAttribute('data-ref')) openDetail(row.getAttribute('data-ref'));
+});
+if ($('hStrip')) $('hStrip').addEventListener('submit', function (e) { e.preventDefault(); checkRequests(); });
+['hArr','hDep'].forEach(function (id) { var el = $(id); if (el) el.addEventListener('input', paintLook); if (el) el.addEventListener('change', paintLook); });
+if ($('hGuests')) $('hGuests').addEventListener('change', paintLook);
 
 post({ action: 'tmStatus' }).then(function (data) {
   if (data && data.ok && data.setup) { openSetup(); return; }
