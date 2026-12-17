@@ -135,6 +135,9 @@ body.on-home footer a{color:#fff}
 
 .hlook{max-width:900px;margin:-10px auto 26px;background:#fff;border-radius:14px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.16)}
 .hlook h4{margin:0 0 10px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#8b959a;font-weight:700}
+.hlook .lhead{display:flex;align-items:center;gap:10px;margin:0 0 8px}
+.hlook .lnum{font-size:26px;line-height:1;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+.hlook .llab{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:#8b959a;font-weight:700}
 .hlook .lrow{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:10px 0;border-top:1px solid #efece8;font-size:13.5px;cursor:pointer;text-align:left;width:100%;background:none;border-left:0;border-right:0;border-bottom:0;font-family:inherit}
 .hlook .lrow:hover .who{text-decoration:underline}
 .hlook .lrow:first-of-type{border-top:0}
@@ -156,6 +159,7 @@ body.on-home footer a{color:#fff}
 .htitle{font-size:30px}
 .hsub{font-size:14.5px;padding:0 4px;margin-bottom:18px}
 .hlook{margin:-4px auto 18px;padding:12px 13px;max-width:100%}
+.hlook .lnum{font-size:23px}
 .hlook .lrow{flex-wrap:wrap;gap:4px 10px}
 }
 </style>
@@ -819,7 +823,8 @@ function paintLook() {
   var res = lookRows();
   if (!res) { box.hidden = true; box.innerHTML = ''; return; }
   var when = fmtDate(res.scope.arr) + (res.scope.dep ? ' → ' + fmtDate(res.scope.dep) : '');
-  var head = '<h4>' + esc(when) + ' · ' + res.hits.length + (res.hits.length === 1 ? ' on those dates' : ' on those dates') + '</h4>';
+  var head = '<div class="lhead"><span class="lnum">' + res.hits.length + '</span>' +
+    '<span class="llab">' + (res.hits.length === 1 ? 'request' : 'requests') + ' on ' + esc(when) + '</span></div>';
   var body;
   if (!res.hits.length) {
     body = '<p class="lnone">Nothing booked or requested on those dates.</p>';
