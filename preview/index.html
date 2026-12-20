@@ -15,6 +15,7 @@
 :root{--navy:#091c26;--navy2:#0f2a37;--orange:#f17724;--paper:#faf7f2;--ink:#12242e;--muted:#5d7078;--line:rgba(9,28,38,.12);--sans:'GT America',system-ui,-apple-system,'Segoe UI',sans-serif;--ar:'Tajawal','GT America',system-ui,sans-serif}
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
+html{scroll-padding-top:96px}
 body{font-family:var(--sans);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
 [dir="rtl"] body,[dir="rtl"] input,[dir="rtl"] select,[dir="rtl"] textarea,[dir="rtl"] button{font-family:var(--ar)}
 a{color:inherit}
@@ -27,17 +28,23 @@ a{color:inherit}
 .langsw:hover{background:rgba(255,255,255,.2)}
 .view{display:none;padding:40px 0 70px}
 .view.on{display:block}
-.land{padding:34px 0 20px}
+.land{padding:44px 0 20px}
 .land h1{font-size:clamp(28px,4.4vw,44px);line-height:1.15;margin:0 0 12px;font-weight:500}
 .land p.lead{max-width:62ch;color:var(--muted);font-size:16px;line-height:1.7;margin:0 0 32px}
 .doors{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.door{display:block;text-align:start;background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px 24px;cursor:pointer;transition:.18s ease;font:inherit;color:inherit}
-.door:hover{border-color:rgba(241,119,36,.5);transform:translateY(-2px);box-shadow:0 18px 40px -28px rgba(9,28,38,.5)}
+.door{display:flex;flex-direction:column;gap:8px;align-items:stretch;text-align:start;border:0;border-radius:16px;padding:26px 24px;min-height:190px;cursor:pointer;font:inherit;color:#fff;background:var(--navy);transition:.16s ease;box-shadow:0 18px 36px -26px rgba(9,28,38,.65)}
+.door:nth-of-type(2){background:var(--orange)}
+.door:hover{transform:translateY(-2px);filter:brightness(1.07)}
+.door:active{transform:translateY(0)}
+.door:focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 7px rgba(241,119,36,.5)}
+.door .k{color:rgba(255,255,255,.85)}
+.door h2,.door p{color:#fff}
+.door p{color:rgba(255,255,255,.88)}
 .k{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--orange);margin-bottom:10px}
 [dir="rtl"] .k{letter-spacing:0;font-size:12px}
 .door h2{margin:0 0 8px;font-size:22px;font-weight:500}
 .door p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.65}
-.door .go{margin-top:16px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--navy);font-weight:600}
+.door .go{margin-top:auto;padding-top:16px;border-top:1px solid rgba(255,255,255,.28);font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:#fff;font-weight:600}
 .door .go:after{content:" \2192"}
 [dir="rtl"] .door .go:after{content:" \2190"}
 .h2{font-size:clamp(22px,3vw,30px);font-weight:500;margin:0 0 8px}
@@ -100,7 +107,8 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);f
   .doors,.pick,.guest-grid{grid-template-columns:1fr}
   form.card{grid-template-columns:1fr;padding:20px}
   .row{grid-template-columns:1fr}
-  .land{padding:24px 0 10px}
+  .land{padding:30px 0 12px}
+  .door{min-height:0;padding:22px 20px}
 }
 </style>
 </head>
@@ -435,6 +443,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);f
   });
 
   try{ var s=localStorage.getItem('tmp-lang'); if(s==='ar') lang='ar'; }catch(e){}
+  if((location.hash||'').toLowerCase()==='#business'){ view('business'); }
   applyLang();
   setKind('Apartment');
   fetch(EXEC,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'listings'})})
