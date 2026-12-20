@@ -599,7 +599,7 @@ body.gw .page{display:block}
 <script>
 (function(){
   var q=null; try{ q=new URLSearchParams(location.search).get('lang'); }catch(e){}
-  var st=null; try{ st=localStorage.getItem('tm-lang'); }catch(e){}
+  var st=null; try{ st=localStorage.getItem('tm-lang')||localStorage.getItem('tmp-lang'); }catch(e){}
   var lang=String(q||st||'en').toLowerCase();
   if(['en','ar','it','es','de'].indexOf(lang)<0) lang='en';
   if(q){ try{ localStorage.setItem('tm-lang', lang); }catch(e){} }
