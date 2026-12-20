@@ -380,17 +380,25 @@ body[data-view="land"]{background:var(--navy)}
     Venue:{kind:'Venue',business:'Example rooftop',area:'Zamalek',category:'Roof',size:'80 guests',rooms:'',priceMode:'request'}
   };
 
+  function esc(s){
+    return String(s==null?'':s).replace(/[&<>"']/g,function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+
   function card(it,isSample){
     var t=lang==='ar';
-    var title=it.business||(t?'بدون اسم':'Untitled');
+    var title=esc(it.business||(t?'بدون اسم':'Untitled'));
     var bits=[];
-    if(it.area) bits.push(it.area);
-    if(it.category) bits.push(it.category);
-    if(it.size) bits.push(it.size);
-    if(it.rooms) bits.push(it.rooms);
-    var price=(SHOW_PRICE && it.priceMode==='public' && it.price) ? (it.price+(t?' جنيه / ليلة':' EGP / night')) : (t?'السعر عند الطلب':'Price on request');
-    var ph=(it.photos||'').split(',')[0].trim();
-    var img=/^https?:\/\//.test(ph) ? '<img src="'+ph+'" alt="" loading="lazy" onerror="this.style.display=\'none\'">' : (t?'صورة المكان':'Place photo');
+    if(it.area) bits.push(esc(it.area));
+    if(it.category) bits.push(esc(it.category));
+    if(it.size) bits.push(esc(it.size));
+    if(it.rooms) bits.push(esc(it.rooms));
+    var price=esc((SHOW_PRICE && it.priceMode==='public' && it.price) ? (it.price+(t?' جنيه / ليلة':' EGP / night')) : (t?'السعر عند الطلب':'Price on request'));
+    /* No provider photo link is loaded for visitors until that photo has been
+       reviewed: an unreviewed URL could be anything, including a tracking pixel.
+       Cards show the placeholder until a reviewed-photo field exists. */
+    var img=(t?'صورة المكان':'Place photo');
     return '<article class="lcard"><div class="ph">'+img+'</div><div class="bd">'
       +'<span class="badge">'+(t?'موثّق من Travel Maker':'Verified by Travel Maker')+'</span>'
       +'<h3>'+title+(isSample?' <em style="font-style:normal;color:#f17724;font-size:12px">'+(t?'(مثال)':'(example)')+'</em>':'')+'</h3>'
