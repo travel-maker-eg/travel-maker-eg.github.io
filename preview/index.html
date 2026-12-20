@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Travel Maker - Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:'GT America';src:url('https://travel-maker-eg.github.io/GT-America-Standard-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'GT America';src:url('https://travel-maker-eg.github.io/GT-America-Standard-Medium.woff2') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'GT America';src:url('https://travel-maker-eg.github.io/GT-America-Standard-Bold.woff2') format('woff2');font-weight:600;font-display:swap}
+:root{--navy:#091c26;--navy2:#0f2a37;--orange:#f17724;--paper:#faf7f2;--ink:#12242e;--muted:#5d7078;--line:rgba(9,28,38,.12);--sans:'GT America',system-ui,-apple-system,'Segoe UI',sans-serif;--ar:'Tajawal','GT America',system-ui,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:var(--sans);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+[dir="rtl"] body,[dir="rtl"] input,[dir="rtl"] select,[dir="rtl"] textarea,[dir="rtl"] button{font-family:var(--ar)}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+.bar{position:sticky;top:0;z-index:40;background:var(--navy);color:#fff}
+.bar .in{display:flex;align-items:center;gap:14px;height:66px;max-width:1120px;margin:0 auto;padding:0 22px}
+.bar img{height:26px;width:auto;display:block}
+.chip{margin-inline-start:auto;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.22);padding:6px 10px;border-radius:99px}
+.langsw{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3);color:#fff;font:inherit;font-size:11px;font-weight:600;letter-spacing:.12em;padding:8px 12px;border-radius:8px;cursor:pointer}
+.langsw:hover{background:rgba(255,255,255,.2)}
+.view{display:none;padding:40px 0 70px}
+.view.on{display:block}
+.land{padding:34px 0 20px}
+.land h1{font-size:clamp(28px,4.4vw,44px);line-height:1.15;margin:0 0 12px;font-weight:500}
+.land p.lead{max-width:62ch;color:var(--muted);font-size:16px;line-height:1.7;margin:0 0 32px}
+.doors{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.door{display:block;text-align:start;background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px 24px;cursor:pointer;transition:.18s ease;font:inherit;color:inherit}
+.door:hover{border-color:rgba(241,119,36,.5);transform:translateY(-2px);box-shadow:0 18px 40px -28px rgba(9,28,38,.5)}
+.k{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--orange);margin-bottom:10px}
+[dir="rtl"] .k{letter-spacing:0;font-size:12px}
+.door h2{margin:0 0 8px;font-size:22px;font-weight:500}
+.door p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.65}
+.door .go{margin-top:16px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--navy);font-weight:600}
+.door .go:after{content:" \2192"}
+[dir="rtl"] .door .go:after{content:" \2190"}
+.h2{font-size:clamp(22px,3vw,30px);font-weight:500;margin:0 0 8px}
+.sub{color:var(--muted);font-size:15px;line-height:1.7;margin:0 0 26px;max-width:68ch}
+.back{background:none;border:0;color:var(--muted);font:inherit;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;padding:0 0 18px}
+.back:hover{color:var(--navy)}
+.guest-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:22px}
+.gcard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;text-decoration:none}
+.gcard:hover{border-color:rgba(241,119,36,.45)}
+.gcard h3{margin:0 0 6px;font-size:17px;font-weight:500}
+.gcard p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.6}
+.note{background:#fff;border:1px solid var(--line);border-inline-start:3px solid var(--orange);border-radius:10px;padding:14px 16px;color:var(--muted);font-size:13.5px;line-height:1.6}
+.pick{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:26px}
+.pick button{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;text-align:start;font:inherit;color:inherit;cursor:pointer}
+.pick button:hover{border-color:rgba(241,119,36,.5)}
+.pick button.on{border-color:var(--orange);box-shadow:0 0 0 3px rgba(241,119,36,.12)}
+.pick h3{margin:0 0 6px;font-size:17px;font-weight:500}
+.pick p{margin:0;color:var(--muted);font-size:13px;line-height:1.55}
+form.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px;display:grid;grid-template-columns:1fr 1fr;gap:16px 18px}
+.fld{display:flex;flex-direction:column;gap:7px}
+.fld.wide{grid-column:1/-1}
+label{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+[dir="rtl"] label{letter-spacing:0;font-size:12px}
+input,select,textarea{font:inherit;font-size:15px;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--line);padding:9px 2px;outline:none;width:100%}
+input:focus,select:focus,textarea:focus{border-bottom-color:var(--orange)}
+textarea{resize:vertical;min-height:62px}
+.hint{font-size:12px;color:var(--muted);line-height:1.5}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.radio{display:flex;gap:18px;flex-wrap:wrap}
+.radio label{display:flex;align-items:center;gap:8px;font-size:13px;letter-spacing:0;text-transform:none;color:var(--ink);cursor:pointer}
+.radio input{width:auto;accent-color:var(--orange)}
+.submit-row{grid-column:1/-1;display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:6px}
+button.submit{background:var(--orange);color:#fff;border:0;border-radius:10px;padding:15px 30px;font:inherit;font-size:12.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;cursor:pointer}
+button.submit:disabled{opacity:.6;cursor:default}
+.msg{grid-column:1/-1;font-size:13.5px;color:#b3261e;line-height:1.6}
+.msg a{color:var(--orange)}
+.ts-slot{grid-column:1/-1}
+.pending{grid-column:1/-1;background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;display:none}
+.pending.on{display:block}
+.pending .ref{font-size:22px;font-weight:600;letter-spacing:.06em;margin-bottom:8px}
+.pending p{color:var(--muted);font-size:14px;line-height:1.65;margin:0 0 14px}
+.pending a.wa{display:inline-block;background:var(--navy);color:#fff;text-decoration:none;border-radius:9px;padding:12px 18px;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.approved{margin-top:56px}
+.approved .head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.approved h2{font-size:clamp(20px,2.6vw,26px);font-weight:500;margin:0}
+.approved .tag{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.sec{margin-top:26px}
+.sec h3{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:0 0 12px;font-weight:500}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.lcard{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.lcard .ph{height:168px;background:var(--navy2);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.5);font-size:11px;letter-spacing:.18em;text-transform:uppercase}
+.lcard .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.lcard .bd{padding:16px 18px 20px}
+.lcard .badge{display:inline-flex;align-items:center;gap:6px;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#0b6b3a;background:rgba(11,107,58,.08);border:1px solid rgba(11,107,58,.22);border-radius:99px;padding:5px 9px;margin-bottom:10px}
+.lcard h3{margin:0 0 4px;font-size:17px;font-weight:500}
+.lcard .meta{color:var(--muted);font-size:13px;line-height:1.55}
+.lcard .price{margin-top:12px;font-size:15px;font-weight:500}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:12.5px;line-height:1.7}
+@media (max-width:820px){
+  .doors,.pick,.guest-grid{grid-template-columns:1fr}
+  form.card{grid-template-columns:1fr;padding:20px}
+  .row{grid-template-columns:1fr}
+  .land{padding:24px 0 10px}
+}
+</style>
+</head>
+<body>
+<div class="bar"><div class="in">
+  <img src="/preview/logo.png" alt="Travel Maker">
+  <span class="chip" data-en="Preview" data-ar="نسخة تجريبية">Preview</span>
+  <button class="langsw" id="lang" type="button">AR</button>
+</div></div>
+
+<main class="wrap">
+
+<section class="view on" id="v-land">
+  <div class="land">
+    <h1 data-en="How would you like to continue?" data-ar="تحب تكمل إزاي؟">How would you like to continue?</h1>
+    <p class="lead" data-en="One team, two doors. Guests book an apartment, a car or a venue. Owners and businesses put their place on Travel Maker, and it goes live only after the team approves it." data-ar="فريق واحد وبابين. الضيف بيحجز شقة أو عربية أو مكان. وأصحاب الشقق والمشاريع بيعرضوا مكانهم على Travel Maker، وبيظهر بعد موافقة الفريق بس.">One team, two doors.</p>
+    <div class="doors">
+      <button class="door" type="button" data-go="guest">
+        <div class="k" data-en="For guests" data-ar="للضيوف">For guests</div>
+        <h2 data-en="Continue as a guest" data-ar="كمّل كضيف">Continue as a guest</h2>
+        <p data-en="Furnished apartments, airport transfers and venues. The booking pages work exactly as they do today." data-ar="شقق مفروشة، ترانسفير مطار، وأماكن مناسبات. صفحات الحجز شغالة زي ما هي بالظبط.">Furnished apartments, airport transfers and venues.</p>
+        <div class="go" data-en="Enter" data-ar="ادخل">Enter</div>
+      </button>
+      <button class="door" type="button" data-go="business">
+        <div class="k" data-en="For owners and businesses" data-ar="لأصحاب الشقق والمشاريع">For owners</div>
+        <h2 data-en="Continue as a business" data-ar="كمّل كصاحب مشروع">Continue as a business</h2>
+        <p data-en="Register an apartment, a transport company or a venue. Nothing goes public until Travel Maker reviews and approves it." data-ar="سجّل شقة أو شركة مواصلات أو مكان مناسبات. مفيش حاجة بتظهر غير بعد مراجعة وموافقة Travel Maker.">Register an apartment, a transport company or a venue.</p>
+        <div class="go" data-en="Register" data-ar="سجّل">Register</div>
+      </button>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="v-guest">
+  <button class="back" type="button" data-go="land" data-en="Back" data-ar="رجوع">Back</button>
+  <h2 class="h2" data-en="The guest side stays as it is" data-ar="صفحة الضيف زي ما هي">The guest side stays as it is</h2>
+  <p class="sub" data-en="This preview does not change the booking pages. These are the same three pages the site runs today, and a guest request still saves to the same dashboard with the same reference code." data-ar="المعاينة دي مش بتغيّر صفحات الحجز. دي نفس التلات صفحات اللي الموقع شغال بيها، وطلب الضيف بيتحفظ في نفس الداشبورد بنفس الرقم المرجعي.">This preview does not change the booking pages.</p>
+  <div class="guest-grid">
+    <a class="gcard" href="https://travel-maker-eg.github.io/apartment/"><div class="k" data-en="Accommodation" data-ar="إقامة">Accommodation</div><h3 data-en="Furnished apartments" data-ar="شقق مفروشة">Furnished apartments</h3><p data-en="Checked before every arrival. Send the dates, get the price and availability." data-ar="بتتراجع قبل كل وصول. ابعت التواريخ وتاخد السعر والإتاحة.">Checked before every arrival.</p></a>
+    <a class="gcard" href="https://travel-maker-eg.github.io/transport/"><div class="k" data-en="Transportation" data-ar="مواصلات">Transportation</div><h3 data-en="Cars and airport transfers" data-ar="عربيات وترانسفير">Cars and airport transfers</h3><p data-en="Booked and confirmed before you travel, one price agreed up front." data-ar="محجوز ومتأكد قبل ما تسافر، بسعر واحد متفق عليه.">Booked and confirmed before you travel.</p></a>
+    <a class="gcard" href="https://travel-maker-eg.github.io/venue/"><div class="k" data-en="Events" data-ar="حفلات">Events</div><h3 data-en="Venues for occasions" data-ar="أماكن للمناسبات">Venues for occasions</h3><p data-en="Roofs, restaurants and beach settings, arranged by one person." data-ar="أسطح ومطاعم وأماكن على البحر، وشخص واحد بيترتب معاك.">Roofs, restaurants and beach settings.</p></a>
+  </div>
+  <div class="note" data-en="A guest request keeps its reference code, its dashboard row and its WhatsApp follow-up. Nothing about that changes here." data-ar="طلب الضيف بيفضل بنفس الرقم المرجعي وصفه في الداشبورد والمتابعة على واتساب. مفيش حاجة في ده بتتغير.">A guest request keeps its reference code and dashboard row.</div>
+</section>
+
+<section class="view" id="v-business">
+  <button class="back" type="button" data-go="land" data-en="Back" data-ar="رجوع">Back</button>
+  <h2 class="h2" data-en="Put your place on Travel Maker" data-ar="اعرض مكانك على Travel Maker">Put your place on Travel Maker</h2>
+  <p class="sub" data-en="Choose what you are registering. Every submission is reviewed first: nothing appears on the site until it is approved, and an approved place appears in its own section - an apartment under Accommodation, a car or transport company under Transportation, a venue under Events - marked as verified by Travel Maker." data-ar="اختار بتسجّل إيه. كل طلب بيتراجع الأول: مفيش حاجة بتظهر على الموقع غير بعد الموافقة، وبعدها بيظهر في القسم بتاعه - الشقة تحت الإقامة، شركة المواصلات تحت المواصلات، والمكان تحت الحفلات - وعليه علامة إن Travel Maker راجعته.">Choose what you are registering.</p>
+
+  <div class="pick">
+    <button type="button" data-kind="Apartment" class="on">
+      <div class="k" data-en="Apartment" data-ar="شقة">Apartment</div>
+      <h3 data-en="Register my apartment" data-ar="أسجّل شقتي">Register my apartment</h3>
+      <p data-en="Size, area, price, availability and photos. Appears under Accommodation once approved." data-ar="المساحة والمنطقة والسعر والإتاحة والصور. بيظهر تحت الإقامة بعد الموافقة.">Appears under Accommodation once approved.</p>
+    </button>
+    <button type="button" data-kind="Transportation">
+      <div class="k" data-en="Transportation" data-ar="مواصلات">Transportation</div>
+      <h3 data-en="Register my transport company" data-ar="أسجّل شركة المواصلات">Register my transport company</h3>
+      <p data-en="Your company, the cars you run with a photo of each, and your transfer details. Appears under Transportation once approved." data-ar="شركتك، والعربيات اللي عندك بصورة لكل واحدة، وتفاصيل الترانسفير. بيظهر تحت المواصلات بعد الموافقة.">Appears under Transportation once approved.</p>
+    </button>
+    <button type="button" data-kind="Venue">
+      <div class="k" data-en="Venue" data-ar="مكان مناسبات">Venue</div>
+      <h3 data-en="Register my venue" data-ar="أسجّل مكاني">Register my venue</h3>
+      <p data-en="A roof, restaurant, beach or hall, with capacity and photos. Appears under Events once approved." data-ar="سطح أو مطعم أو مكان على البحر أو قاعة، بالسعة والصور. بيظهر تحت الحفلات بعد الموافقة.">Appears under Events once approved.</p>
+    </button>
+  </div>
+
+  <form class="card" id="f" novalidate>
+    <div class="fld"><label data-en="Your name" data-ar="اسمك">Your name</label><input name="owner" type="text" autocomplete="name"></div>
+    <div class="fld"><label data-en="Phone number" data-ar="رقم الموبايل">Phone number</label><input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+20 100 000 0000"></div>
+    <div class="fld"><label data-en="Email (optional)" data-ar="الإيميل (اختياري)">Email (optional)</label><input name="email" type="email" autocomplete="email"></div>
+    <div class="fld"><label data-en="Area" data-ar="المنطقة">Area</label>
+      <select name="area">
+        <option value="Cairo" data-en="Cairo" data-ar="القاهرة">Cairo</option>
+        <option value="Alexandria" data-en="Alexandria" data-ar="الإسكندرية">Alexandria</option>
+        <option value="North Coast" data-en="North Coast" data-ar="الساحل الشمالي">North Coast</option>
+        <option value="El Gouna" data-en="El Gouna" data-ar="الجونة">El Gouna</option>
+      </select>
+    </div>
+
+    <div class="fld wide apt-only"><label data-en="Building or compound" data-ar="العمارة أو الكومباوند">Building or compound</label><input name="business" type="text"></div>
+    <div class="row apt-only" style="grid-column:1/-1">
+      <div class="fld"><label data-en="Size (m²)" data-ar="المساحة (م²)">Size (m²)</label><input name="size" type="number" min="10" max="2000" inputmode="numeric"></div>
+      <div class="fld"><label data-en="Bedrooms" data-ar="عدد غرف النوم">Bedrooms</label><select name="bedrooms"><option>Studio</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5+</option></select></div>
+    </div>
+    <div class="row apt-only" style="grid-column:1/-1">
+      <div class="fld"><label data-en="Bathrooms" data-ar="عدد الحمامات">Bathrooms</label><select name="bathrooms"><option>1</option><option>2</option><option>3</option><option>4+</option></select></div>
+      <div class="fld"><label data-en="Sleeps (guests)" data-ar="عدد الأفراد">Sleeps (guests)</label><select name="guests"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8+</option></select></div>
+    </div>
+
+    <div class="fld wide trans-only" style="display:none"><label data-en="Company name" data-ar="اسم الشركة">Company name</label><input name="company" type="text"></div>
+    <div class="row trans-only" style="grid-column:1/-1;display:none">
+      <div class="fld"><label data-en="Car types you run" data-ar="أنواع العربيات">Car types you run</label><input name="cartypes" type="text" placeholder="Sedan, SUV, Van, Minibus"></div>
+      <div class="fld"><label data-en="How many cars" data-ar="عدد العربيات">How many cars</label><input name="carcount" type="number" min="1" max="200" inputmode="numeric"></div>
+    </div>
+    <div class="fld wide trans-only" style="display:none"><label data-en="Transfer details" data-ar="تفاصيل الترانسفير">Transfer details</label><input name="transfer" type="text" placeholder="Airport transfers, English-speaking drivers, meet and greet"><div class="hint" data-en="What you cover, drivers, languages, waiting time." data-ar="بتغطي إيه، السواقين، اللغات، وقت الانتظار.">What you cover, drivers, languages.</div></div>
+
+    <div class="fld wide venue-only" style="display:none"><label data-en="Venue name" data-ar="اسم المكان">Venue name</label><input name="venuename" type="text"></div>
+    <div class="row venue-only" style="grid-column:1/-1;display:none">
+      <div class="fld"><label data-en="Venue type" data-ar="نوع المكان">Venue type</label>
+        <select name="venuetype"><option>Roof</option><option>Restaurant</option><option>Beach</option><option>Hall</option><option>Cafe</option><option>Other</option></select>
+      </div>
+      <div class="fld"><label data-en="Capacity" data-ar="السعة">Capacity</label><input name="capacity" type="number" min="1" max="5000" inputmode="numeric"></div>
+    </div>
+
+    <div class="fld wide"><label data-en="Price" data-ar="السعر">Price</label>
+      <input name="price" type="number" min="0" step="50" inputmode="numeric">
+      <div class="radio" style="margin-top:10px">
+        <label><input type="radio" name="priceMode" value="request" checked> <span data-en="Show &quot;price on request&quot;" data-ar="يظهر &quot;السعر عند الطلب&quot;">Show "price on request"</span></label>
+        <label><input type="radio" name="priceMode" value="public"> <span data-en="Show my price publicly" data-ar="يظهر سعري للجميع">Show my price publicly</span></label>
+      </div>
+    </div>
+
+    <div class="row" style="grid-column:1/-1">
+      <div class="fld"><label data-en="Available from" data-ar="متاح من">Available from</label><input name="availableFrom" type="date"></div>
+      <div class="fld"><label data-en="Available to" data-ar="متاح لحد">Available to</label><input name="availableTo" type="date"></div>
+    </div>
+
+    <div class="fld wide"><label data-en="Photo links" data-ar="لينكات الصور">Photo links</label>
+      <input name="photos" type="text" placeholder="https://... , https://...">
+      <div class="hint" data-en="Paste a Google Drive, Google Photos or Instagram link, or send the photos on WhatsApp after you submit. Uploading files from this page is not available yet." data-ar="الصق لينك درايف أو جوجل فوتوز أو انستجرام، أو ابعت الصور على واتساب بعد ما تبعت الطلب. رفع الملفات من الصفحة دي لسه مش متاح.">Paste a link, or send the photos on WhatsApp after you submit.</div>
+    </div>
+    <div class="fld wide"><label data-en="Anything else" data-ar="أي حاجة تحب تضيفها">Anything else</label><textarea name="notes" rows="3"></textarea></div>
+
+    <div class="ts-slot"><div class="cf-turnstile" data-sitekey="0x4AAAAAAGz_zx0PLYwX_jpZ" data-theme="light"></div></div>
+
+    <div class="submit-row">
+      <button class="submit" type="submit" data-en="Send for review" data-ar="ابعت للمراجعة">Send for review</button>
+      <span class="hint" data-en="Nothing is public until the team approves it." data-ar="مفيش حاجة بتظهر للجمهور قبل موافقة الفريق.">Nothing is public until the team approves it.</span>
+    </div>
+    <div class="msg" role="status" aria-live="polite"></div>
+
+    <div class="pending" id="pending">
+      <div class="k" data-en="Received" data-ar="اتسجل">Received</div>
+      <div class="ref" id="pref">-</div>
+      <p data-en="Your place is with the Travel Maker team now. Nothing appears on the site until it is reviewed and approved, and we will contact you on the number you gave us." data-ar="مكانك دلوقتي مع فريق Travel Maker. مفيش حاجة بتظهر على الموقع غير بعد المراجعة والموافقة، وهنكلمك على الرقم اللي كتبته.">Your place is with the team now.</p>
+      <a class="wa" id="pwa" href="https://wa.me/201044344942" target="_blank" rel="noopener" data-en="Send the photos on WhatsApp" data-ar="ابعت الصور على واتساب">Send the photos on WhatsApp</a>
+    </div>
+  </form>
+
+  <div class="approved">
+    <div class="head">
+      <h2 data-en="Where an approved listing appears" data-ar="فين بيظهر الإعلان بعد الموافقة">Where an approved listing appears</h2>
+      <span class="tag" data-en="Verified by Travel Maker" data-ar="موثّق من Travel Maker">Verified by Travel Maker</span>
+    </div>
+    <p class="sub" data-en="Approved listings drop into the matching section of the site and carry the verified badge. These cards are examples until the first real one is approved." data-ar="الإعلانات الموافق عليها بتنزل في القسم المناسب في الموقع وعليها علامة التوثيق. الكروت دي أمثلة لحد ما يتم الموافقة على أول إعلان حقيقي.">Approved listings drop into the matching section.</p>
+    <div id="sections"></div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <span data-en="Preview page. It is not linked from the live site, and guest bookings are unchanged." data-ar="صفحة معاينة. مش مربوطة بالموقع الأساسي، وحجوزات الضيوف زي ما هي.">Preview page.</span>
+</div></footer>
+
+<script>
+(function(){
+  'use strict';
+  var EXEC='https://script.google.com/macros/s/AKfycbxjyKuAdkCen6Ws0yaLwMy_64qrNC-C5iKuPL5qlc1WZ3YyMbLFRLWgEBYdhvh2XM-a/exec';
+  var KEY='7b918908b01180235efc89e949d4109f';
+  var NOTIFY='https://tm-notify.minaadel18497.workers.dev/';
+  var WA='201044344942';
+
+  /* One-line switch: true shows the owner's price publicly, false shows "price on request". */
+  var SHOW_PRICE = false;
+
+  var lang='en';
+  var SECTIONS=[
+    {kind:'Apartment', en:'Accommodation', ar:'الإقامة'},
+    {kind:'Transportation', en:'Transportation', ar:'المواصلات'},
+    {kind:'Venue', en:'Events', ar:'الحفلات'}
+  ];
+
+  function applyLang(){
+    document.documentElement.lang=lang;
+    document.documentElement.dir=(lang==='ar')?'rtl':'ltr';
+    document.querySelectorAll('[data-en]').forEach(function(el){
+      var v=el.getAttribute('data-'+lang);
+      if(v!==null) el.textContent=v;
+    });
+    document.getElementById('lang').textContent=(lang==='ar')?'EN':'AR';
+    try{ localStorage.setItem('tmp-lang',lang); }catch(e){}
+    renderSections(window.__approved||[]);
+  }
+  document.getElementById('lang').addEventListener('click',function(){ lang=(lang==='ar')?'en':'ar'; applyLang(); });
+
+  function view(id){
+    document.querySelectorAll('.view').forEach(function(v){ v.classList.toggle('on', v.id==='v-'+id); });
+    window.scrollTo(0,0);
+  }
+  document.querySelectorAll('[data-go]').forEach(function(b){
+    b.addEventListener('click',function(){ view(b.getAttribute('data-go')); });
+  });
+
+  var kind='Apartment';
+  function setKind(k){
+    kind=k;
+    var show=function(cls,on){ document.querySelectorAll(cls).forEach(function(el){ el.style.display=on?'':'none'; }); };
+    show('.apt-only',k==='Apartment');
+    show('.trans-only',k==='Transportation');
+    show('.venue-only',k==='Venue');
+    document.querySelectorAll('.pick button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-kind')===k); });
+  }
+  document.querySelectorAll('.pick button').forEach(function(b){
+    b.addEventListener('click',function(){ setKind(b.getAttribute('data-kind')); });
+  });
+
+  var SAMPLES={
+    Apartment:{kind:'Apartment',business:'Example building',area:'New Cairo',size:'120',rooms:'2 bed · 2 bath · sleeps 4',priceMode:'request'},
+    Transportation:{kind:'Transportation',business:'Example transport company',area:'Cairo',category:'Sedan, SUV, Van',size:'6 cars',rooms:'Airport transfers, English-speaking drivers',priceMode:'request'},
+    Venue:{kind:'Venue',business:'Example rooftop',area:'Zamalek',category:'Roof',size:'80 guests',rooms:'',priceMode:'request'}
+  };
+
+  function card(it,isSample){
+    var t=lang==='ar';
+    var title=it.business||(t?'بدون اسم':'Untitled');
+    var bits=[];
+    if(it.area) bits.push(it.area);
+    if(it.category) bits.push(it.category);
+    if(it.size) bits.push(it.size);
+    if(it.rooms) bits.push(it.rooms);
+    var price=(SHOW_PRICE && it.priceMode==='public' && it.price) ? (it.price+(t?' جنيه / ليلة':' EGP / night')) : (t?'السعر عند الطلب':'Price on request');
+    var ph=(it.photos||'').split(',')[0].trim();
+    var img=/^https?:\/\//.test(ph) ? '<img src="'+ph+'" alt="" loading="lazy" onerror="this.style.display=\'none\'">' : (t?'صورة المكان':'Place photo');
+    return '<article class="lcard"><div class="ph">'+img+'</div><div class="bd">'
+      +'<span class="badge">'+(t?'موثّق من Travel Maker':'Verified by Travel Maker')+'</span>'
+      +'<h3>'+title+(isSample?' <em style="font-style:normal;color:#f17724;font-size:12px">'+(t?'(مثال)':'(example)')+'</em>':'')+'</h3>'
+      +'<div class="meta">'+bits.filter(Boolean).join(' · ')+'</div>'
+      +'<div class="price">'+price+'</div></div></article>';
+  }
+
+  function renderSections(list){
+    var host=document.getElementById('sections');
+    var t=lang==='ar';
+    var html='';
+    SECTIONS.forEach(function(sec){
+      var mine=(list||[]).filter(function(x){ return x.kind===sec.kind; });
+      var items=mine.length?mine:[SAMPLES[sec.kind]];
+      html+='<div class="sec"><h3>'+sec[lang]+(mine.length?'':' · '+(t?'مثال':'example'))+'</h3><div class="cards">'
+        +items.map(function(it){ return card(it,!mine.length); }).join('')+'</div></div>';
+    });
+    host.innerHTML=html;
+  }
+
+  /* Turnstile: optional. If it never loads, the form still submits. */
+  function tsRender(){
+    var el=document.querySelector('.cf-turnstile');
+    if(!el||!window.turnstile||el.getAttribute('data-rendered')==='1') return;
+    el.setAttribute('data-rendered','1');
+    try{ window.turnstile.render(el,{sitekey:el.getAttribute('data-sitekey'),theme:'light',language:(lang==='ar'?'ar':'auto'),size:'flexible'}); }catch(e){ el.removeAttribute('data-rendered'); }
+  }
+  function tsToken(){
+    var el=document.querySelector('.cf-turnstile');
+    if(!el||!window.turnstile) return '';
+    try{ return window.turnstile.getResponse(el)||''; }catch(e){ return ''; }
+  }
+
+  var f=document.getElementById('f');
+  var msg=f.querySelector('.msg');
+  f.addEventListener('focusin',tsRender);
+  f.addEventListener('pointerdown',tsRender);
+  function val(n){ var el=f.querySelector('[name="'+n+'"]'); return el?String(el.value||'').trim():''; }
+
+  function compose(){
+    var t=lang==='ar';
+    if(kind==='Apartment'){
+      var rooms=[val('bedrooms')?(val('bedrooms')+(t?' غرف':' bed')):'', val('bathrooms')?(val('bathrooms')+(t?' حمام':' bath')):'', val('guests')?((t?'تكفي ':'sleeps ')+val('guests')):''].filter(Boolean).join(' · ');
+      return {business:val('business'),category:'Apartment',size:(val('size')?val('size')+' m²':''),rooms:rooms};
+    }
+    if(kind==='Transportation'){
+      return {business:val('company'),category:val('cartypes'),size:(val('carcount')?val('carcount')+(t?' عربيات':' cars'):''),rooms:val('transfer')};
+    }
+    return {business:val('venuename'),category:val('venuetype'),size:(val('capacity')?val('capacity')+(t?' فرد':' guests'):''),rooms:''};
+  }
+
+  f.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var t=lang==='ar';
+    msg.textContent='';
+    if(!val('owner')){ msg.textContent=(t?'اكتب اسمك.':'Add your name.'); return; }
+    if(val('phone').replace(/[^0-9]/g,'').length<8){ msg.textContent=(t?'اكتب رقم موبايل صح.':'Add a phone number we can call.'); return; }
+    var c=compose();
+    if(kind!=='Apartment' && !c.business){ msg.textContent=(t?'اكتب اسم المكان أو الشركة.':'Add the name of your business.'); return; }
+
+    tsRender();
+    var tok=tsToken(); /* empty is fine: the check is skipped, never a reason to block an owner */
+
+    var listing={
+      kind:kind, owner:val('owner'), phone:val('phone'), email:val('email'),
+      business:c.business, area:val('area'), category:c.category, size:c.size, rooms:c.rooms,
+      price:val('price'), priceMode:(f.querySelector('[name="priceMode"]:checked')||{}).value||'request',
+      availableFrom:val('availableFrom'), availableTo:val('availableTo'),
+      photos:val('photos'), notes:val('notes')
+    };
+
+    var btn=f.querySelector('button.submit');
+    if(btn) btn.disabled=true;
+    msg.textContent=(t?'بنسجّل طلبك...':'Sending your listing...');
+
+    var text='Travel Maker listing ('+kind+')\n\n'+'Name: '+listing.owner+'\nPhone: '+listing.phone+'\n'
+      +(listing.business?'Business: '+listing.business+'\n':'')
+      +'Area: '+listing.area+'\n'+(listing.category?'Category: '+listing.category+'\n':'')
+      +(listing.size?'Size/capacity: '+listing.size+'\n':'')+(listing.rooms?'Details: '+listing.rooms+'\n':'')
+      +'Price: '+(listing.price||'-')+' ('+listing.priceMode+')\n'
+      +(listing.availableFrom?'Available: '+listing.availableFrom+' to '+listing.availableTo+'\n':'')
+      +'Photos: '+(listing.photos||'-')+'\nNotes: '+(listing.notes||'-');
+
+    fetch(NOTIFY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:text})}).catch(function(){});
+
+    var waHref='https://wa.me/'+WA+'?text='+encodeURIComponent('Travel Maker - my listing\n'+text);
+    fetch(EXEC,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body:JSON.stringify({action:'appendListing',secret:KEY,turnstileToken:tok,listing:listing})})
+      .then(function(r){ return r.json(); })
+      .then(function(res){
+        if(btn) btn.disabled=false;
+        if(res&&res.ok){
+          msg.textContent='';
+          document.getElementById('pref').textContent=res.reference||'-';
+          document.getElementById('pwa').href='https://wa.me/'+WA+'?text='+encodeURIComponent('Travel Maker - my listing '+(res.reference||'')+'\n'+text);
+          document.getElementById('pending').classList.add('on');
+          document.getElementById('pending').scrollIntoView({behavior:'smooth',block:'center'});
+          f.querySelectorAll('input,select,textarea').forEach(function(el){ if(el.type!=='radio') el.value=''; });
+          return;
+        }
+        msg.innerHTML=(t?'معرفناش نسجّل الطلب. ':'We could not save it. ')+'<a href="'+waHref+'" target="_blank" rel="noopener">'+(t?'ابعتها على واتساب':'Send it on WhatsApp')+'</a>';
+      })
+      .catch(function(){
+        if(btn) btn.disabled=false;
+        msg.innerHTML=(t?'معرفناش نسجّل الطلب. ':'We could not save it. ')+'<a href="'+waHref+'" target="_blank" rel="noopener">'+(t?'ابعتها على واتساب':'Send it on WhatsApp')+'</a>';
+      });
+  });
+
+  try{ var s=localStorage.getItem('tmp-lang'); if(s==='ar') lang='ar'; }catch(e){}
+  applyLang();
+  setKind('Apartment');
+  fetch(EXEC,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'listings'})})
+    .then(function(r){ return r.json(); })
+    .then(function(j){ window.__approved=(j&&j.listings)||[]; renderSections(window.__approved); })
+    .catch(function(){ renderSections([]); });
+})();
+</script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+</body>
+</html>
