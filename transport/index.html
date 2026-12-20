@@ -8,6 +8,7 @@
 <meta name="theme-color" content="#091c26">
 <link rel="icon" href="https://travel-maker-eg.github.io/icons/favicon-32.png" sizes="32x32">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
 <style>
 @font-face{font-family:'GT America';src:url('https://travel-maker-eg.github.io/GT-America-Standard-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
@@ -225,7 +226,7 @@ body.social-open .pill-2{opacity:1;pointer-events:auto;visibility:visible;transf
 [dir="rtl"] .svc-hero h1,[dir="rtl"] .engine h2{letter-spacing:0}
 .page[data-page="transport"] .svc-hero:before{background:linear-gradient(180deg,rgba(9,28,38,.66) 0%,rgba(9,28,38,.5) 48%,rgba(9,28,38,.7) 100%)}
 .page[data-page="apartment"] .svc-hero:before{background:linear-gradient(180deg,rgba(9,28,38,.62) 0%,rgba(9,28,38,.46) 46%,rgba(9,28,38,.64) 100%)}
-.page[data-page="apartment"] .svc-hero{background-image:url('https://travel-maker-eg.github.io/media/apt-transport-hero-b1ab975d.jpg')}
+.page[data-page="apartment"] .svc-hero{background-image:url('https://travel-maker-eg.github.io/media/apt-nile-hero-8700dfe3.jpg')}
 .page[data-page="transport"] .svc-hero{background-image:url('https://travel-maker-eg.github.io/media/apt-transport-hero-b1ab975d.jpg')}
 .page[data-page="venue"] .svc-hero{background-image:url('https://travel-maker-eg.github.io/media/apt-window.jpg')}
 .page[data-page="contact"] .svc-hero{background-image:url('https://travel-maker-eg.github.io/media/apt-nile.jpg')}
@@ -671,6 +672,7 @@ body.social-open .pill-2{opacity:1;pointer-events:auto;visibility:visible;transf
         <div class="fld third"><label for="ap-dis" data-i18n="District">District</label><select id="ap-dis" name="district" data-label="District"><option selected data-i18n="New Cairo">New Cairo</option></select></div>
         </div>
         <div class="fld wide"><label for="ap-notes" data-i18n="Notes (optional)">Notes (optional)</label><input id="ap-notes" name="notes" type="text" placeholder="Anything we should know" data-ar-placeholder="أي حاجة تحب تضيفها" autocomplete="" data-label="Notes (optional)"></div>
+        <div class="fld wide ts-slot"><div class="cf-turnstile" data-sitekey="0x4AAAAAAGz_zx0PLYwX_jpZ" data-theme="light"></div></div>
         <div class="price">
           <div>
             <div class="lbl" data-i18n="Your price">Your price</div>
@@ -720,6 +722,7 @@ body.social-open .pill-2{opacity:1;pointer-events:auto;visibility:visible;transf
         <div class="fld nums"><label for="tr-ch" data-i18n="Children">Children</label><select id="tr-ch" name="children" data-label="Children"><option selected>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
         <div class="fld nums"><label for="tr-bags" data-i18n="N. of Bags">N. of Bags</label><select id="tr-bags" name="bags" data-label="N. of Bags"><option>0</option><option selected>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></div>
         <div class="fld wide"><label for="tr-notes" data-i18n="Notes (optional)">Notes (optional)</label><input id="tr-notes" name="notes" type="text" placeholder="Anything we should know" data-ar-placeholder="أي حاجة تحب تضيفها" autocomplete="" data-label="Notes (optional)"></div>
+        <div class="fld wide ts-slot"><div class="cf-turnstile" data-sitekey="0x4AAAAAAGz_zx0PLYwX_jpZ" data-theme="light"></div></div>
         <div class="price">
           <div>
             <div class="lbl" data-i18n="Your price">Your price</div>
@@ -765,6 +768,7 @@ body.social-open .pill-2{opacity:1;pointer-events:auto;visibility:visible;transf
         <div class="fld span2"><label for="vn-dis" data-i18n="District">District</label><select id="vn-dis" name="district" data-label="District"><option selected data-i18n="New Cairo">New Cairo</option></select></div>
         </div>
         <div class="fld wide"><label for="vn-notes" data-i18n="Notes (optional)">Notes (optional)</label><input id="vn-notes" name="notes" type="text" placeholder="Anything we should know" data-ar-placeholder="أي حاجة تحب تضيفها" autocomplete="" data-label="Notes (optional)"></div>
+        <div class="fld wide ts-slot"><div class="cf-turnstile" data-sitekey="0x4AAAAAAGz_zx0PLYwX_jpZ" data-theme="light"></div></div>
         <div class="price">
           <div>
             <div class="lbl" data-i18n="Your price">Your price</div>
@@ -1032,9 +1036,28 @@ body.social-open .pill-2{opacity:1;pointer-events:auto;visibility:visible;transf
   }
 
   /* ---------- the dashboard write: same endpoint, action and row shape as his live pages ---------- */
-  function saveRequest(booking){
+  /* ---------- Cloudflare Turnstile: the guest must pass the check before a request is accepted ---------- */
+  function tsBox(f){ return f.querySelector('.cf-turnstile'); }
+  function tsRender(f){
+    var el=tsBox(f); if(!el||!window.turnstile) return;
+    if(el.getAttribute('data-rendered')==='1') return;
+    el.setAttribute('data-rendered','1');
+    try{
+      window.turnstile.render(el,{sitekey:el.getAttribute('data-sitekey'),theme:'light',
+        language:(document.documentElement.lang==='ar'?'ar':'auto'),size:'flexible'});
+    }catch(e){ el.removeAttribute('data-rendered'); }
+  }
+  function tsToken(f){
+    var el=tsBox(f); if(!el||!window.turnstile) return '';
+    try{ return window.turnstile.getResponse(el)||''; }catch(e){ return ''; }
+  }
+  function tsReset(f){
+    var el=tsBox(f); if(!el||!window.turnstile) return;
+    try{ window.turnstile.reset(el); }catch(e){}
+  }
+  function saveRequest(booking,token){
     return fetch(EXEC,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},
-      body:JSON.stringify({action:'appendBooking',secret:KEY,booking:booking}),keepalive:true})
+      body:JSON.stringify({action:'appendBooking',secret:KEY,token:token,booking:booking}),keepalive:true})
       .then(function(r){ return r.json(); })
       .catch(function(){ return null; });
   }
@@ -1087,6 +1110,8 @@ body.social-open .pill-2{opacity:1;pointer-events:auto;visibility:visible;transf
     fillDistricts(f);
     fillProperty(f);
     applyTripMode(f);
+    f.addEventListener('focusin',function(){ tsRender(f); });
+    f.addEventListener('pointerdown',function(){ tsRender(f); });
 
     var loc=f.querySelector('[name="location"]');
     if(loc && loc.tagName==='SELECT'){ loc.addEventListener('change',function(){ fillDistricts(f); fillProperty(f); }); }
@@ -1116,6 +1141,13 @@ body.social-open .pill-2{opacity:1;pointer-events:auto;visibility:visible;transf
       }
       if(kind==='venue' && !(parseInt(get('nadults'),10)>0)){ msg.textContent='Add the number of adults coming.'; return; }
       msg.textContent='';
+
+      tsRender(f);
+      var tok=tsToken(f);
+      if(!tok){
+        msg.textContent='Please finish the security check just above the Confirm button, then press Confirm again.';
+        return;
+      }
 
       var codeSel=f.querySelector('[name="code"]');
       var codePrefix=codeSel?codeSel.value:'';
@@ -1202,9 +1234,17 @@ body.social-open .pill-2{opacity:1;pointer-events:auto;visibility:visible;transf
       var btn=f.querySelector('button[type="submit"]');
       if(btn){ btn.disabled=true; }
       notifyTeam(sendText);
-      saveRequest(booking).then(function(res){
+      saveRequest(booking,tok).then(function(res){
         if(btn){ btn.disabled=false; }
-        panel(f,ref,(res&&res.ok)?'saved':'failed',sendText);
+        if(res&&res.ok){ panel(f,ref,'saved',sendText); return; }
+        if(res&&res.error==='turnstile'){
+          tsReset(f);
+          msg.textContent='The security check did not pass, so nothing was saved. Reload the page and try again, or send the details on WhatsApp below.';
+          panel(f,ref,'failed',sendText);
+          return;
+        }
+        tsReset(f);
+        panel(f,ref,'failed',sendText);
       });
     });
   });
