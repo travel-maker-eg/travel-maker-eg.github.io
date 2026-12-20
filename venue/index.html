@@ -1055,6 +1055,11 @@ body.social-open .pill-2{opacity:1;pointer-events:auto;visibility:visible;transf
     var el=tsBox(f); if(!el||!window.turnstile) return;
     try{ window.turnstile.reset(el); }catch(e){}
   }
+  function msgFail(f,text,sendText){
+    var m=f.querySelector('.msg'); if(!m) return;
+    var wa='https://wa.me/'+WA+'?text='+encodeURIComponent(sendText||'');
+    m.innerHTML=text+' <a href="'+wa+'" target="_blank" rel="noopener">Send it on WhatsApp instead</a>';
+  }
   function saveRequest(booking,token){
     return fetch(EXEC,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},
       body:JSON.stringify({action:'appendBooking',secret:KEY,turnstileToken:token,booking:booking}),keepalive:true})
@@ -1143,11 +1148,9 @@ body.social-open .pill-2{opacity:1;pointer-events:auto;visibility:visible;transf
       msg.textContent='';
 
       tsRender(f);
+      /* Fail open: if the check has not produced a token (blocked, offline, still loading)
+         the request still goes through exactly as it did before the check existed. */
       var tok=tsToken(f);
-      if(!tok){
-        msg.textContent='Please finish the security check just above the Confirm button, then press Confirm again.';
-        return;
-      }
 
       var codeSel=f.querySelector('[name="code"]');
       var codePrefix=codeSel?codeSel.value:'';
@@ -1239,7 +1242,7 @@ body.social-open .pill-2{opacity:1;pointer-events:auto;visibility:visible;transf
         if(res&&res.ok){ panel(f,ref,'saved',sendText); return; }
         if(res&&String(res.error||'').indexOf('security')===0){
           tsReset(f);
-          msg.textContent='The security check did not pass, so nothing was saved. Reload the page and try again, or send the details on WhatsApp below.';
+          msgFail(f,'The security check did not pass, so nothing was saved.',sendText);
           panel(f,ref,'failed',sendText);
           return;
         }
