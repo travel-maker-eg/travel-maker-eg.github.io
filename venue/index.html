@@ -1057,7 +1057,7 @@ body.social-open .pill-2{opacity:1;pointer-events:auto;visibility:visible;transf
   }
   function saveRequest(booking,token){
     return fetch(EXEC,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},
-      body:JSON.stringify({action:'appendBooking',secret:KEY,token:token,booking:booking}),keepalive:true})
+      body:JSON.stringify({action:'appendBooking',secret:KEY,turnstileToken:token,booking:booking}),keepalive:true})
       .then(function(r){ return r.json(); })
       .catch(function(){ return null; });
   }
@@ -1237,7 +1237,7 @@ body.social-open .pill-2{opacity:1;pointer-events:auto;visibility:visible;transf
       saveRequest(booking,tok).then(function(res){
         if(btn){ btn.disabled=false; }
         if(res&&res.ok){ panel(f,ref,'saved',sendText); return; }
-        if(res&&res.error==='turnstile'){
+        if(res&&String(res.error||'').indexOf('security')===0){
           tsReset(f);
           msg.textContent='The security check did not pass, so nothing was saved. Reload the page and try again, or send the details on WhatsApp below.';
           panel(f,ref,'failed',sendText);
