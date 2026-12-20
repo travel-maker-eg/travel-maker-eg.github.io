@@ -157,13 +157,13 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);f
 <section class="view" id="v-business">
   <button class="back" type="button" data-go="land" data-en="Back" data-ar="رجوع">Back</button>
   <h2 class="h2" data-en="Put your place on Travel Maker" data-ar="اعرض مكانك على Travel Maker">Put your place on Travel Maker</h2>
-  <p class="sub" data-en="Choose what you are registering. Every submission is reviewed first: nothing appears on the site until it is approved, and an approved place appears in its own section - an apartment under Accommodation, a car or transport company under Transportation, a venue under Events - marked as verified by Travel Maker." data-ar="اختار بتسجّل إيه. كل طلب بيتراجع الأول: مفيش حاجة بتظهر على الموقع غير بعد الموافقة، وبعدها بيظهر في القسم بتاعه - الشقة تحت الإقامة، شركة المواصلات تحت المواصلات، والمكان تحت الحفلات - وعليه علامة إن Travel Maker راجعته.">Choose what you are registering.</p>
+  <p class="sub" data-en="Choose what you are registering. Every submission is reviewed first: nothing appears on the site until it is approved, and an approved place appears in its own section - an apartment or a hotel under Accommodation, a car or transport company under Transportation, a venue under Events - marked as verified by Travel Maker." data-ar="اختار بتسجّل إيه. كل طلب بيتراجع الأول: مفيش حاجة بتظهر على الموقع غير بعد الموافقة، وبعدها بيظهر في القسم بتاعه - الشقة أو الفندق تحت الإقامة، شركة المواصلات تحت المواصلات، والمكان تحت الحفلات - وعليه علامة إن Travel Maker راجعته.">Choose what you are registering.</p>
 
   <div class="pick">
     <button type="button" data-kind="Apartment" class="on">
-      <div class="k" data-en="Apartment" data-ar="شقة">Apartment</div>
-      <h3 data-en="Register my apartment" data-ar="أسجّل شقتي">Register my apartment</h3>
-      <p data-en="Size, area, price, availability and photos. Appears under Accommodation once approved." data-ar="المساحة والمنطقة والسعر والإتاحة والصور. بيظهر تحت الإقامة بعد الموافقة.">Appears under Accommodation once approved.</p>
+      <div class="k" data-en="Accommodation" data-ar="أماكن إقامة">Accommodation</div>
+      <h3 data-en="Register an apartment or a hotel" data-ar="سجّل شقة أو فندق">Register an apartment or a hotel</h3>
+      <p data-en="Apartments and hotels: size, area, price, availability and photos. Appears under Accommodation once approved." data-ar="شقق وفنادق: المساحة والمنطقة والسعر والإتاحة والصور. بيظهر تحت الإقامة بعد الموافقة.">Apartments and hotels, under Accommodation once approved.</p>
     </button>
     <button type="button" data-kind="Transportation">
       <div class="k" data-en="Transportation" data-ar="مواصلات">Transportation</div>
@@ -190,7 +190,13 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);f
       </select>
     </div>
 
-    <div class="fld wide apt-only"><label data-en="Building or compound" data-ar="العمارة أو الكومباوند">Building or compound</label><input name="business" type="text"></div>
+    <div class="fld wide apt-only"><label data-en="What are you listing?" data-ar="بتسجّل إيه؟">What are you listing?</label>
+      <select name="propertykind">
+        <option value="Apartment" data-en="Apartment" data-ar="شقة">Apartment</option>
+        <option value="Hotel" data-en="Hotel" data-ar="فندق">Hotel</option>
+      </select>
+    </div>
+    <div class="fld wide apt-only"><label data-en="Building, compound or hotel name" data-ar="العمارة أو الكومباوند أو اسم الفندق">Building, compound or hotel name</label><input name="business" type="text"></div>
     <div class="row apt-only" style="grid-column:1/-1">
       <div class="fld"><label data-en="Size (m²)" data-ar="المساحة (م²)">Size (m²)</label><input name="size" type="number" min="10" max="2000" inputmode="numeric"></div>
       <div class="fld"><label data-en="Bedrooms" data-ar="عدد غرف النوم">Bedrooms</label><select name="bedrooms"><option>Studio</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5+</option></select></div>
@@ -278,7 +284,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);f
 
   var lang='en';
   var SECTIONS=[
-    {kind:'Apartment', en:'Accommodation', ar:'الإقامة'},
+    {kind:'Apartment', kinds:['Apartment','Accommodation'], en:'Accommodation', ar:'أماكن إقامة'},
     {kind:'Transportation', en:'Transportation', ar:'المواصلات'},
     {kind:'Venue', en:'Events', ar:'الحفلات'}
   ];
@@ -318,7 +324,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);f
   });
 
   var SAMPLES={
-    Apartment:{kind:'Apartment',business:'Example building',area:'New Cairo',size:'120',rooms:'2 bed · 2 bath · sleeps 4',priceMode:'request'},
+    Apartment:{kind:'Apartment',business:'Example apartment or hotel',area:'New Cairo',size:'120',rooms:'2 bed · 2 bath · sleeps 4',priceMode:'request'},
     Transportation:{kind:'Transportation',business:'Example transport company',area:'Cairo',category:'Sedan, SUV, Van',size:'6 cars',rooms:'Airport transfers, English-speaking drivers',priceMode:'request'},
     Venue:{kind:'Venue',business:'Example rooftop',area:'Zamalek',category:'Roof',size:'80 guests',rooms:'',priceMode:'request'}
   };
@@ -346,7 +352,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);f
     var t=lang==='ar';
     var html='';
     SECTIONS.forEach(function(sec){
-      var mine=(list||[]).filter(function(x){ return x.kind===sec.kind; });
+      var mine=(list||[]).filter(function(x){ return (sec.kinds||[sec.kind]).indexOf(x.kind)>-1; });
       var items=mine.length?mine:[SAMPLES[sec.kind]];
       html+='<div class="sec"><h3>'+sec[lang]+(mine.length?'':' · '+(t?'مثال':'example'))+'</h3><div class="cards">'
         +items.map(function(it){ return card(it,!mine.length); }).join('')+'</div></div>';
@@ -377,7 +383,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);f
     var t=lang==='ar';
     if(kind==='Apartment'){
       var rooms=[val('bedrooms')?(val('bedrooms')+(t?' غرف':' bed')):'', val('bathrooms')?(val('bathrooms')+(t?' حمام':' bath')):'', val('guests')?((t?'تكفي ':'sleeps ')+val('guests')):''].filter(Boolean).join(' · ');
-      return {business:val('business'),category:'Apartment',size:(val('size')?val('size')+' m²':''),rooms:rooms};
+      return {business:val('business'),category:(val('propertykind')||'Apartment'),size:(val('size')?val('size')+' m²':''),rooms:rooms};
     }
     if(kind==='Transportation'){
       return {business:val('company'),category:val('cartypes'),size:(val('carcount')?val('carcount')+(t?' عربيات':' cars'):''),rooms:val('transfer')};
@@ -398,7 +404,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);f
     var tok=tsToken(); /* empty is fine: the check is skipped, never a reason to block an owner */
 
     var listing={
-      kind:kind, owner:val('owner'), phone:val('phone'), email:val('email'),
+      kind:(kind==='Apartment'?'Accommodation':kind), owner:val('owner'), phone:val('phone'), email:val('email'),
       business:c.business, area:val('area'), category:c.category, size:c.size, rooms:c.rooms,
       price:val('price'), priceMode:(f.querySelector('[name="priceMode"]:checked')||{}).value||'request',
       availableFrom:val('availableFrom'), availableTo:val('availableTo'),
@@ -409,7 +415,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);f
     if(btn) btn.disabled=true;
     msg.textContent=(t?'بنسجّل طلبك...':'Sending your listing...');
 
-    var text='Travel Maker listing ('+kind+')\n\n'+'Name: '+listing.owner+'\nPhone: '+listing.phone+'\n'
+    var text='Travel Maker listing ('+(kind==='Apartment'?'Accommodation':kind)+')\n\n'+'Name: '+listing.owner+'\nPhone: '+listing.phone+'\n'
       +(listing.business?'Business: '+listing.business+'\n':'')
       +'Area: '+listing.area+'\n'+(listing.category?'Category: '+listing.category+'\n':'')
       +(listing.size?'Size/capacity: '+listing.size+'\n':'')+(listing.rooms?'Details: '+listing.rooms+'\n':'')
