@@ -591,6 +591,7 @@ body.gw .page{display:block}
   var st=null; try{ st=localStorage.getItem('tm-lang'); }catch(e){}
   var lang=String(q||st||'en').toLowerCase();
   if(['en','ar','it','es','de'].indexOf(lang)<0) lang='en';
+  if(q){ try{ localStorage.setItem('tm-lang', lang); }catch(e){} }
   document.documentElement.lang=lang;
   document.documentElement.dir=(lang==='ar')?'rtl':'ltr';
   var nodes=document.querySelectorAll('[data-en]');
