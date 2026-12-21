@@ -300,6 +300,22 @@ body.social-open .pill-2{opacity:1;pointer-events:auto;visibility:visible;transf
 .ref .sub{flex-basis:100%;font-size:12.5px;line-height:1.75;color:var(--soft)}
 .ref.warn{border-color:#e0c3ae}
 .ref.warn .sub{color:var(--orange-ink)}
+.ref .sum{margin:16px 0 2px;border-top:1px solid var(--hair)}
+.ref .sum div{display:grid;grid-template-columns:minmax(84px,30%) 1fr;gap:12px;padding:7px 0;border-bottom:1px solid var(--hair)}
+.ref .sum dt{font-size:12px;color:var(--muted);line-height:1.5}
+.ref .sum dd{font-size:12.8px;color:var(--navy);margin:0;line-height:1.5;overflow-wrap:anywhere}
+.ref .wrong{margin:12px 0 0;font-size:12.5px;line-height:1.7;color:var(--soft)}
+.ref.mail{display:block;border:0;padding:0;background:#fff;box-shadow:0 1px 0 var(--hair);overflow:hidden;width:100%;max-width:560px;margin-left:auto;margin-right:auto}
+.ref.mail .mail-band{background:#091c26;padding:22px 20px;text-align:center;line-height:0}
+.ref.mail .mail-band img{width:180px;max-width:64%;height:auto;display:inline-block}
+.ref.mail .mail-body{padding:22px 20px 20px}
+.ref.mail .mail-hello{margin:0 0 4px;font-size:14.5px;color:var(--navy)}
+.ref.mail .mail-line{margin:0 0 18px;font-size:14.5px;line-height:1.65;color:var(--navy)}
+.ref.mail .mail-k{margin:18px 0 2px;font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted)}
+.ref.mail .mail-code{margin:0 0 16px;font-family:var(--sans);font-weight:600;font-size:22px;letter-spacing:.04em;color:var(--orange)}
+.ref.mail .mail-act{display:grid;grid-template-columns:1fr;gap:10px;margin-top:4px}
+@media (min-width:520px){.ref.mail .mail-act{grid-template-columns:1fr 1fr}}
+.ref.mail .mail-act .ref-btn,.ref.mail .mail-act .ref-copy{white-space:nowrap;text-align:center;width:100%}
 .ref-act{grid-column:1 / -1;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:4px}
 .ref-btn{display:inline-flex;align-items:center;justify-content:center;background:var(--navy);color:#fff;
   text-decoration:none;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
@@ -537,9 +553,285 @@ body.social-open .pill-2{opacity:1;pointer-events:auto;visibility:visible;transf
   .social-icons a svg{width:16px;height:16px}
   .collage .tile .tile-social{top:10px;right:10px}
 }
+
+/* ---------- front door (gateway, chooser, registration) ---------- */
+@font-face{font-family:'GT America';src:url('https://travel-maker-eg.github.io/GT-America-Standard-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'GT America';src:url('https://travel-maker-eg.github.io/GT-America-Standard-Medium.woff2') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'GT America';src:url('https://travel-maker-eg.github.io/GT-America-Standard-Bold.woff2') format('woff2');font-weight:600;font-display:swap}
+#bizflow{--navy:#091c26;--navy2:#0f2a37;--orange:#f17724;--paper:#faf7f2;--ink:#12242e;--muted:#5d7078;--line:rgba(9,28,38,.12);--sans:'GT America',system-ui,-apple-system,'Segoe UI',sans-serif;--ar:'Tajawal','GT America',system-ui,sans-serif}
+#bizflow [dir="rtl"] body, #bizflow [dir="rtl"] input, #bizflow [dir="rtl"] select, #bizflow [dir="rtl"] textarea, #bizflow [dir="rtl"] button{font-family:var(--ar)}
+#bizflow a{color:inherit}
+#bizflow .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+#bizflow .bar{position:sticky;top:0;z-index:40;background:var(--navy);color:#fff}
+#bizflow .bar .in{display:flex;align-items:center;gap:14px;height:66px;max-width:1120px;margin:0 auto;padding:0 22px}
+#bizflow .bar img{height:26px;width:auto;display:block}
+#bizflow .chip{margin-inline-start:auto;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.22);padding:6px 10px;border-radius:99px}
+#bizflow .langsw{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3);color:#fff;font:inherit;font-size:11px;font-weight:600;letter-spacing:.12em;padding:8px 12px;border-radius:8px;cursor:pointer}
+#bizflow .langsw:hover{background:rgba(255,255,255,.2)}
+#bizflow .view{display:none;padding:40px 0 70px}
+#bizflow .view.on{display:block}
+#bizflow .land{padding:44px 0 20px}
+#bizflow .land h1{font-size:clamp(28px,4.4vw,44px);line-height:1.15;margin:0 0 12px;font-weight:500}
+#bizflow .land p.lead{max-width:62ch;color:var(--muted);font-size:16px;line-height:1.7;margin:0 0 32px}
+#bizflow .doors{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+#bizflow .door{display:flex;flex-direction:column;gap:8px;align-items:stretch;text-align:start;border:0;border-radius:16px;padding:26px 24px;min-height:190px;cursor:pointer;font:inherit;color:#fff;background:var(--navy);transition:.16s ease;box-shadow:0 18px 36px -26px rgba(9,28,38,.65)}
+#bizflow .door:nth-of-type(2){background:var(--orange)}
+#bizflow .door:hover{transform:translateY(-2px);filter:brightness(1.07)}
+#bizflow .door:active{transform:translateY(0)}
+#bizflow .door:focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 7px rgba(241,119,36,.5)}
+#bizflow .door .k{color:rgba(255,255,255,.85)}
+#bizflow .door h2, #bizflow .door p{color:#fff}
+#bizflow .door p{color:rgba(255,255,255,.88)}
+#bizflow .k{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--orange);margin-bottom:10px}
+#bizflow [dir="rtl"] .k{letter-spacing:0;font-size:12px}
+#bizflow .door h2{margin:0 0 8px;font-size:22px;font-weight:500}
+#bizflow .door p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.65}
+#bizflow .door .go{margin-top:auto;padding-top:16px;border-top:1px solid rgba(255,255,255,.28);font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:#fff;font-weight:600}
+#bizflow .door .go:after{content:" \2192"}
+#bizflow [dir="rtl"] .door .go:after{content:" \2190"}
+#bizflow .h2{font-size:clamp(22px,3vw,30px);font-weight:500;margin:0 0 8px}
+#bizflow .sub{color:var(--muted);font-size:15px;line-height:1.7;margin:0 0 26px;max-width:68ch}
+#bizflow .back{background:none;border:0;color:var(--muted);font:inherit;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;padding:0 0 18px}
+#bizflow .back:hover{color:var(--navy)}
+#bizflow .guest-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:22px}
+#bizflow .gcard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;text-decoration:none}
+#bizflow .gcard:hover{border-color:rgba(241,119,36,.45)}
+#bizflow .gcard h3{margin:0 0 6px;font-size:17px;font-weight:500}
+#bizflow .gcard p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.6}
+#bizflow .note{background:#fff;border:1px solid var(--line);border-inline-start:3px solid var(--orange);border-radius:10px;padding:14px 16px;color:var(--muted);font-size:13.5px;line-height:1.6}
+#bizflow .pick{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:26px}
+#bizflow .pick button{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;text-align:start;font:inherit;color:inherit;cursor:pointer}
+#bizflow .pick button:hover{border-color:rgba(241,119,36,.5)}
+#bizflow .pick button.on{border-color:var(--orange);box-shadow:0 0 0 3px rgba(241,119,36,.12)}
+#bizflow .pick h3{margin:0 0 6px;font-size:17px;font-weight:500}
+#bizflow .pick p{margin:0;color:var(--muted);font-size:13px;line-height:1.55}
+#bizflow form.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px;display:grid;grid-template-columns:1fr 1fr;gap:16px 18px}
+#bizflow .fld{display:flex;flex-direction:column;gap:7px}
+#bizflow .fld.wide{grid-column:1/-1}
+#bizflow label{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+#bizflow [dir="rtl"] label{letter-spacing:0;font-size:12px}
+#bizflow input, #bizflow select, #bizflow textarea{font:inherit;font-size:15px;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--line);padding:9px 2px;outline:none;width:100%}
+#bizflow input:focus, #bizflow select:focus, #bizflow textarea:focus{border-bottom-color:var(--orange)}
+#bizflow textarea{resize:vertical;min-height:62px}
+#bizflow .hint{font-size:12px;color:var(--muted);line-height:1.5}
+#bizflow .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#bizflow .radio{display:flex;gap:18px;flex-wrap:wrap}
+#bizflow .radio label{display:flex;align-items:center;gap:8px;font-size:13px;letter-spacing:0;text-transform:none;color:var(--ink);cursor:pointer}
+#bizflow .radio input{width:auto;accent-color:var(--orange)}
+#bizflow .submit-row{grid-column:1/-1;display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:6px}
+#bizflow button.submit{background:var(--orange);color:#fff;border:0;border-radius:10px;padding:15px 30px;font:inherit;font-size:12.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;cursor:pointer}
+#bizflow button.submit:disabled{opacity:.6;cursor:default}
+#bizflow .msg{grid-column:1/-1;font-size:13.5px;color:#b3261e;line-height:1.6}
+#bizflow .msg a{color:var(--orange)}
+#bizflow .ts-slot{grid-column:1/-1}
+#bizflow .pending{grid-column:1/-1;background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;display:none}
+#bizflow .pending.on{display:block}
+#bizflow .pending .ref{font-size:22px;font-weight:600;letter-spacing:.06em;margin-bottom:8px}
+#bizflow .pending p{color:var(--muted);font-size:14px;line-height:1.65;margin:0 0 14px}
+#bizflow .pending a.wa{display:inline-block;background:var(--navy);color:#fff;text-decoration:none;border-radius:9px;padding:12px 18px;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+#bizflow .approved{margin-top:56px}
+#bizflow .approved .head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+#bizflow .approved h2{font-size:clamp(20px,2.6vw,26px);font-weight:500;margin:0}
+#bizflow .approved .tag{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+#bizflow .sec{margin-top:26px}
+#bizflow .sec h3{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:0 0 12px;font-weight:500}
+#bizflow .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+#bizflow .lcard{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+#bizflow .lcard .ph{height:168px;background:var(--navy2);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.5);font-size:11px;letter-spacing:.18em;text-transform:uppercase}
+#bizflow .lcard .ph img{width:100%;height:100%;object-fit:cover;display:block}
+#bizflow .lcard .bd{padding:16px 18px 20px}
+#bizflow .lcard .badge{display:inline-flex;align-items:center;gap:6px;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#0b6b3a;background:rgba(11,107,58,.08);border:1px solid rgba(11,107,58,.22);border-radius:99px;padding:5px 9px;margin-bottom:10px}
+#bizflow .lcard h3{margin:0 0 4px;font-size:17px;font-weight:500}
+#bizflow .lcard .meta{color:var(--muted);font-size:13px;line-height:1.55}
+#bizflow .lcard .price{margin-top:12px;font-size:15px;font-weight:500}
+#bizflow footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:12.5px;line-height:1.7}
+@media (max-width:820px){#bizflow .doors, #bizflow .pick, #bizflow .guest-grid{grid-template-columns:1fr}
+#bizflow form.card{grid-template-columns:1fr;padding:20px}
+#bizflow .row{grid-template-columns:1fr}
+#bizflow .land{padding:30px 0 12px}
+#bizflow .door{min-height:0;padding:22px 20px}}
+#bizflow /* gateway entry screen: pyramid photo, #bizflow logo, #bizflow one line, #bizflow two buttons */
+.gw{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;overflow:hidden;background:var(--navy);color:#fff}
+#bizflow .gw-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#bizflow .gw-scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,28,38,.62) 0%,rgba(9,28,38,.34) 42%,rgba(9,28,38,.72) 100%)}
+#bizflow .gw-inner{position:relative;z-index:3;width:100%;max-width:820px;padding:26px 22px 30px;text-align:center;box-sizing:border-box}
+#bizflow .gw-logo{width:clamp(210px,60vw,330px);height:auto;display:block;margin:0 auto}
+#bizflow .gw-sub{margin:18px auto 0;max-width:34ch;font-size:clamp(13px,3.5vw,15px);line-height:1.6;color:rgba(255,255,255,.88);text-align:center;text-wrap:balance}
+#bizflow .gw-doors{display:flex;gap:12px;margin:clamp(22px,4vh,40px) 0 0;justify-content:center;flex-wrap:wrap}
+#bizflow .gw-btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 30px;border-radius:12px;font:inherit;font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:#fff;border:0;cursor:pointer;transition:.16s ease;box-shadow:0 16px 30px -22px rgba(0,0,0,.6)}
+#bizflow .gw-guest{background:#091c26;border:1px solid rgba(255,255,255,.4)}
+#bizflow .gw-biz{background:#f17724;border:1px solid rgba(255,255,255,.16)}
+#bizflow .gw-btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+#bizflow .gw-btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#bizflow .gw-chips{position:fixed;top:12px;left:14px;right:14px;z-index:20;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+#bizflow .gw-chips>*{pointer-events:auto}
+@media (max-width:820px){#bizflow .gw-inner{padding:26px 20px 34px;padding-top:calc(26px + env(safe-area-inset-top))}
+#bizflow .gw-sub{margin-top:16px;max-width:31ch;font-size:13.5px;line-height:1.62}
+#bizflow .gw-doors{flex-direction:column;gap:11px;margin-top:30px}
+#bizflow .gw-btn{width:100%;min-height:58px;font-size:12px}}
+#bizflow [dir="rtl"] .gw-sub{margin-top:16px;font-size:14px;line-height:1.9;letter-spacing:0;max-width:29ch}
+#bizflow [dir="rtl"] .gw-btn{letter-spacing:0;font-size:14px}
+#bizflow #v-land{padding:0}
+#bizflow .ftitle{margin:0 0 2px}
+#bizflow .ftitle .k{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--orange);font-weight:600;margin-bottom:6px}
+#bizflow [dir="rtl"] .ftitle .k{letter-spacing:0;font-size:11.5px}
+#bizflow .gw-chips .chip{background:rgba(9,28,38,.55);color:rgba(255,255,255,.88);border-color:rgba(255,255,255,.28)}
+#bizflow .gw-chips .langsw{background:rgba(9,28,38,.62);border-color:rgba(255,255,255,.32)}
+
+#bizflow{display:none;background:var(--paper);color:var(--ink);font-family:var(--sans)}
+body.biz-on #bizflow{display:block}
+body.biz-on > *:not(#bizflow):not(script){display:none!important}
+#bizflow .bz-view{display:none}
+#bizflow .bz-view.on{display:block}
+#bizflow #biz-choose,#bizflow #biz-business{padding:0 20px 96px;max-width:760px;margin:0 auto}
+#bizflow #biz-business .card{margin:0}
+#bizflow .bz-lang{position:fixed;top:18px;right:18px;z-index:60;font:600 11px/1 var(--sans);letter-spacing:.14em;
+  text-transform:uppercase;color:#fff;background:rgba(9,28,38,.55);border:1px solid rgba(255,255,255,.45);
+  border-radius:999px;padding:9px 14px;cursor:pointer}
+[dir="rtl"] #bizflow .bz-lang{right:auto;left:18px}
+
 </style>
 </head>
 <body>
+<div id="bizflow">
+  <button class="bz-lang" id="bizlang" type="button">AR</button>
+<section class="bz-view on" id="biz-land">
+  <div class="gw">
+    <img class="gw-img" src="https://travel-maker-eg.github.io/media/hero-pyramids-a2af0bb8.jpg" alt="The pyramids and the Sphinx at Giza">
+    <div class="gw-scrim"></div>
+    <div class="gw-inner">
+      <img class="gw-logo" id="biz-logo" src="/preview/logo.png" alt="Travel Maker">
+      <p class="gw-sub" data-en="Accommodation, airport transfers and venues across Cairo, Alexandria, the North Coast and El Gouna." data-ar="أماكن إقامة، وترانسفير من المطار، وأماكن للفعاليات — في القاهرة والإسكندرية والساحل والجونة.">Accommodation, airport transfers and venues across Cairo, Alexandria, the North Coast and El Gouna.</p>
+      <div class="gw-doors">
+        <button class="gw-btn gw-guest" type="button" data-go="site" href="/" data-en="Continue as a guest" data-ar="كمّل كضيف">Continue as a guest</button>
+        <button class="gw-btn gw-biz" type="button" data-go="choose" data-en="Continue as a business" data-ar="كمّل كصاحب مشروع">Continue as a business</button>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="bz-view" id="biz-choose">
+  <button class="back" type="button" data-go="land" data-en="Back" data-ar="رجوع">Back</button>
+  <h2 class="h2" data-en="Put your place on Travel Maker" data-ar="اعرض مكانك على Travel Maker">Put your place on Travel Maker</h2>
+  <p class="sub" data-en="Choose what you are registering. Every submission is reviewed first: nothing appears on the site until it is approved, and an approved place appears in its own section - an apartment or a hotel under Accommodation, a car or transport company under Transportation, a venue under Events - marked as verified by Travel Maker." data-ar="اختار بتسجّل إيه. كل طلب بيتراجع الأول: مفيش حاجة بتظهر على الموقع غير بعد الموافقة، وبعدها بيظهر في القسم بتاعه - الشقة أو الفندق تحت الإقامة، شركة المواصلات تحت المواصلات، والمكان تحت الحفلات - وعليه علامة إن Travel Maker راجعته.">Choose what you are registering.</p>
+
+  <div class="pick">
+    <button type="button" data-kind="Apartment" class="on">
+      <div class="k" data-en="Accommodation" data-ar="أماكن إقامة">Accommodation</div>
+      <h3 data-en="Register an apartment or a hotel" data-ar="سجّل شقة أو فندق">Register an apartment or a hotel</h3>
+      <p data-en="Apartments and hotels: size, area, price, availability and photos. Appears under Accommodation once approved." data-ar="شقق وفنادق: المساحة والمنطقة والسعر والإتاحة والصور. بيظهر تحت الإقامة بعد الموافقة.">Apartments and hotels, under Accommodation once approved.</p>
+    </button>
+    <button type="button" data-kind="Transportation">
+      <div class="k" data-en="Transportation" data-ar="مواصلات">Transportation</div>
+      <h3 data-en="Register my transport company" data-ar="أسجّل شركة المواصلات">Register my transport company</h3>
+      <p data-en="Your company, the cars you run with a photo of each, and your transfer details. Appears under Transportation once approved." data-ar="شركتك، والعربيات اللي عندك بصورة لكل واحدة، وتفاصيل الترانسفير. بيظهر تحت المواصلات بعد الموافقة.">Appears under Transportation once approved.</p>
+    </button>
+    <button type="button" data-kind="Venue">
+      <div class="k" data-en="Venue" data-ar="مكان مناسبات">Venue</div>
+      <h3 data-en="Register my venue" data-ar="أسجّل مكاني">Register my venue</h3>
+      <p data-en="A roof, restaurant, beach or hall, with capacity and photos. Appears under Events once approved." data-ar="سطح أو مطعم أو مكان على البحر أو قاعة، بالسعة والصور. بيظهر تحت الحفلات بعد الموافقة.">Appears under Events once approved.</p>
+    </button>
+  </div>
+</section>
+<section class="bz-view" id="biz-business">
+  <button class="back" type="button" data-go="choose" data-en="Back" data-ar="رجوع">Back</button>
+
+  <div class="ftitle apt">
+    <div class="k" data-en="Accommodation" data-ar="أماكن إقامة">Accommodation</div>
+    <h2 class="h2" data-en="Register an apartment or a hotel" data-ar="سجّل شقة أو فندق">Register an apartment or a hotel</h2>
+  </div>
+  <div class="ftitle trans" style="display:none">
+    <div class="k" data-en="Transportation" data-ar="مواصلات">Transportation</div>
+    <h2 class="h2" data-en="Register my transport company" data-ar="أسجّل شركة المواصلات">Register my transport company</h2>
+  </div>
+  <div class="ftitle venue" style="display:none">
+    <div class="k" data-en="Venue" data-ar="مكان مناسبات">Venue</div>
+    <h2 class="h2" data-en="Register my venue" data-ar="أسجّل مكاني">Register my venue</h2>
+  </div>
+  <p class="sub" data-en="Nothing appears on the site until Travel Maker approves it." data-ar="مفيش حاجة بتظهر على الموقع غير بعد موافقة Travel Maker.">Nothing appears on the site until Travel Maker approves it.</p>
+
+  <form class="card" id="f" novalidate>
+    <div class="fld"><label data-en="Your name" data-ar="اسمك">Your name</label><input name="owner" type="text" autocomplete="name"></div>
+    <div class="fld"><label data-en="Phone number" data-ar="رقم الموبايل">Phone number</label><input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+20 100 000 0000"></div>
+    <div class="fld"><label data-en="Email (optional)" data-ar="الإيميل (اختياري)">Email (optional)</label><input name="email" type="email" autocomplete="email"></div>
+    <div class="fld"><label data-en="Area" data-ar="المنطقة">Area</label>
+      <select name="area">
+        <option value="Cairo" data-en="Cairo" data-ar="القاهرة">Cairo</option>
+        <option value="Alexandria" data-en="Alexandria" data-ar="الإسكندرية">Alexandria</option>
+        <option value="North Coast" data-en="North Coast" data-ar="الساحل الشمالي">North Coast</option>
+        <option value="El Gouna" data-en="El Gouna" data-ar="الجونة">El Gouna</option>
+      </select>
+    </div>
+
+    <div class="fld wide apt-only"><label data-en="What are you listing?" data-ar="بتسجّل إيه؟">What are you listing?</label>
+      <select name="propertykind">
+        <option value="Apartment" data-en="Apartment" data-ar="شقة">Apartment</option>
+        <option value="Hotel" data-en="Hotel" data-ar="فندق">Hotel</option>
+      </select>
+    </div>
+    <div class="fld wide apt-only"><label data-en="Building, compound or hotel name" data-ar="العمارة أو الكومباوند أو اسم الفندق">Building, compound or hotel name</label><input name="business" type="text"></div>
+    <div class="row apt-only" style="grid-column:1/-1">
+      <div class="fld"><label data-en="Size (m²)" data-ar="المساحة (م²)">Size (m²)</label><input name="size" type="number" min="10" max="2000" inputmode="numeric"></div>
+      <div class="fld"><label data-en="Bedrooms" data-ar="عدد غرف النوم">Bedrooms</label><select name="bedrooms"><option>Studio</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5+</option></select></div>
+    </div>
+    <div class="row apt-only" style="grid-column:1/-1">
+      <div class="fld"><label data-en="Bathrooms" data-ar="عدد الحمامات">Bathrooms</label><select name="bathrooms"><option>1</option><option>2</option><option>3</option><option>4+</option></select></div>
+      <div class="fld"><label data-en="Sleeps (guests)" data-ar="عدد الأفراد">Sleeps (guests)</label><select name="guests"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8+</option></select></div>
+    </div>
+
+    <div class="fld wide trans-only" style="display:none"><label data-en="Company name" data-ar="اسم الشركة">Company name</label><input name="company" type="text"></div>
+    <div class="row trans-only" style="grid-column:1/-1;display:none">
+      <div class="fld"><label data-en="Car types you run" data-ar="أنواع العربيات">Car types you run</label><input name="cartypes" type="text" placeholder="Sedan, SUV, Van, Minibus"></div>
+      <div class="fld"><label data-en="How many cars" data-ar="عدد العربيات">How many cars</label><input name="carcount" type="number" min="1" max="200" inputmode="numeric"></div>
+    </div>
+    <div class="fld wide trans-only" style="display:none"><label data-en="Transfer details" data-ar="تفاصيل الترانسفير">Transfer details</label><input name="transfer" type="text" placeholder="Airport transfers, English-speaking drivers, meet and greet"><div class="hint" data-en="What you cover, drivers, languages, waiting time." data-ar="بتغطي إيه، السواقين، اللغات، وقت الانتظار.">What you cover, drivers, languages.</div></div>
+
+    <div class="fld wide venue-only" style="display:none"><label data-en="Venue name" data-ar="اسم المكان">Venue name</label><input name="venuename" type="text"></div>
+    <div class="row venue-only" style="grid-column:1/-1;display:none">
+      <div class="fld"><label data-en="Venue type" data-ar="نوع المكان">Venue type</label>
+        <select name="venuetype"><option>Roof</option><option>Restaurant</option><option>Beach</option><option>Hall</option><option>Cafe</option><option>Other</option></select>
+      </div>
+      <div class="fld"><label data-en="Capacity" data-ar="السعة">Capacity</label><input name="capacity" type="number" min="1" max="5000" inputmode="numeric"></div>
+    </div>
+
+    <div class="fld wide"><label data-en="Price" data-ar="السعر">Price</label>
+      <input name="price" type="number" min="0" step="50" inputmode="numeric">
+      <div class="radio" style="margin-top:10px">
+        <label><input type="radio" name="priceMode" value="request" checked> <span data-en="Show &quot;price on request&quot;" data-ar="يظهر &quot;السعر عند الطلب&quot;">Show "price on request"</span></label>
+        <label><input type="radio" name="priceMode" value="public"> <span data-en="Show my price publicly" data-ar="يظهر سعري للجميع">Show my price publicly</span></label>
+      </div>
+    </div>
+
+    <div class="row" style="grid-column:1/-1">
+      <div class="fld"><label data-en="Available from" data-ar="متاح من">Available from</label><input name="availableFrom" type="date"></div>
+      <div class="fld"><label data-en="Available to" data-ar="متاح لحد">Available to</label><input name="availableTo" type="date"></div>
+    </div>
+
+    <div class="fld wide"><label data-en="Photo links" data-ar="لينكات الصور">Photo links</label>
+      <input name="photos" type="text" placeholder="https://... , https://...">
+      <div class="hint" data-en="Paste a Google Drive, Google Photos or Instagram link, or send the photos on WhatsApp after you submit. Uploading files from this page is not available yet." data-ar="الصق لينك درايف أو جوجل فوتوز أو انستجرام، أو ابعت الصور على واتساب بعد ما تبعت الطلب. رفع الملفات من الصفحة دي لسه مش متاح.">Paste a link, or send the photos on WhatsApp after you submit.</div>
+    </div>
+    <div class="fld wide"><label data-en="Anything else" data-ar="أي حاجة تحب تضيفها">Anything else</label><textarea name="notes" rows="3"></textarea></div>
+
+    <div class="ts-slot"><div class="cf-turnstile" data-sitekey="0x4AAAAAAGz_zx0PLYwX_jpZ" data-theme="light"></div></div>
+
+    <div class="submit-row">
+      <button class="submit" type="submit" data-en="Send for review" data-ar="ابعت للمراجعة">Send for review</button>
+      <span class="hint" data-en="Nothing is public until the team approves it." data-ar="مفيش حاجة بتظهر للجمهور قبل موافقة الفريق.">Nothing is public until the team approves it.</span>
+    </div>
+    <div class="msg" role="status" aria-live="polite"></div>
+
+    <div class="pending" id="pending">
+      <div class="k" data-en="Received" data-ar="اتسجل">Received</div>
+      <div class="ref" id="pref">-</div>
+      <p data-en="Your place is with the Travel Maker team now. Nothing appears on the site until it is reviewed and approved, and we will contact you on the number you gave us." data-ar="مكانك دلوقتي مع فريق Travel Maker. مفيش حاجة بتظهر على الموقع غير بعد المراجعة والموافقة، وهنكلمك على الرقم اللي كتبته.">Your place is with the team now.</p>
+      <a class="wa" id="pwa" href="https://wa.me/201044344942" target="_blank" rel="noopener" data-en="Send the photos on WhatsApp" data-ar="ابعت الصور على واتساب">Send the photos on WhatsApp</a>
+    </div>
+  </form>
+
+  
+</section>
+</div>
+
   <nav class="topnav">
     <a href="#home" data-nav="home" class="cta" data-i18n="Home">Home</a>
     <a href="#apartment" data-nav="apartment" data-i18n="Accommodation">Accommodation</a>
@@ -1069,14 +1361,70 @@ body.social-open .pill-2{opacity:1;pointer-events:auto;visibility:visible;transf
 
   var DASH='https://travel-maker-eg.github.io/dashboard.html';
   var PT={
-    en:{k:'Request reference',saving:'Saving your request...',sub:'Your request is saved. Our reservation team will confirm the price and availability.',failed:'We could not reach the dashboard. Send the details on WhatsApp so the team sees them.',dash:'Open dashboard',copy:'Copy',copied:'Copied',wa:'Send it on WhatsApp instead'},
-    ar:{k:'رقم الطلب',saving:'بنسجل طلبك...',sub:'طلبك اتسجل. فريق الحجوزات هيكلمك لتأكيد السعر والإتاحة.',failed:'معرفناش نوصل للداشبورد. ابعتها على واتساب عشان الفريق يشوفها.',dash:'افتح الداشبورد',copy:'نسخ',copied:'اتنسخ',wa:'ابعتها على واتساب بدل كده'},
-    it:{k:'Riferimento richiesta',saving:'Salvataggio della richiesta...',sub:'La tua richiesta è salvata. Il nostro team prenotazioni confermerà prezzo e disponibilità.',failed:'Non siamo riusciti a raggiungere la dashboard. Invia i dettagli su WhatsApp così il team li vede.',dash:'Apri la dashboard',copy:'Copia',copied:'Copiato',wa:'Invia su WhatsApp'},
-    es:{k:'Referencia de la solicitud',saving:'Guardando tu solicitud...',sub:'Tu solicitud está guardada. Nuestro equipo de reservas confirmará el precio y la disponibilidad.',failed:'No pudimos conectar con el panel. Envía los detalles por WhatsApp para que el equipo los vea.',dash:'Abrir el panel',copy:'Copiar',copied:'Copiado',wa:'Enviar por WhatsApp'},
-    de:{k:'Anfragenummer',saving:'Anfrage wird gespeichert...',sub:'Ihre Anfrage ist gespeichert. Unser Reservierungsteam bestätigt Preis und Verfügbarkeit.',failed:'Das Dashboard war nicht erreichbar. Senden Sie die Details per WhatsApp, damit das Team sie sieht.',dash:'Dashboard öffnen',copy:'Kopieren',copied:'Kopiert',wa:'Per WhatsApp senden'}
+    en:{k:'Request reference',hello:'Hello {name},',home:'Back to Home',saving:'Saving your request...',sub:'We have received your request. The team will contact you on the number you gave us.',wrong:'If anything above is wrong, reply to the confirmation email with your reference.',failed:'We could not reach the dashboard. Send the details on WhatsApp so the team sees them.',dash:'Open dashboard',copy:'Copy',copied:'Copied',wa:'Send it on WhatsApp instead'},
+    ar:{k:'رقم الطلب',hello:'أهلاً {name}،',home:'رجوع للرئيسية',saving:'بنسجل طلبك...',sub:'وصلنا طلبك. الفريق هيتواصل معاك على الرقم اللي كتبته.',wrong:'لو فيه حاجة غلط، رد على إيميل التأكيد بالرقم المرجعي.',failed:'معرفناش نوصل للداشبورد. ابعتها على واتساب عشان الفريق يشوفها.',dash:'افتح الداشبورد',copy:'نسخ',copied:'اتنسخ',wa:'ابعتها على واتساب بدل كده'},
+    it:{k:'Riferimento richiesta',hello:'Ciao {name},',home:'Torna alla home',saving:'Salvataggio della richiesta...',sub:'Abbiamo ricevuto la tua richiesta. Il team ti contatterà al numero che ci hai dato.',wrong:'Se qualcosa qui sopra non è corretto, rispondi all\u2019email di conferma con il tuo riferimento.',failed:'Non siamo riusciti a raggiungere la dashboard. Invia i dettagli su WhatsApp così il team li vede.',dash:'Apri la dashboard',copy:'Copia',copied:'Copiato',wa:'Invia su WhatsApp'},
+    es:{k:'Referencia de la solicitud',hello:'Hola {name},',home:'Volver al inicio',saving:'Guardando tu solicitud...',sub:'Hemos recibido tu solicitud. El equipo se pondrá en contacto contigo en el número que nos diste.',wrong:'Si algo de arriba no es correcto, responde al correo de confirmación con tu referencia.',failed:'No pudimos conectar con el panel. Envía los detalles por WhatsApp para que el equipo los vea.',dash:'Abrir el panel',copy:'Copiar',copied:'Copiado',wa:'Enviar por WhatsApp'},
+    de:{k:'Anfragenummer',hello:'Hallo {name},',home:'Zurück zur Startseite',saving:'Anfrage wird gespeichert...',sub:'Wir haben Ihre Anfrage erhalten. Das Team meldet sich unter der von Ihnen angegebenen Nummer.',wrong:'Wenn oben etwas nicht stimmt, antworten Sie auf die Bestätigungs-E-Mail mit Ihrer Referenz.',failed:'Das Dashboard war nicht erreichbar. Senden Sie die Details per WhatsApp, damit das Team sie sieht.',dash:'Dashboard öffnen',copy:'Kopieren',copied:'Kopiert',wa:'Per WhatsApp senden'}
   };
   function ptext(){ var l=document.documentElement.lang||'en'; return PT[l]||PT.en; }
-  function panel(form,code,state,waText){
+  var SUM_LABELS={
+    en:{Service:'Service',Area:'Area',Place:'Place',Checkin:'Check-in',Checkout:'Check-out',Nights:'Nights',Date:'Date',Time:'Pickup time',From:'From',To:'To',Guests:'Guests',Passengers:'Passengers',Children:'Children',Luggage:'Luggage',Car:'Car type',Name:'Name',Phone:'Phone',Email:'Email',Notes:'Notes'},
+    ar:{Service:'الخدمة',Area:'المنطقة',Place:'المكان',Checkin:'تاريخ الوصول',Checkout:'تاريخ المغادرة',Nights:'عدد الليالي',Date:'التاريخ',Time:'وقت الاستلام',From:'من',To:'إلى',Guests:'عدد الضيوف',Passengers:'عدد الركاب',Children:'أطفال',Luggage:'شنط',Car:'نوع العربية',Name:'الاسم',Phone:'الموبايل',Email:'الإيميل',Notes:'ملاحظات'}
+  };
+  function esc(v){
+    return String(v==null?'':v).replace(/[&<>"']/g,function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  var MONTHS={en:['January','February','March','April','May','June','July','August','September','October','November','December'],
+    ar:['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر']};
+  function niceDate(v){
+    var m=String(v==null?'':v).trim().match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if(!m) return String(v==null?'':v);
+    var d=parseInt(m[3],10), mo=parseInt(m[2],10);
+    if(!(d>=1&&d<=31)||!(mo>=1&&mo<=12)) return String(v);
+    var names=MONTHS[document.documentElement.lang]||MONTHS.en;
+    return d+' '+names[mo-1]+' '+m[1];
+  }
+  var SERVICE_NAMES={
+    en:{Apartment:'Accommodation',Transport:'Transportation',Venue:'Venue'},
+    ar:{Apartment:'إقامة',Transport:'مواصلات',Venue:'حفلات'}
+  };
+  /* The same rows, in the same order, as the confirmation email. */
+  function summaryPairs(b){
+    var L=SUM_LABELS[document.documentElement.lang]||SUM_LABELS.en;
+    var t=b.type||'';
+    var rows=[];
+    var add=function(k,v){ v=String(v==null?'':v).trim(); if(v) rows.push([L[k]||k, v]); };
+    var SVC=(SERVICE_NAMES[document.documentElement.lang]||SERVICE_NAMES.en);
+    add('Service', SVC[t]||t);
+    if(t==='Transport'){
+      add('Date', niceDate(b.arrivalDate||b.checkin));
+      add('Time', b.arrivalTime);
+      add('From', b.from); add('To', b.to);
+      add('Passengers', b.people); add('Luggage', b.luggage); add('Car', b.carType);
+    } else if(t==='Venue'){
+      add('Place', b.area); add('Date', niceDate(b.checkin)); add('Guests', b.people);
+    } else {
+      add('Area', b.area); add('Checkin', niceDate(b.checkin)); add('Checkout', niceDate(b.checkout));
+      add('Nights', b.nights); add('Guests', b.adults||b.people); add('Children', b.children);
+    }
+    add('Name', b.guest); add('Phone', b.phone); add('Email', b.email); add('Notes', b.note);
+    return rows;
+  }
+  var LTR_KEYS={Phone:1,Email:1};
+  function summaryHtml(rows){
+    var L=SUM_LABELS[document.documentElement.lang]||SUM_LABELS.en;
+    var ltr={};
+    ['Phone','Email'].forEach(function(k){ ltr[L[k]||k]=1; });
+    return '<dl class="sum">'+rows.map(function(r){
+      var dir=ltr[r[0]]?' dir="ltr"':'';
+      return '<div><dt>'+esc(r[0])+'</dt><dd'+dir+'>'+esc(r[1])+'</dd></div>';
+    }).join('')+'</dl>';
+  }
+
+  function panel(form,code,state,waText,rows){
     var box=form.querySelector('.ref');
     if(!box){
       box=document.createElement('div');
@@ -1084,10 +1432,36 @@ body.social-open .pill-2{opacity:1;pointer-events:auto;visibility:visible;transf
       var m=form.querySelector('.msg');
       form.insertBefore(box, m||null);
     }
+    box.className='ref';
     box.classList.toggle('warn', state==='failed');
     var T=ptext();
     if(state==='saving'){
       box.innerHTML='<div class="k">'+T.k+'</div><div class="code">'+code+'</div><div class="sub">'+T.saving+'</div>';
+      return;
+    }
+    if(state==='saved'){
+      /* the confirmation looks like the email the guest is sent */
+      var L=SUM_LABELS[document.documentElement.lang]||SUM_LABELS.en;
+      var gname='';
+      for(var i=0;i<(rows||[]).length;i++){ if(rows[i][0]===(L.Name||'Name')) gname=rows[i][1]; }
+      var logoEl=document.querySelector('.hero-logo img')||document.querySelector('.svc-hero .logo')||document.querySelector('img[src^="data:image"]');
+      var logoSrc=logoEl?(logoEl.getAttribute('src')||''):'';
+      var band=logoSrc?'<div class="mail-band"><img src="'+logoSrc+'" alt="Travel Maker"></div>':'';
+      box.className='ref mail';
+      /* the floating Book now pill covers the confirmation on a phone */
+      var fabEl=document.getElementById('fabcluster');
+      if(fabEl){ fabEl.style.setProperty('display','none','important'); }
+      box.innerHTML=band+'<div class="mail-body">'
+        +'<p class="mail-hello">'+esc(String(T.hello||'Hello {name},').replace('{name}', gname))+'</p>'
+        +'<p class="mail-line">'+esc(T.sub)+'</p>'
+        +summaryHtml(rows||[])
+        +'<p class="mail-k">'+esc(T.k)+'</p><p class="mail-code">'+esc(code)+'</p>'
+        +'<p class="wrong">'+esc(T.wrong||'')+'</p>'
+        +'<div class="mail-act">'
+        +'<button type="button" class="ref-copy" data-copy="'+esc(code)+'">'+esc(T.copy)+'</button>'
+        +'<a class="ref-btn" href="/">'+esc(T.home||'Back to Home')+'</a>'
+        +'</div>'
+        +'</div>';
       return;
     }
     var wa='https://wa.me/'+WA+'?text='+encodeURIComponent(waText||'');
@@ -1097,7 +1471,8 @@ body.social-open .pill-2{opacity:1;pointer-events:auto;visibility:visible;transf
       + '<a class="ref-wa" href="'+wa+'" target="_blank" rel="noopener">'+T.wa+'</a>'
       + '</div>';
     box.innerHTML='<div class="k">'+T.k+'</div><div class="code">'+code+'</div>'
-      + '<div class="sub">'+(state==='failed'?T.failed:T.sub)+'</div>'+act;
+      + '<div class="sub">'+(state==='failed'?T.failed:T.sub)+'</div>'
+      + act;
   }
   document.addEventListener('click',function(ev){
     var b=ev.target.closest?ev.target.closest('.ref-copy'):null;
@@ -1239,7 +1614,7 @@ body.social-open .pill-2{opacity:1;pointer-events:auto;visibility:visible;transf
       notifyTeam(sendText);
       saveRequest(booking,tok).then(function(res){
         if(btn){ btn.disabled=false; }
-        if(res&&res.ok){ panel(f,ref,'saved',sendText); return; }
+        if(res&&res.ok){ panel(f,ref,'saved',sendText,summaryPairs(booking)); return; }
         if(res&&String(res.error||'').indexOf('security')===0){
           tsReset(f);
           msgFail(f,'The security check did not pass, so nothing was saved.',sendText);
@@ -1589,5 +1964,155 @@ body.social-open .pill-2{opacity:1;pointer-events:auto;visibility:visible;transf
 })();
 </script>
 
+
+<script>
+/* Travel Maker: front door (gateway -> chooser -> registration) layered over the site. */
+(function(){
+  'use strict';
+  var EXEC='https://script.google.com/macros/s/AKfycbxjyKuAdkCen6Ws0yaLwMy_64qrNC-C5iKuPL5qlc1WZ3YyMbLFRLWgEBYdhvh2XM-a/exec';
+  var KEY='7b918908b01180235efc89e949d4109f';
+  var WA='201044344942';
+  var flow=document.getElementById('bizflow');
+  if(!flow) return;
+
+  var lang=(document.documentElement.lang==='ar')?'ar':'en';
+  function applyLang(){
+    flow.querySelectorAll('[data-en]').forEach(function(el){
+      var v=el.getAttribute('data-'+lang);
+      if(v!==null && v!==undefined) el.textContent=v;
+    });
+    var sw=document.getElementById('bizlang');
+    if(sw) sw.textContent=(lang==='ar')?'EN':'AR';
+  }
+
+  function show(id){
+    flow.querySelectorAll('.bz-view').forEach(function(v){ v.classList.toggle('on', v.id==='biz-'+id); });
+    window.scrollTo(0,0);
+  }
+  function open(id){
+    document.body.classList.add('biz-on');
+    applyLang();
+    show(id||'land');
+  }
+  function close(){ document.body.classList.remove('biz-on'); }
+
+  flow.querySelectorAll('[data-go]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var go=b.getAttribute('data-go');
+      if(go==='site'){ close(); return; }
+      show(go);
+    });
+  });
+
+  var kind='Apartment';
+  function setKind(k){
+    kind=k;
+    var show2=function(cls,on){ flow.querySelectorAll(cls).forEach(function(el){ el.style.display=on?'':'none'; }); };
+    show2('.apt-only',k==='Apartment');
+    show2('.trans-only',k==='Transportation');
+    show2('.venue-only',k==='Venue');
+    show2('.ftitle.apt',k==='Apartment');
+    show2('.ftitle.trans',k==='Transportation');
+    show2('.ftitle.venue',k==='Venue');
+    flow.querySelectorAll('.pick button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-kind')===k); });
+  }
+  flow.querySelectorAll('.pick button').forEach(function(b){
+    b.addEventListener('click', function(){ setKind(b.getAttribute('data-kind')); show('business'); });
+  });
+
+  var sw=document.getElementById('bizlang');
+  if(sw) sw.addEventListener('click', function(){ lang=(lang==='ar')?'en':'ar'; applyLang(); });
+
+  var f=document.getElementById('f');
+  var msg=f?f.querySelector('.msg'):null;
+  function val(n){ var el=f?f.querySelector('[name="'+n+'"]'):null; return el?String(el.value||'').trim():''; }
+  function tsRender(){
+    var el=f?f.querySelector('.cf-turnstile'):null;
+    if(!el||!window.turnstile||el.getAttribute('data-rendered')==='1') return;
+    el.setAttribute('data-rendered','1');
+    try{ window.turnstile.render(el,{sitekey:el.getAttribute('data-sitekey'),theme:'light',
+      language:(lang==='ar'?'ar':'auto'),size:'flexible'}); }catch(e){ el.removeAttribute('data-rendered'); }
+  }
+  function tsToken(){
+    var el=f?f.querySelector('.cf-turnstile'):null;
+    if(!el||!window.turnstile) return '';
+    try{ return window.turnstile.getResponse(el)||''; }catch(e){ return ''; }
+  }
+  function compose(){
+    var t=lang==='ar';
+    if(kind==='Apartment'){
+      var rooms=[val('bedrooms')?(val('bedrooms')+(t?' غرف':' bed')):'', val('bathrooms')?(val('bathrooms')+(t?' حمام':' bath')):'', val('guests')?((t?'تكفي ':'sleeps ')+val('guests')):''].filter(Boolean).join(' · ');
+      return {business:val('business'),category:(val('propertykind')||'Apartment'),size:(val('size')?val('size')+' m²':''),rooms:rooms};
+    }
+    if(kind==='Transportation'){
+      return {business:val('company'),category:val('cartypes'),size:(val('carcount')?val('carcount')+(t?' عربيات':' cars'):''),rooms:val('transfer')};
+    }
+    return {business:val('venuename'),category:val('venuetype'),size:(val('capacity')?val('capacity')+(t?' فرد':' guests'):''),rooms:''};
+  }
+
+  if(f){
+    f.addEventListener('submit', function(ev){
+      ev.preventDefault();
+      var t=lang==='ar';
+      if(msg) msg.textContent='';
+      if(!val('owner')){ if(msg) msg.textContent=(t?'اكتب اسمك.':'Add your name.'); return; }
+      if(val('phone').replace(/[^0-9]/g,'').length<8){ if(msg) msg.textContent=(t?'اكتب رقم موبايل صح.':'Add a phone number we can call.'); return; }
+      var c=compose();
+      if(kind!=='Apartment' && !c.business){ if(msg) msg.textContent=(t?'اكتب اسم المكان أو الشركة.':'Add the name of your business.'); return; }
+
+      tsRender();
+      var tok=tsToken();
+      var listing={
+        kind:(kind==='Apartment'?'Accommodation':kind), owner:val('owner'), phone:val('phone'), email:val('email'),
+        business:c.business, area:val('area'), category:c.category, size:c.size, rooms:c.rooms,
+        price:val('price'), priceMode:(f.querySelector('[name="priceMode"]:checked')||{}).value||'request',
+        availableFrom:val('availableFrom'), availableTo:val('availableTo'),
+        photos:val('photos'), notes:val('notes')
+      };
+      var btn=f.querySelector('button.submit');
+      if(btn) btn.disabled=true;
+      if(msg) msg.textContent=(t?'بنسجّل طلبك...':'Sending your listing...');
+
+      var text='Travel Maker listing ('+listing.kind+')\n\n'+'Name: '+listing.owner+'\nPhone: '+listing.phone+'\n'
+        +(listing.business?'Business: '+listing.business+'\n':'')
+        +'Area: '+listing.area+'\n'+(listing.category?'Category: '+listing.category+'\n':'')
+        +(listing.size?'Size/capacity: '+listing.size+'\n':'')+(listing.rooms?'Details: '+listing.rooms+'\n':'')
+        +'Price: '+(listing.price||'-')+' ('+listing.priceMode+')\n'
+        +(listing.availableFrom?'Available: '+listing.availableFrom+' to '+listing.availableTo+'\n':'')
+        +'Photos: '+(listing.photos||'-')+'\nNotes: '+(listing.notes||'-');
+      var waHref='https://wa.me/'+WA+'?text='+encodeURIComponent('Travel Maker - my listing\n'+text);
+
+      fetch(EXEC,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},
+        body:JSON.stringify({action:'appendListing',secret:KEY,turnstileToken:tok,listing:listing})})
+        .then(function(r){ return r.json(); })
+        .then(function(res){
+          if(btn) btn.disabled=false;
+          if(res&&res.ok){
+            if(msg) msg.textContent='';
+            var pref=document.getElementById('pref'); if(pref) pref.textContent=res.reference||'-';
+            var pwa=document.getElementById('pwa'); if(pwa) pwa.href='https://wa.me/'+WA+'?text='+encodeURIComponent('Travel Maker - my listing '+(res.reference||'')+'\n'+text);
+            var pend=document.getElementById('pending'); if(pend){ pend.classList.add('on'); pend.scrollIntoView({behavior:'smooth',block:'center'}); }
+            f.querySelectorAll('input,select,textarea').forEach(function(el){ if(el.type!=='radio') el.value=''; });
+            return;
+          }
+          if(msg) msg.innerHTML=(t?'معرفناش نسجّل الطلب. ':'We could not save it. ')+'<a href="'+waHref+'" target="_blank" rel="noopener">'+(t?'ابعتها على واتساب':'Send it on WhatsApp')+'</a>';
+        })
+        .catch(function(){
+          if(btn) btn.disabled=false;
+          if(msg) msg.innerHTML=(t?'معرفناش نسجّل الطلب. ':'We could not save it. ')+'<a href="'+waHref+'" target="_blank" rel="noopener">'+(t?'ابعتها على واتساب':'Send it on WhatsApp')+'</a>';
+        });
+    });
+  }
+
+  /* the gateway uses the same logo the site already loads */
+  var heroLogo=document.querySelector('.hero-logo img')||document.querySelector('img[src^="data:image"]');
+  var gwLogo=document.getElementById('biz-logo');
+  if(heroLogo&&gwLogo&&heroLogo.getAttribute('src')) gwLogo.src=heroLogo.getAttribute('src');
+
+  var h=(location.hash||'').replace('#','');
+  if(h==='business'){ open('choose'); }
+  else if(!h){ open('land'); }
+})();
+</script>
 </body>
 </html>
