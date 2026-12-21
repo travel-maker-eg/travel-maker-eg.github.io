@@ -2157,6 +2157,7 @@ body.biz-on > *:not(#bizflow):not(script){display:none!important}
 (function(){
  function init(){
   var base='/preview/video/media/';
+  var VER='?v=2';
   var p=(location.pathname||'').toLowerCase();
   var q=(location.search||'').toLowerCase();
   var seg='';
@@ -2166,8 +2167,8 @@ body.biz-on > *:not(#bizflow):not(script){display:none!important}
 
   function mk(file,poster){
     var v=document.createElement('video');
-    v.src=base+file;
-    v.poster=base+poster;
+    v.src=base+file+VER;
+    v.poster=base+poster+VER;
     v.muted=true; v.loop=true; v.defaultMuted=true;
     v.setAttribute('muted','');
     v.setAttribute('playsinline','');
@@ -2181,7 +2182,7 @@ body.biz-on > *:not(#bizflow):not(script){display:none!important}
     b.type='button';
     b.className='tm-ctl '+(mode==='hero'?'tm-ctl-hero':'tm-ctl-band');
     function paint(){
-      var playing=!v.paused && !v.ended;
+      var playing=(!v.paused) && (!v.ended) && v.readyState>=2 && v.currentTime>0.05;
       b.innerHTML=playing?'<span class="tm-ic-pause"></span>':'<span class="tm-ic-play"></span>';
       b.setAttribute('aria-label',playing?'Pause the film':'Play the film');
       if(mode!=='hero'){ b.style.display = playing?'none':'flex'; }
@@ -2191,7 +2192,7 @@ body.biz-on > *:not(#bizflow):not(script){display:none!important}
       if(v.paused){ var pr=v.play(); if(pr&&pr.catch) pr.catch(function(){}); }
       else { v.pause(); }
     });
-    ['play','playing','pause','ended','loadeddata'].forEach(function(ev){ v.addEventListener(ev,paint); });
+    ['play','playing','pause','ended','loadeddata','waiting','timeupdate'].forEach(function(ev){ v.addEventListener(ev,paint); });
     host.appendChild(b);
     paint();
     return b;
