@@ -316,6 +316,13 @@ body.social-open .pill-2{opacity:1;pointer-events:auto;visibility:visible;transf
 .ref.mail .mail-act{display:grid;grid-template-columns:1fr;gap:10px;margin-top:4px}
 @media (min-width:520px){.ref.mail .mail-act{grid-template-columns:1fr 1fr}}
 .ref.mail .mail-act .ref-btn,.ref.mail .mail-act .ref-copy{white-space:nowrap;text-align:center;width:100%}
+/* after a submit the form itself goes away and the confirmation stands alone */
+form[data-kind].sent{display:block !important;padding:0 !important;border:0 !important;background:transparent !important;box-shadow:none !important;max-width:none !important}
+form[data-kind].sent > *:not(.ref){display:none !important}
+form[data-kind].sent > .ref{margin:0 auto !important}
+#bizflow form.card.sent{display:block !important;padding:0 !important;border:0 !important;background:transparent !important;box-shadow:none !important}
+#bizflow form.card.sent > *:not(#pending){display:none !important}
+#bizflow form.card.sent > #pending{margin:0 !important}
 .ref-act{grid-column:1 / -1;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:4px}
 .ref-btn{display:inline-flex;align-items:center;justify-content:center;background:var(--navy);color:#fff;
   text-decoration:none;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
@@ -1424,6 +1431,13 @@ body.biz-on > *:not(#bizflow):not(script){display:none!important}
     }).join('')+'</dl>';
   }
 
+  function scrollPanelTop(el){
+    setTimeout(function(){
+      var y=el.getBoundingClientRect().top+(window.pageYOffset||document.documentElement.scrollTop||0)-12;
+      window.scrollTo(0, y>0?y:0);
+    },40);
+  }
+
   function panel(form,code,state,waText,rows){
     var box=form.querySelector('.ref');
     if(!box){
@@ -1434,9 +1448,14 @@ body.biz-on > *:not(#bizflow):not(script){display:none!important}
     }
     box.className='ref';
     box.classList.toggle('warn', state==='failed');
+    if(form.getAttribute('data-kind')){
+      if(state==='failed'){ form.classList.remove('sent'); }
+      else { form.classList.add('sent'); }
+    }
     var T=ptext();
     if(state==='saving'){
       box.innerHTML='<div class="k">'+T.k+'</div><div class="code">'+code+'</div><div class="sub">'+T.saving+'</div>';
+      scrollPanelTop(box);
       return;
     }
     if(state==='saved'){
@@ -1462,6 +1481,7 @@ body.biz-on > *:not(#bizflow):not(script){display:none!important}
         +'<a class="ref-btn" href="/">'+esc(T.home||'Back to Home')+'</a>'
         +'</div>'
         +'</div>';
+      scrollPanelTop(box);
       return;
     }
     var wa='https://wa.me/'+WA+'?text='+encodeURIComponent(waText||'');
@@ -2091,7 +2111,11 @@ body.biz-on > *:not(#bizflow):not(script){display:none!important}
             if(msg) msg.textContent='';
             var pref=document.getElementById('pref'); if(pref) pref.textContent=res.reference||'-';
             var pwa=document.getElementById('pwa'); if(pwa) pwa.href='https://wa.me/'+WA+'?text='+encodeURIComponent('Travel Maker - my listing '+(res.reference||'')+'\n'+text);
-            var pend=document.getElementById('pending'); if(pend){ pend.classList.add('on'); pend.scrollIntoView({behavior:'smooth',block:'center'}); }
+            f.classList.add('sent');
+            var pend=document.getElementById('pending');
+            if(pend){ pend.classList.add('on');
+              setTimeout(function(){ var y=pend.getBoundingClientRect().top+(window.pageYOffset||0)-12; window.scrollTo(0,y>0?y:0); },40);
+            }
             f.querySelectorAll('input,select,textarea').forEach(function(el){ if(el.type!=='radio') el.value=''; });
             return;
           }
