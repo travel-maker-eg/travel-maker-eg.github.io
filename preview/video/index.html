@@ -2143,10 +2143,14 @@ body.biz-on > *:not(#bizflow):not(script){display:none!important}
 .tm-film{position:relative;max-width:1120px;margin:0 auto;padding:26px 22px 0}
 .tm-film-wrap{position:relative;border-radius:18px;overflow:hidden;background:#091c26;box-shadow:0 24px 50px -30px rgba(9,28,38,.6)}
 .tm-film video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#091c26}
-.tm-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:74px;height:74px;border:0;border-radius:50%;background:rgba(241,119,36,.95);cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:0 10px 30px -8px rgba(0,0,0,.6)}
-.tm-play:after{content:"";display:block;margin-left:5px;width:0;height:0;border-left:18px solid #fff;border-top:12px solid transparent;border-bottom:12px solid transparent}
-.tm-play:hover{background:#f17724}
-@media(max-width:640px){.tm-film{padding:18px 12px 0}.tm-film-wrap{border-radius:12px}.tm-play{width:60px;height:60px}}
+.tm-ctl{position:absolute;border:0;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center;background:rgba(241,119,36,.95);border-radius:50%;-webkit-tap-highlight-color:transparent}
+.tm-ctl:hover{background:#f17724}
+.tm-ctl-band{left:50%;top:50%;transform:translate(-50%,-50%);width:74px;height:74px;z-index:4}
+.tm-ctl-hero{right:16px;bottom:16px;width:46px;height:46px;z-index:6;opacity:.92;box-shadow:0 8px 24px -8px rgba(0,0,0,.7)}
+.tm-ic-play{display:block;margin-left:5px;width:0;height:0;border-left:16px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent}
+.tm-ic-pause{display:block;width:15px;height:19px;border-left:6px solid #fff;border-right:6px solid #fff}
+.tm-ctl-band .tm-ic-play{margin-left:7px;border-left-width:20px;border-top-width:13px;border-bottom-width:13px}
+@media(max-width:640px){.tm-film{padding:18px 12px 0}.tm-film-wrap{border-radius:12px}.tm-ctl-band{width:62px;height:62px}}
 </style>
 
 <script id="tm-film-js">
@@ -2159,60 +2163,76 @@ body.biz-on > *:not(#bizflow):not(script){display:none!important}
   if(/(^|\/)apartment(\/|$)/.test(p)||q.indexOf('p=apartment')>-1) seg='apartment';
   else if(/(^|\/)transport(\/|$)/.test(p)||q.indexOf('p=transport')>-1) seg='transport';
   else if(/(^|\/)venue(\/|$)/.test(p)||q.indexOf('p=venue')>-1) seg='venue';
-  var reduce=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
-  var saveData=!!(navigator.connection&&navigator.connection.saveData);
-  var auto=!reduce&&!saveData;
 
   function mk(file,poster){
     var v=document.createElement('video');
     v.src=base+file;
     v.poster=base+poster;
-    v.muted=true; v.loop=true; v.playsInline=true; v.autoplay=auto;
-    v.setAttribute('playsinline','');
+    v.muted=true; v.loop=true; v.defaultMuted=true;
     v.setAttribute('muted','');
-    v.setAttribute('preload','metadata');
+    v.setAttribute('playsinline','');
+    v.setAttribute('webkit-playsinline','');
+    v.setAttribute('preload','auto');
     v.setAttribute('aria-label','Travel Maker film');
     return v;
   }
-  function watch(v,btn){
-    function fail(){ if(btn) btn.style.display='flex'; }
-    function tryPlay(){ if(!auto) return; var pr=v.play(); if(pr&&pr.catch) pr.catch(fail); }
-    if(btn) btn.addEventListener('click',function(){ btn.style.display='none'; v.play(); });
-    if(!('IntersectionObserver' in window)){ tryPlay(); return; }
+  function control(v,host,mode){
+    var b=document.createElement('button');
+    b.type='button';
+    b.className='tm-ctl '+(mode==='hero'?'tm-ctl-hero':'tm-ctl-band');
+    function paint(){
+      var playing=!v.paused && !v.ended;
+      b.innerHTML=playing?'<span class="tm-ic-pause"></span>':'<span class="tm-ic-play"></span>';
+      b.setAttribute('aria-label',playing?'Pause the film':'Play the film');
+      if(mode!=='hero'){ b.style.display = playing?'none':'flex'; }
+    }
+    b.addEventListener('click',function(e){
+      e.preventDefault(); e.stopPropagation();
+      if(v.paused){ var pr=v.play(); if(pr&&pr.catch) pr.catch(function(){}); }
+      else { v.pause(); }
+    });
+    ['play','playing','pause','ended','loadeddata'].forEach(function(ev){ v.addEventListener(ev,paint); });
+    host.appendChild(b);
+    paint();
+    return b;
+  }
+  function autoplay(v){
+    var pr=v.play();
+    if(pr&&pr.catch) pr.catch(function(){});
+    if(!('IntersectionObserver' in window)) return;
     var io=new IntersectionObserver(function(es){
       for(var i=0;i<es.length;i++){
-        if(es[i].isIntersecting){ tryPlay(); }
+        if(es[i].isIntersecting){ var p2=v.play(); if(p2&&p2.catch) p2.catch(function(){}); }
         else { try{ v.pause(); }catch(e){} }
       }
-    },{threshold:.35});
+    },{threshold:.3});
     io.observe(v);
   }
 
   if(!seg){
-    var img=document.querySelector('header.hero .hero-img');
-    if(img){
-      var hv=mk('hero.mp4','poster.jpg');
-      hv.className='hero-img';
-      hv.setAttribute('preload','auto');
-      img.parentNode.replaceChild(hv,img);
-      watch(hv,null);
-    }
+    var hero=document.querySelector('header.hero');
+    var img=hero?hero.querySelector('.hero-img'):null;
+    if(!img) return;
+    var hv=mk('hero.mp4','poster.jpg');
+    hv.className='hero-img';
+    img.parentNode.replaceChild(hv,img);
+    control(hv,hero,'hero');
+    autoplay(hv);
     return;
   }
-  var hero=document.querySelector('header.hero');
-  if(!hero) return;
+  var host=document.querySelector('section.page.on')||document.querySelector('section.page');
+  var anchor=(host&&(host.querySelector('header.hero')||host.firstElementChild))||document.querySelector('header.hero');
+  if(!anchor) return;
   var sec=document.createElement('section');
   sec.className='tm-film';
   var wrap=document.createElement('div');
   wrap.className='tm-film-wrap';
   var v=mk(seg+'.mp4','poster-'+seg+'.jpg');
   wrap.appendChild(v);
-  var b=document.createElement('button');
-  b.type='button'; b.className='tm-play'; b.setAttribute('aria-label','Play the Travel Maker film');
-  wrap.appendChild(b);
   sec.appendChild(wrap);
-  hero.parentNode.insertBefore(sec,hero.nextSibling);
-  watch(v,b);
+  anchor.parentNode.insertBefore(sec,anchor.nextSibling);
+  control(v,wrap,'band');
+  autoplay(v);
  }
  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',init);}else{setTimeout(init,0);}
 })();
