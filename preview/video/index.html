@@ -2151,6 +2151,7 @@ body.biz-on > *:not(#bizflow):not(script){display:none!important}
 
 <script id="tm-film-js">
 (function(){
+ function init(){
   var base='/preview/video/media/';
   var p=(location.pathname||'').toLowerCase();
   var q=(location.search||'').toLowerCase();
@@ -2212,6 +2213,8 @@ body.biz-on > *:not(#bizflow):not(script){display:none!important}
   sec.appendChild(wrap);
   hero.parentNode.insertBefore(sec,hero.nextSibling);
   watch(v,b);
+ }
+ if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',init);}else{setTimeout(init,0);}
 })();
 </script>
 
