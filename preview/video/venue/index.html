@@ -861,6 +861,7 @@ body.biz-on > *:not(#bizflow):not(script){display:none!important}
 
   <div class="hero-place" data-i18n-html="hero-places">Cairo<span>·</span>Alexandria<span>·</span>North Coast<span>·</span>El Gouna</div>
 </header>
+<section class="tm-film" id="tm-film"><div class="tm-film-wrap" style="background-image:url('/preview/video/media/poster-venue.jpg?v=5')"><video muted loop autoplay playsinline webkit-playsinline preload="auto" poster="/preview/video/media/poster-venue.jpg?v=5"><source src="/preview/video/media/venue.mp4?v=5" type="video/mp4"></video><button class="tm-ctl tm-ctl-band" type="button" aria-label="Play the film"><span class="tm-ic-play"></span></button></div></section>
 
 <main>
   <div class="wrap">
@@ -1992,7 +1993,7 @@ body.biz-on > *:not(#bizflow):not(script){display:none!important}
   var EXEC='https://script.google.com/macros/s/AKfycbxjyKuAdkCen6Ws0yaLwMy_64qrNC-C5iKuPL5qlc1WZ3YyMbLFRLWgEBYdhvh2XM-a/exec';
   var KEY='7b918908b01180235efc89e949d4109f';
   var WA='201044344942';
-  var flow=document.getElementById('bizflow');
+  var flow=null;
   if(!flow) return;
 
   var lang=(document.documentElement.lang==='ar')?'ar':'en';
@@ -2014,7 +2015,10 @@ body.biz-on > *:not(#bizflow):not(script){display:none!important}
     applyLang();
     show(id||'land');
   }
-  function close(){ document.body.classList.remove('biz-on'); }
+  function close(){
+    document.body.classList.remove('biz-on');
+    if(window.__tmKick){ try{ window.__tmKick(); }catch(e){} }
+  }
 
   flow.querySelectorAll('[data-go]').forEach(function(b){
     b.addEventListener('click', function(){
@@ -2139,105 +2143,50 @@ body.biz-on > *:not(#bizflow):not(script){display:none!important}
 })();
 </script>
 
+
+
+
+
 <style id="tm-film-css">
 .tm-film{position:relative;max-width:1120px;margin:0 auto;padding:26px 22px 0}
-.tm-film-wrap{position:relative;border-radius:18px;overflow:hidden;background:#091c26;box-shadow:0 24px 50px -30px rgba(9,28,38,.6)}
-.tm-film video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#091c26}
-.tm-ctl{position:absolute;border:0;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center;background:rgba(241,119,36,.95);border-radius:50%;-webkit-tap-highlight-color:transparent}
+.tm-film-wrap{position:relative;width:100%;padding-top:56.25%;border-radius:18px;overflow:hidden;background-color:#091c26;background-position:center center;background-repeat:no-repeat;background-size:cover;box-shadow:0 24px 50px -30px rgba(9,28,38,.6)}
+.tm-film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;background:transparent}
+video.tm-hero{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background-position:center center;background-repeat:no-repeat;background-size:cover;background-color:#091c26}
+.tm-ctl{position:absolute;border:0;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center;background:rgba(241,119,36,.95);border-radius:50%;-webkit-tap-highlight-color:transparent;z-index:9}
 .tm-ctl:hover{background:#f17724}
 .tm-ctl-band{left:50%;top:50%;transform:translate(-50%,-50%);width:74px;height:74px;z-index:4}
-.tm-ctl-hero{right:16px;bottom:16px;width:46px;height:46px;z-index:6;opacity:.92;box-shadow:0 8px 24px -8px rgba(0,0,0,.7)}
+.tm-ctl-hero{right:16px;bottom:16px;width:52px;height:52px;z-index:6;opacity:.95;box-shadow:0 8px 24px -8px rgba(0,0,0,.7)}
 .tm-ic-play{display:block;margin-left:5px;width:0;height:0;border-left:16px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent}
 .tm-ic-pause{display:block;width:15px;height:19px;border-left:6px solid #fff;border-right:6px solid #fff}
 .tm-ctl-band .tm-ic-play{margin-left:7px;border-left-width:20px;border-top-width:13px;border-bottom-width:13px}
 @media(max-width:640px){.tm-film{padding:18px 12px 0}.tm-film-wrap{border-radius:12px}.tm-ctl-band{width:62px;height:62px}}
 </style>
-
 <script id="tm-film-js">
 (function(){
- function init(){
-  var base='/preview/video/media/';
-  var VER='?v=3';
-  var p=(location.pathname||'').toLowerCase();
-  var q=(location.search||'').toLowerCase();
-  var seg='';
-  if(/(^|\/)apartment(\/|$)/.test(p)||q.indexOf('p=apartment')>-1) seg='apartment';
-  else if(/(^|\/)transport(\/|$)/.test(p)||q.indexOf('p=transport')>-1) seg='transport';
-  else if(/(^|\/)venue(\/|$)/.test(p)||q.indexOf('p=venue')>-1) seg='venue';
-
-  function mk(file,poster){
-    var v=document.createElement('video');
-    v.src=base+file+VER;
-    v.poster=base+poster+VER;
-    v.muted=true; v.loop=true; v.defaultMuted=true;
-    v.setAttribute('muted','');
-    v.setAttribute('playsinline','');
-    v.setAttribute('webkit-playsinline','');
-    v.setAttribute('preload','auto');
-    v.setAttribute('aria-label','Travel Maker film');
-    return v;
+  function paint(v,b,mode){
+    var playing=(!v.paused)&&(!v.ended)&&v.readyState>=2&&v.currentTime>0.05;
+    b.innerHTML=playing?'<span class="tm-ic-pause"></span>':'<span class="tm-ic-play"></span>';
+    b.setAttribute('aria-label',playing?'Pause the film':'Play the film');
+    if(mode!=='hero'){ b.style.display=playing?'none':'flex'; }
   }
-  function control(v,host,mode){
-    var b=document.createElement('button');
-    b.type='button';
-    b.className='tm-ctl '+(mode==='hero'?'tm-ctl-hero':'tm-ctl-band');
-    function paint(){
-      var playing=(!v.paused) && (!v.ended) && v.readyState>=2 && v.currentTime>0.05;
-      b.innerHTML=playing?'<span class="tm-ic-pause"></span>':'<span class="tm-ic-play"></span>';
-      b.setAttribute('aria-label',playing?'Pause the film':'Play the film');
-      if(mode!=='hero'){ b.style.display = playing?'none':'flex'; }
-    }
-    b.addEventListener('click',function(e){
-      e.preventDefault(); e.stopPropagation();
-      if(v.paused){ var pr=v.play(); if(pr&&pr.catch) pr.catch(function(){}); }
-      else { v.pause(); }
-    });
-    ['play','playing','pause','ended','loadeddata','waiting','timeupdate'].forEach(function(ev){ v.addEventListener(ev,paint); });
-    host.appendChild(b);
-    paint();
-    return b;
+  function wire(scope,mode){
+    var v=scope.querySelector('video'); var b=scope.querySelector('.tm-ctl');
+    if(!v||!b) return;
+    function p(){ paint(v,b,mode); }
+    b.addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation();
+      if(v.paused){ var pr=v.play(); if(pr&&pr.catch) pr.catch(function(){}); } else { v.pause(); } });
+    ['play','playing','pause','ended','loadeddata','waiting','timeupdate'].forEach(function(ev){ v.addEventListener(ev,p); });
+    p();
+    var pr=v.play(); if(pr&&pr.catch) pr.catch(function(){});
   }
-  function autoplay(v){
-    var pr=v.play();
-    if(pr&&pr.catch) pr.catch(function(){});
-    if(!('IntersectionObserver' in window)) return;
-    var io=new IntersectionObserver(function(es){
-      for(var i=0;i<es.length;i++){
-        if(es[i].isIntersecting){ var p2=v.play(); if(p2&&p2.catch) p2.catch(function(){}); }
-        else { try{ v.pause(); }catch(e){} }
-      }
-    },{threshold:.3});
-    io.observe(v);
-  }
-
-  if(!seg){
+  function init(){
     var hero=document.querySelector('header.hero');
-    var img=hero?hero.querySelector('.hero-img'):null;
-    if(!img) return;
-    var hv=mk('hero.mp4','poster.jpg');
-    hv.className='hero-img';
-    img.parentNode.replaceChild(hv,img);
-    control(hv,hero,'hero');
-    autoplay(hv);
-    return;
+    if(hero&&hero.querySelector('video')) wire(hero,'hero');
+    var bands=document.querySelectorAll('.tm-film');
+    for(var i=0;i<bands.length;i++){ wire(bands[i],'band'); }
   }
-  var host=document.querySelector('section.page.on')||document.querySelector('section.page');
-  var anchor=(host&&(host.querySelector('header.hero')||host.firstElementChild))||document.querySelector('header.hero');
-  if(!anchor) return;
-  var sec=document.createElement('section');
-  sec.className='tm-film';
-  var wrap=document.createElement('div');
-  wrap.className='tm-film-wrap';
-  var v=mk(seg+'.mp4','poster-'+seg+'.jpg');
-  wrap.appendChild(v);
-  sec.appendChild(wrap);
-  anchor.parentNode.insertBefore(sec,anchor.nextSibling);
-  control(v,wrap,'band');
-  autoplay(v);
- }
- if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',init);}else{setTimeout(init,0);}
+  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',init);}else{setTimeout(init,0);}
 })();
 </script>
-
 </body>
 </html>
