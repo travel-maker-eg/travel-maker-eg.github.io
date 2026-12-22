@@ -62,6 +62,14 @@ a{color:inherit}
   .svc-hero{padding:56px 20px 44px}
   .bar .in{height:56px}
 }
+.gallery.one{grid-template-columns:1fr}
+.gallery.one img{height:clamp(230px,34vw,430px)}
+.gallery.two{grid-template-columns:1fr 1fr}
+.gallery.two img{height:clamp(190px,25vw,320px)}
+.pending{background:var(--paper);border:1px dashed var(--hair);border-radius:12px;padding:clamp(18px,3vw,26px);margin:0 0 clamp(30px,5vw,56px);display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
+.pending .tag{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--orange);font-weight:600;white-space:nowrap}
+[dir="rtl"] .pending .tag{letter-spacing:0;font-size:12px}
+.pending p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.75;flex:1 1 260px}
 </style>
 </head>
 <body>
@@ -80,62 +88,110 @@ a{color:inherit}
 
 <div class="wrap svc-body">
 
-  <p class="note" data-en="These photos show the class of car, not one specific vehicle. Your exact car and driver are confirmed with you before travel." data-ar="الصور دي بتوضّح فئة العربية، مش عربية بعينها. العربية والسواق بالظبط بيتأكدوا معاك قبل السفر.">These photos show the class of car, not one specific vehicle.</p>
+  <p class="note" data-en="Every photo here is a car in Egypt, licensed for commercial use. They show the class of car, not one specific vehicle. Your exact car and driver are confirmed with you before travel. Number plates are blurred." data-ar="كل صورة هنا لعربية في مصر، ومرخّصة للاستخدام التجاري. الصور بتوضّح فئة العربية، مش عربية بعينها. العربية والسواق بالظبط بيتأكدوا معاك قبل السفر. أرقام اللوحات متشلّلة.">Every photo here is a car in Egypt, licensed for commercial use. They show the class of car, not one specific vehicle. Number plates are blurred.</p>
 
   <div class="gal-head">
-    <span class="eyebrow" data-en="Sedan · Mercedes-Benz E-Class" data-ar="سيدان · مرسيدس E-Class">Sedan · Mercedes-Benz E-Class</span>
-    <span class="sub" data-en="Up to 3 guests · 2 bags · airport transfers and city rides" data-ar="لحد ٣ أفراد · شنطتين · ترانسفير المطار ومشاوير المدينة">Up to 3 guests · 2 bags</span>
+
+    <span class="eyebrow" data-en="Economy sedan · Toyota Corolla" data-ar="اقتصادية · تويوتا كورولا">Economy sedan · Toyota Corolla</span>
+
+    <span class="sub" data-en="Up to 3 guests · 2 bags · city rides and short transfers" data-ar="لحد ٣ أفراد · شنطتين · مشاوير المدينة والترانسفير القصير">Up to 3 guests · 2 bags · city rides and short transfers</span>
+
   </div>
-  <div class="gallery">
-    <img src="/preview/media/cars/sedan-1.jpg" alt="Black Mercedes-Benz E-Class sedan, front three-quarter view" loading="lazy">
-    <img src="/preview/media/cars/sedan-2.jpg" alt="Mercedes-Benz E-Class dashboard and steering wheel" loading="lazy">
-    <img src="/preview/media/cars/sedan-3.jpg" alt="Mercedes-Benz E-Class front cabin with ambient lighting" loading="lazy">
+
+  <div class="gallery one">
+
+    <img src="/preview/media/cars/egypt-corolla-sedan.jpg" alt="Black Toyota Corolla sedan parked on a street in Egypt" data-en-alt="Black Toyota Corolla sedan parked on a street in Egypt" data-ar-alt="سيارة تويوتا كورولا سوداء واقفة في شارع في مصر" loading="lazy">
+
   </div>
 
   <div class="gal-head">
+
+    <span class="eyebrow" data-en="Business sedan · Mercedes-Benz E-Class" data-ar="سيدان · مرسيدس E-Class">Business sedan · Mercedes-Benz E-Class</span>
+
+    <span class="sub" data-en="Up to 3 guests · 2 bags · airport transfers and city rides" data-ar="لحد ٣ أفراد · شنطتين · ترانسفير المطار ومشاوير المدينة">Up to 3 guests · 2 bags · airport transfers and city rides</span>
+
+  </div>
+
+  <div class="pending">
+
+    <span class="tag" data-en="Photo coming" data-ar="الصورة جاية">Photo coming</span>
+
+    <p data-en="We're adding a photo of our own car for this class, taken in Egypt. We won't use a stock photo of a car from another country." data-ar="بنضيف صورة لعربية من عندنا في الفئة دي، متصوّرة في مصر. مش بنستخدم صورة جاهزة لعربية من بلد تاني.">We're adding a photo of our own car for this class, taken in Egypt.</p>
+
+  </div>
+
+  <div class="gal-head">
+
     <span class="eyebrow" data-en="SUV · Mercedes-Benz GLE" data-ar="SUV · مرسيدس GLE">SUV · Mercedes-Benz GLE</span>
-    <span class="sub" data-en="Up to 4 guests · 3 bags · extra room on long transfers" data-ar="لحد ٤ أفراد · ٣ شنط · مساحة أكبر في الترانسفير الطويل">Up to 4 guests · 3 bags</span>
+
+    <span class="sub" data-en="Up to 4 guests · 3 bags · extra room on long transfers" data-ar="لحد ٤ أفراد · ٣ شنط · مساحة أكبر في الترانسفير الطويل">Up to 4 guests · 3 bags · extra room on long transfers</span>
+
   </div>
-  <div class="gallery">
-    <img src="/preview/media/cars/suv-1.jpg" alt="Silver Mercedes-Benz GLE SUV, front three-quarter view" loading="lazy">
-    <img src="/preview/media/cars/suv-2.jpg" alt="Black Mercedes-Benz GLE SUV, front view" loading="lazy">
-    <img src="/preview/media/cars/suv-3.jpg" alt="Mercedes-Benz GLE dashboard and centre console" loading="lazy">
+
+  <div class="pending">
+
+    <span class="tag" data-en="Photo coming" data-ar="الصورة جاية">Photo coming</span>
+
+    <p data-en="We're adding a photo of our own car for this class, taken in Egypt. We won't use a stock photo of a car from another country." data-ar="بنضيف صورة لعربية من عندنا في الفئة دي، متصوّرة في مصر. مش بنستخدم صورة جاهزة لعربية من بلد تاني.">We're adding a photo of our own car for this class, taken in Egypt.</p>
+
   </div>
 
   <div class="gal-head">
+
     <span class="eyebrow" data-en="Van · Kia Carnival, 7 seats" data-ar="فان · كيا كارنفال، ٧ راكب">Van · Kia Carnival, 7 seats</span>
-    <span class="sub" data-en="Up to 6 guests · 4 bags · families and small groups" data-ar="لحد ٦ أفراد · ٤ شنط · عائلات ومجموعات صغيرة">Up to 6 guests · 4 bags</span>
+
+    <span class="sub" data-en="Up to 6 guests · 4 bags · families and small groups" data-ar="لحد ٦ أفراد · ٤ شنط · عائلات ومجموعات صغيرة">Up to 6 guests · 4 bags · families and small groups</span>
+
   </div>
-  <div class="gallery">
-    <img src="/preview/media/cars/van-1.jpg" alt="White Kia Carnival van, front three-quarter view" loading="lazy">
-    <img src="/preview/media/cars/van-2.jpg" alt="Kia Carnival dashboard and steering wheel" loading="lazy">
-    <img src="/preview/media/cars/van-3.jpg" alt="Kia Carnival front cabin and centre console" loading="lazy">
+
+  <div class="pending">
+
+    <span class="tag" data-en="Photo coming" data-ar="الصورة جاية">Photo coming</span>
+
+    <p data-en="We're adding a photo of our own car for this class, taken in Egypt. We won't use a stock photo of a car from another country." data-ar="بنضيف صورة لعربية من عندنا في الفئة دي، متصوّرة في مصر. مش بنستخدم صورة جاهزة لعربية من بلد تاني.">We're adding a photo of our own car for this class, taken in Egypt.</p>
+
   </div>
 
   <div class="gal-head">
-    <span class="eyebrow" data-en="Minibus · 14 seats" data-ar="ميكروباص · ١٤ راكب">Minibus · 14 seats</span>
-    <span class="sub" data-en="Up to 13 guests · 13 bags · tour groups and big families" data-ar="لحد ١٣ فرد · ١٣ شنطة · مجموعات سياحية وعائلات كبيرة">Up to 13 guests · 13 bags</span>
+
+    <span class="eyebrow" data-en="Van · 9 seats (Hyundai H1 / Toyota Hiace)" data-ar="فان · ٩ راكب (هيونداي H1 / تويوتا هايس)">Van · 9 seats (Hyundai H1 / Toyota Hiace)</span>
+
+    <span class="sub" data-en="Up to 8 guests · 8 bags · groups and city-to-city trips" data-ar="لحد ٨ أفراد · ٨ شنط · مجموعات ومشاوير من مدينة لمدينة">Up to 8 guests · 8 bags · groups and city-to-city trips</span>
+
   </div>
-  <div class="gallery">
-    <img src="/preview/media/cars/minibus-1.jpg" alt="Silver Toyota Hiace minibus, front three-quarter view" loading="lazy">
-    <img src="/preview/media/cars/minibus-2.jpg" alt="Black Toyota Hiace minibus, front view" loading="lazy">
-    <img src="/preview/media/cars/minibus-3.jpg" alt="Toyota Hiace Commuter cabin and seats" loading="lazy">
+
+  <div class="gallery two">
+
+    <img src="/preview/media/cars/egypt-hiace-front.jpg" alt="White Toyota Hiace van on a street in Egypt" data-en-alt="White Toyota Hiace van on a street in Egypt" data-ar-alt="ميكروباص تويوتا هايس أبيض في شارع في مصر" loading="lazy">
+
+    <img src="/preview/media/cars/egypt-hiace-alexandria.jpg" alt="White Toyota Hiace van driving on a tram line in Alexandria" data-en-alt="White Toyota Hiace van driving on a tram line in Alexandria" data-ar-alt="ميكروباص تويوتا هايس أبيض ماشي على خط الترام في الإسكندرية" loading="lazy">
+
+  </div>
+
+  <div class="gal-head">
+
+    <span class="eyebrow" data-en="Minibus · 14 seats" data-ar="ميكروباص · ١٤ راكب">Minibus · 14 seats</span>
+
+    <span class="sub" data-en="Up to 13 guests · 13 bags · tour groups and big families" data-ar="لحد ١٣ فرد · ١٣ شنطة · مجموعات سياحية وعائلات كبيرة">Up to 13 guests · 13 bags · tour groups and big families</span>
+
+  </div>
+
+  <div class="gallery two">
+
+    <img src="/preview/media/cars/egypt-hiace-bluesky.jpg" alt="White Toyota Hiace minibus with Blue Sky livery, Egypt" data-en-alt="White Toyota Hiace minibus with Blue Sky livery, Egypt" data-ar-alt="ميكروباص تويوتا هايس أبيض بعلامة Blue Sky في مصر" loading="lazy">
+
+    <img src="/preview/media/cars/egypt-hiace-rear.jpg" alt="Rear of a white Toyota Hiace minibus with a roof rack, Egypt" data-en-alt="Rear of a white Toyota Hiace minibus with a roof rack, Egypt" data-ar-alt="ميكروباص تويوتا هايس أبيض من ورا، وعليه شماعة على السطح، في مصر" loading="lazy">
+
   </div>
 
   <div class="credits">
     <h3 data-en="Photo credits" data-ar="مصادر الصور">Photo credits</h3>
     <ul>
-      <li>Sedan 1 — Dinkun Chen, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:MERCEDES-BENZ_E-CLASS_SEDAN_LWB_(V212)_China.jpg">Wikimedia Commons</a></li>
-      <li>Sedan 2 — GillyBerlin, CC BY 2.0, <a href="https://commons.wikimedia.org/wiki/File:Mercedes-Benz_E-Klasse_(2016)_W213.jpg">Wikimedia Commons</a></li>
-      <li>Sedan 3 — Kārlis Dambrāns, CC BY 2.0, <a href="https://commons.wikimedia.org/wiki/File:Mercedes-Benz_W213_(E-class)_interior.jpg">Wikimedia Commons</a></li>
-      <li>SUV 1 — M 93, CC BY-SA 3.0 de, <a href="https://commons.wikimedia.org/wiki/File:Mercedes-Benz_GLE_AMG_Line_(V_167,_Facelift)_%E2%80%93_f_14042024.jpg">Wikimedia Commons</a></li>
-      <li>SUV 2 — Dinkun Chen, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:MERCEDES-BENZ_GLE_350e_(W167)_China.jpg">Wikimedia Commons</a></li>
-      <li>SUV 3 — Y.Leclercq, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:Mercedes-Benz_GLE_-_Int%C3%A9rieur.jpg">Wikimedia Commons</a></li>
-      <li>Van 1 — Benespit, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:0_Kia_Carnival_(KA4).jpg">Wikimedia Commons</a></li>
-      <li>Van 2, Van 3 — Damian B Oh, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:Kia_Carnival_Prestige_KA4_PE_Taupe_(2).jpg">Wikimedia Commons</a></li>
-      <li>Minibus 1 — User3204, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:2019_Toyota_HiAce_(front).jpg">Wikimedia Commons</a></li>
-      <li>Minibus 2 — User3204, CC BY 4.0, <a href="https://commons.wikimedia.org/wiki/File:2021_Toyota_HiAce.jpg">Wikimedia Commons</a></li>
-      <li>Minibus 3 — Ethan Llamas, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:Toyota_Hiace_KDH202L_3.0_Commuter_-_interior_view.jpg">Wikimedia Commons</a></li>
+      <li><span data-en="Economy sedan" data-ar="اقتصادية">Economy sedan</span> — Rutger van der Maar, CC BY 2.0, <a href="https://commons.wikimedia.org/wiki/File:Toyota_Corolla_in_Egypt.jpg">Wikimedia Commons</a></li>
+      <li><span data-en="9-seat van (front)" data-ar="فان ٩ راكب (من قدام)">9-seat van (front)</span> — Rutger van der Maar, CC BY 2.0, <a href="https://commons.wikimedia.org/wiki/File:Toyota_Hiace_front.jpg">Wikimedia Commons</a></li>
+      <li><span data-en="9-seat van (Alexandria)" data-ar="فان ٩ راكب (الإسكندرية)">9-seat van (Alexandria)</span> — Wael Kenawey, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:Microbus_driver_alex.jpg">Wikimedia Commons</a></li>
+      <li><span data-en="14-seat minibus (Blue Sky)" data-ar="ميكروباص ١٤ راكب (Blue Sky)">14-seat minibus (Blue Sky)</span> — Novoklimov, CC0, <a href="https://commons.wikimedia.org/wiki/File:This_vehicle_belongs_to_the_fifth-generation_(H200_series).jpg">Wikimedia Commons</a></li>
+      <li><span data-en="14-seat minibus (rear)" data-ar="ميكروباص ١٤ راكب (من ورا)">14-seat minibus (rear)</span> — Rutger van der Maar, CC BY 2.0, <a href="https://commons.wikimedia.org/wiki/File:Toyota_Hiace_rear.jpg">Wikimedia Commons</a></li>
     </ul>
   </div>
 
@@ -161,6 +217,10 @@ a{color:inherit}
     document.querySelectorAll('[data-en]').forEach(function(el){
       var v=el.getAttribute('data-'+lang);
       if(v!==null) el.innerHTML=v;
+    });
+    document.querySelectorAll('img[data-en-alt]').forEach(function(el){
+      var v=el.getAttribute('data-'+lang+'-alt');
+      if(v!==null) el.setAttribute('alt',v);
     });
     document.getElementById('lang').textContent=(lang==='ar')?'EN':'AR';
     try{ localStorage.setItem(KEY,lang); }catch(e){}
