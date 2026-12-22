@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Events — Travel Maker preview</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="Travel Maker events preview: cities, areas, and the lounges and venues you can book in each.">
+<meta name="description" content="Travel Maker events preview: pick your city, pick the area, see the places you can book.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
@@ -26,54 +26,77 @@ a{color:inherit}
 .bar img{height:24px;width:auto;display:block}
 .chip{margin-inline-start:auto;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.22);padding:6px 10px;border-radius:99px}
 .langsw{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.42);color:#fff;font:inherit;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;padding:7px 12px;border-radius:999px;cursor:pointer;line-height:1}
-.svc-hero{position:relative;background:var(--navy) center/cover no-repeat;color:#fff;text-align:center;padding:clamp(76px,10vw,120px) 22px clamp(48px,6vw,66px)}
+.svc-hero{position:relative;background:var(--navy) center/cover no-repeat;color:#fff;text-align:center;padding:clamp(64px,8vw,96px) 22px clamp(40px,5vw,56px)}
 .svc-hero:before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,28,38,.72) 0%,rgba(9,28,38,.56) 48%,rgba(9,28,38,.74) 100%)}
 .svc-hero>*{position:relative;z-index:2}
 .svc-hero .eyebrow{font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--orange)}
 .svc-hero h1{font-family:var(--sans);font-weight:600;letter-spacing:.24em;text-transform:uppercase;font-size:11px;margin:14px auto 0;line-height:1.9;max-width:46ch;color:#fff}
 [dir="rtl"] .svc-hero h1{letter-spacing:0;font-family:var(--ar);font-size:15px;text-transform:none;font-weight:500}
 .svc-hero p{max-width:56ch;margin:18px auto 0;font-size:15px;line-height:1.85;color:rgba(255,255,255,.82)}
-.tabs{position:sticky;top:62px;z-index:30;background:#fff;border-bottom:1px solid var(--hair-2);display:flex;gap:8px;overflow-x:auto;padding:12px 22px;justify-content:center}
-.tab{background:#fff;border:1px solid var(--hair);color:var(--navy);font:inherit;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;padding:10px 18px;border-radius:999px;cursor:pointer;white-space:nowrap}
-[dir="rtl"] .tab{letter-spacing:0;font-size:13px;text-transform:none}
-.tab.on{background:var(--navy);border-color:var(--navy);color:#fff}
-.city{display:none}
-.city.on{display:block}
-.city-hero{position:relative;min-height:clamp(220px,30vw,340px);background:var(--navy) center/cover no-repeat;display:flex;align-items:flex-end}
-.city-hero:before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,28,38,.15) 0%,rgba(9,28,38,.72) 100%)}
-.city-hero-in{position:relative;z-index:2;max-width:1160px;margin:0 auto;padding:clamp(26px,4vw,44px) 22px;width:100%;color:#fff}
-.city-hero h2{margin:0 0 8px;font-size:clamp(24px,3.4vw,34px);font-weight:500}
-.city-hero p{margin:0;max-width:62ch;font-size:14.5px;line-height:1.8;color:rgba(255,255,255,.86)}
-.hero-credit{position:absolute;inset-inline-end:10px;bottom:8px;z-index:2;font-size:9.5px;color:rgba(255,255,255,.55);letter-spacing:.04em}
-.gal-head{margin:clamp(28px,4vw,44px) 0 6px}
+.picker-wrap{background:#fff;border-bottom:1px solid var(--hair-2);padding:clamp(22px,3vw,34px) 0}
+.picker{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:end}
+.fld label{display:block;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--soft);margin:0 0 7px}
+[dir="rtl"] .fld label{letter-spacing:0;font-size:12px;text-transform:none}
+.fld select{width:100%;-webkit-appearance:none;appearance:none;background:#fff;border:1px solid var(--hair);border-radius:10px;color:var(--navy);font:inherit;font-size:16px;padding:14px 40px 14px 16px;cursor:pointer;
+  background-image:url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23091c26' stroke-width='1.6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center}
+[dir="rtl"] .fld select{padding:14px 16px 14px 40px;background-position:left 16px center}
+.fld select:focus{outline:2px solid var(--orange);outline-offset:1px}
+.citybar{position:relative;margin:clamp(18px,3vw,28px) 0 0;border-radius:12px;overflow:hidden;min-height:clamp(130px,17vw,190px);background:var(--navy) center/cover no-repeat;display:flex;align-items:flex-end}
+.citybar:before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,28,38,.2) 0%,rgba(9,28,38,.78) 100%)}
+.citybar-in{position:relative;z-index:2;padding:16px 20px;color:#fff}
+.citybar h2{margin:0 0 4px;font-size:clamp(19px,2.4vw,24px);font-weight:500}
+.citybar p{margin:0;font-size:13px;line-height:1.6;color:rgba(255,255,255,.85);max-width:60ch}
+.cbar-credit{font-size:9px;color:var(--faint);text-align:end;margin:5px 0 0}
+.results-head{display:flex;align-items:baseline;gap:10px;margin:clamp(22px,3vw,32px) 0 12px}
+.results-head h3{margin:0;font-size:15px;font-weight:500;color:var(--navy)}
+.results-head .count{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--soft)}
+[dir="rtl"] .results-head .count{letter-spacing:0;font-size:12px;text-transform:none}
+.vlist{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(18px,3vw,40px);margin:0 0 clamp(26px,4vw,40px)}
+.vrow{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:13px 0;border-bottom:1px solid var(--hair-2)}
+.vrow .nm{font-size:15px;font-weight:500;color:var(--navy);line-height:1.4}
+.vrow .tp{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--orange);font-weight:600;align-self:center;white-space:nowrap}
+[dir="rtl"] .vrow .tp{letter-spacing:0;font-size:11.5px;text-transform:none}
+.vrow .lo{grid-column:1/-1;font-size:12.5px;color:var(--soft);line-height:1.5}
+.note{background:var(--paper);border:1px solid var(--hair-2);border-inline-start:3px solid var(--orange);border-radius:10px;padding:14px 16px;color:var(--muted);font-size:13.5px;line-height:1.7;margin:clamp(16px,2vw,22px) 0 0}
+.featured{background:var(--paper);border-top:1px solid var(--hair-2);border-bottom:1px solid var(--hair-2);padding:clamp(34px,4vw,54px) 0}
+.featured .gal-head{margin:0 0 6px}
 .gal-head .eyebrow{display:block;font-size:11px;letter-spacing:.24em;text-transform:uppercase;font-weight:600;color:var(--navy)}
 [dir="rtl"] .gal-head .eyebrow{letter-spacing:0;font-size:13px}
-.vgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,22px);margin:0 0 clamp(18px,3vw,28px)}
-.venue{display:flex;flex-direction:column;gap:2px}
-.venue h3{margin:0;font-size:15.5px;font-weight:500;color:var(--navy);line-height:1.4}
-.vtype{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--orange);font-weight:600}
-[dir="rtl"] .vtype{letter-spacing:0;font-size:11.5px;text-transform:none}
-.vnote{font-size:13px;color:var(--soft);line-height:1.55;margin:0 0 8px;min-height:2.6em}
-.vphoto{position:relative;height:clamp(130px,14vw,165px);border-radius:8px;background:linear-gradient(135deg,#0f2a37 0%,#091c26 60%,#123444 100%);display:flex;align-items:center;justify-content:center;overflow:hidden}
-.vphoto .mono{font-size:30px;font-weight:600;color:rgba(241,119,36,.45);letter-spacing:.04em}
-.vphoto .vph{position:absolute;inset-inline-start:10px;bottom:7px;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.45)}
-[dir="rtl"] .vphoto .vph{letter-spacing:0;font-size:10px;text-transform:none}
-.note{background:var(--paper);border:1px solid var(--hair-2);border-inline-start:3px solid var(--orange);border-radius:10px;padding:14px 16px;color:var(--muted);font-size:13.5px;line-height:1.7;margin:0 0 clamp(20px,3vw,32px)}
-.credits{font-size:11.5px;line-height:1.8;color:var(--faint);padding:0 0 clamp(28px,4vw,48px)}
-.credits h3{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--soft);margin:0 0 8px;font-weight:600}
+.featured .sub{margin:0 0 20px;font-size:13.5px;color:var(--soft);max-width:66ch}
+.fgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(12px,1.6vw,18px)}
+.fcard h3{margin:8px 0 2px;font-size:14.5px;font-weight:500;color:var(--navy);line-height:1.35}
+.fmeta{font-size:11.5px;color:var(--soft);line-height:1.5}
+.fphoto{position:relative;aspect-ratio:4/3;border-radius:9px;background:linear-gradient(135deg,#0f2a37 0%,#091c26 60%,#123444 100%);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.fphoto img{width:100%;height:100%;object-fit:cover;display:block}
+.fcard.textonly{border:1px solid var(--hair);border-radius:9px;padding:16px 16px 18px;background:#fff;justify-content:center}
+.fcard.textonly h3{margin:0 0 4px}
+.fpending{margin:10px 0 0;font-size:11.5px;color:var(--soft);line-height:1.55}
+.fhandle{display:inline-block;margin-top:4px;font-size:11px;color:var(--orange);text-decoration:none;font-weight:600;letter-spacing:.02em}
+.fhandle:hover{text-decoration:underline}
+.fhandle.none{color:var(--faint);font-weight:400;font-style:italic}
+.fphoto .fmono{font-size:26px;font-weight:600;color:rgba(241,119,36,.45)}
+.fphoto .fph{position:absolute;inset-inline-start:9px;bottom:6px;font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.45)}
+[dir="rtl"] .fphoto .fph{letter-spacing:0;font-size:10px;text-transform:none}
+.credits{font-size:11px;line-height:1.8;color:var(--faint);padding:clamp(24px,3vw,36px) 0 clamp(20px,3vw,30px)}
+.credits h3{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--soft);margin:0 0 6px;font-weight:600}
 .credits ul{list-style:none;margin:0;padding:0}
 .credits li{margin:0 0 3px;overflow-wrap:anywhere}
 .credits a{color:var(--faint);text-decoration:underline;text-underline-offset:2px}
-.promise{background:#fff;border-top:1px solid var(--hair-2);border-bottom:1px solid var(--hair-2);text-align:center;padding:clamp(38px,5vw,62px) 22px}
-.promise p{margin:0 auto;max-width:680px;font-size:15px;line-height:1.92;color:var(--muted)}
-.cta-row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;padding:clamp(26px,4vw,44px) 0}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;padding:0 0 clamp(26px,4vw,44px)}
 .cta{display:inline-block;background:var(--orange);color:#fff;text-decoration:none;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:15px 26px;border-radius:999px}
 .cta.ghost{background:transparent;color:var(--navy);border:1px solid var(--hair)}
-@media (max-width:900px){.vgrid{grid-template-columns:1fr 1fr}}
-@media (max-width:720px){.vgrid{grid-template-columns:1fr}
-  .tabs{top:56px;justify-content:flex-start;padding:10px 14px}
+.promise{background:#fff;border-top:1px solid var(--hair-2);text-align:center;padding:clamp(34px,4vw,54px) 22px}
+.promise p{margin:0 auto;max-width:680px;font-size:14.5px;line-height:1.9;color:var(--muted)}
+@media (max-width:900px){
+  .fgrid{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:720px){
   .bar .in{height:56px}
-  .svc-hero{padding:56px 20px 44px}
+  .svc-hero{padding:48px 20px 38px}
+  .picker{grid-template-columns:1fr}
+  .vlist{grid-template-columns:1fr}
+  .fgrid{grid-template-columns:1fr 1fr}
+  .citybar{min-height:150px}
 }
 </style>
 </head>
@@ -88,445 +111,58 @@ a{color:inherit}
 <header class="svc-hero" style="background-image:url('https://travel-maker-eg.github.io/media/apt-window.jpg')">
   <div class="eyebrow" data-en="Events" data-ar="الحفلات">Events</div>
   <h1 data-en="Venues for groups, birthdays and occasions" data-ar="أماكن للمجموعات وأعياد الميلاد والمناسبات">Venues for groups, birthdays and occasions</h1>
-  <p data-en="Pick a city, then an area, then the place. Roofs, restaurants and beach settings arranged from first message to the day itself, with one person handling it." data-ar="اختار المدينة، بعدين المنطقة، بعدين المكان. أسطح ومطاعم وأماكن على البحر من أول رسالة ليوم المناسبة، وشخص واحد بيترتب معاك.">Pick a city, then an area, then the place.</p>
+  <p data-en="Pick your city, pick the area, and the places you can book in that area appear below. Roofs, restaurants and beach settings arranged from first message to the day itself." data-ar="اختار المدينة، بعدين المنطقة، والأماكن اللي ينفع تحجزها في المنطقة دي بتظهر تحت. أسطح ومطاعم وأماكن على البحر من أول رسالة ليوم المناسبة.">Pick your city, pick the area, and the places you can book appear below.</p>
 </header>
 
-<nav class="tabs" id="tabs">
-    <button type="button" class="tab on" data-city="cairo" data-en="Cairo" data-ar="القاهرة">Cairo</button>
-    <button type="button" class="tab" data-city="alexandria" data-en="Alexandria" data-ar="الإسكندرية">Alexandria</button>
-    <button type="button" class="tab" data-city="north-coast" data-en="North Coast" data-ar="الساحل الشمالي">North Coast</button>
-    <button type="button" class="tab" data-city="el-gouna" data-en="El Gouna" data-ar="الجونة">El Gouna</button>
-</nav>
-
-<div class="wrap" style="padding-top:clamp(20px,3vw,32px)">
-  <p class="note" data-en="Every venue here is a real place, checked against current listings in December 2026. The photos under each name are the one thing still missing: a venue's own photos cannot be used on a commercial site without its permission, so each place shows the slot where its photos go. They are added as each venue confirms." data-ar="كل مكان هنا موجود بجد، ومتأكد من قوائم حديثة في ديسمبر ٢٠٢٦. الناقص حاجة واحدة: صور الأماكن نفسها. صور المكان مش ينفع تتحط على موقع تجاري من غير إذنه، فكل مكان بيظهر فيه مكان الصور اللي هتتحط. وبتتضاف لما كل مكان يوافق.">Venue names and areas are real and current. The photos under each name are the one thing still missing.</p>
-</div>
-
-  <section class="city on" id="city-cairo">
-    <div class="city-hero" style="background-image:url('/preview/media/areas/cairo.jpg')">
-      <div class="city-hero-in">
-        <h2 data-en="Cairo" data-ar="القاهرة">Cairo</h2>
-        <p data-en="Lounges, rooftops and restaurants you can book across Cairo. Most take reservations, and weekends fill early." data-ar="لونجات وأسطح ومطاعم ينفع تحجزها في القاهرة. معظمها بياخد حجز، والويك إند بيتملي بدري.">Lounges, rooftops and restaurants you can book across Cairo. Most take reservations, and weekends fill early.</p>
-      </div>
-      <span class="hero-credit">Photo: Vyacheslav Argenberg, CC BY 4.0</span>
-    </div>
-    <div class="wrap">
-    <div class="area">
-      <div class="gal-head"><span class="eyebrow" data-en="Zamalek" data-ar="الزمالك">Zamalek</span></div>
-      <div class="vgrid">
-        <article class="venue">
-          <h3 data-en="Crimson" data-ar="كريمزون">Crimson</h3>
-          <div class="vtype" data-en="Rooftop bar &amp; grill" data-ar="بار وجريل على السطح">Rooftop bar &amp; grill</div>
-          <div class="vnote" data-en="Nile view, reservations recommended at weekends" data-ar="فيو على النيل، الحجز مفضل في الويك إند">Nile view, reservations recommended at weekends</div>
-          <div class="vphoto" role="img" aria-label="Photo of Crimson to come from the venue"><span class="mono">C</span><span class="vph" data-en="Photo from the venue" data-ar="صورة من المكان">Photo from the venue</span></div>
-        </article>
-        <article class="venue">
-          <h3 data-en="Pier 88" data-ar="بير ٨٨">Pier 88</h3>
-          <div class="vtype" data-en="Nile-side restaurant &amp; bar" data-ar="مطعم وبار على النيل">Nile-side restaurant &amp; bar</div>
-          <div class="vnote" data-en="On a moored boat on the Nile" data-ar="على مركب راسية على النيل">On a moored boat on the Nile</div>
-          <div class="vphoto" role="img" aria-label="Photo of Pier 88 to come from the venue"><span class="mono">P</span><span class="vph" data-en="Photo from the venue" data-ar="صورة من المكان">Photo from the venue</span></div>
-        </article>
-        <article class="venue">
-          <h3 data-en="Carlo&#x27;s" data-ar="كارلوس">Carlo&#x27;s</h3>
-          <div class="vtype" data-en="Restaurant &amp; lounge" data-ar="مطعم ولونج">Restaurant &amp; lounge</div>
-          <div class="vnote" data-en="Upper deck of Le Pacha 1901" data-ar="الدور العلوي في لو باشا ١٩٠١">Upper deck of Le Pacha 1901</div>
-          <div class="vphoto" role="img" aria-label="Photo of Carlo&#x27;s to come from the venue"><span class="mono">C</span><span class="vph" data-en="Photo from the venue" data-ar="صورة من المكان">Photo from the venue</span></div>
-        </article>
-        <article class="venue">
-          <h3 data-en="Aperitivo" data-ar="أبيريتيفو">Aperitivo</h3>
-          <div class="vtype" data-en="Restobar" data-ar="ريستوبار">Restobar</div>
-          <div class="vnote" data-en="Long cocktail list, bar and dining room" data-ar="قائمة كوكتيلات طويلة، بار وصالة">Long cocktail list, bar and dining room</div>
-          <div class="vphoto" role="img" aria-label="Photo of Aperitivo to come from the venue"><span class="mono">A</span><span class="vph" data-en="Photo from the venue" data-ar="صورة من المكان">Photo from the venue</span></div>
-        </article>
-        <article class="venue">
-          <h3 data-en="La Terrace" data-ar="لا تيراس">La Terrace</h3>
-          <div class="vtype" data-en="Rooftop restobar" data-ar="ريستوبار على السطح">Rooftop restobar</div>
-          <div class="vnote" data-en="Top floor of the President Hotel" data-ar="آخر دور في فندق بريزيدنت">Top floor of the President Hotel</div>
-          <div class="vphoto" role="img" aria-label="Photo of La Terrace to come from the venue"><span class="mono">L</span><span class="vph" data-en="Photo from the venue" data-ar="صورة من المكان">Photo from the venue</span></div>
-        </article>
-      </div>
-    </div>
-    <div class="area">
-      <div class="gal-head"><span class="eyebrow" data-en="Sheikh Zayed" data-ar="الشيخ زايد">Sheikh Zayed</span></div>
-      <div class="vgrid">
-        <article class="venue">
-          <h3 data-en="Scalini" data-ar="سكاليني">Scalini</h3>
-          <div class="vtype" data-en="Italian restaurant" data-ar="مطعم إيطالي">Italian restaurant</div>
-          <div class="vnote" data-en="Palm Hills Central" data-ar="بالم هيلز سنترال">Palm Hills Central</div>
-          <div class="vphoto" role="img" aria-label="Photo of Scalini to come from the venue"><span class="mono">S</span><span class="vph" data-en="Photo from the venue" data-ar="صورة من المكان">Photo from the venue</span></div>
-        </article>
-        <article class="venue">
-          <h3 data-en="Lucida" data-ar="لوسيدا">Lucida</h3>
-          <div class="vtype" data-en="Rooftop fine dining &amp; bar" data-ar="مطعم وبار على السطح">Rooftop fine dining &amp; bar</div>
-          <div class="vnote" data-en="Arkan Plaza" data-ar="أركان بلازا">Arkan Plaza</div>
-          <div class="vphoto" role="img" aria-label="Photo of Lucida to come from the venue"><span class="mono">L</span><span class="vph" data-en="Photo from the venue" data-ar="صورة من المكان">Photo from the venue</span></div>
-        </article>
-        <article class="venue">
-          <h3 data-en="Sachi Park St." data-ar="ساتشي بارك ستريت">Sachi Park St.</h3>
-          <div class="vtype" data-en="Rooftop restaurant &amp; bar" data-ar="مطعم وبار على السطح">Rooftop restaurant &amp; bar</div>
-          <div class="vnote" data-en="Open-air rooftop beside the dining room" data-ar="سطح مفتوح جنب صالة المطعم">Open-air rooftop beside the dining room</div>
-          <div class="vphoto" role="img" aria-label="Photo of Sachi Park St. to come from the venue"><span class="mono">S</span><span class="vph" data-en="Photo from the venue" data-ar="صورة من المكان">Photo from the venue</span></div>
-        </article>
-        <article class="venue">
-          <h3 data-en="Miss Li Lee&#x27;s" data-ar="ميس لي ليز">Miss Li Lee&#x27;s</h3>
-          <div class="vtype" data-en="Rooftop pan-Asian" data-ar="مطعم آسيوي على السطح">Rooftop pan-Asian</div>
-          <div class="vnote" data-en="Crowne Plaza, next to Arkan Plaza" data-ar="كراون بلازا، جنب أركان بلازا">Crowne Plaza, next to Arkan Plaza</div>
-          <div class="vphoto" role="img" aria-label="Photo of Miss Li Lee&#x27;s to come from the venue"><span class="mono">M</span><span class="vph" data-en="Photo from the venue" data-ar="صورة من المكان">Photo from the venue</span></div>
-        </article>
-      </div>
-    </div>
-    <div class="area">
-      <div class="gal-head"><span class="eyebrow" data-en="New Cairo" data-ar="القاهرة الجديدة">New Cairo</span></div>
-      <div class="vgrid">
-        <article class="venue">
-          <h3 data-en="Lemon Tree &amp; Co" data-ar="ليمون تري آند كو">Lemon Tree &amp; Co</h3>
-          <div class="vtype" data-en="Restaurant &amp; lounge" data-ar="مطعم ولونج">Restaurant &amp; lounge</div>
-          <div class="vnote" data-en="One Ninety" data-ar="ون ناينتي">One Ninety</div>
-          <div class="vphoto" role="img" aria-label="Photo of Lemon Tree &amp; Co to come from the venue"><span class="mono">L</span><span class="vph" data-en="Photo from the venue" data-ar="صورة من المكان">Photo from the venue</span></div>
-        </article>
-        <article class="venue">
-          <h3 data-en="Carlo&#x27;s Restaurant &amp; Lounge" data-ar="كارلوس">Carlo&#x27;s Restaurant &amp; Lounge</h3>
-          <div class="vtype" data-en="Restaurant &amp; lounge" data-ar="مطعم ولونج">Restaurant &amp; lounge</div>
-          <div class="vnote" data-en="White Waterway, North Teseen" data-ar="وايت ووتر واي، التسعين الشمالي">White Waterway, North Teseen</div>
-          <div class="vphoto" role="img" aria-label="Photo of Carlo&#x27;s Restaurant &amp; Lounge to come from the venue"><span class="mono">C</span><span class="vph" data-en="Photo from the venue" data-ar="صورة من المكان">Photo from the venue</span></div>
-        </article>
-        <article class="venue">
-          <h3 data-en="Reif Kushiyaki" data-ar="ريف كوشيياكي">Reif Kushiyaki</h3>
-          <div class="vtype" data-en="Japanese" data-ar="ياباني">Japanese</div>
-          <div class="vnote" data-en="5A by Waterway" data-ar="٥A باي ووتر واي">5A by Waterway</div>
-          <div class="vphoto" role="img" aria-label="Photo of Reif Kushiyaki to come from the venue"><span class="mono">R</span><span class="vph" data-en="Photo from the venue" data-ar="صورة من المكان">Photo from the venue</span></div>
-        </article>
-        <article class="venue">
-          <h3 data-en="Kazoku" data-ar="كازوكو">Kazoku</h3>
-          <div class="vtype" data-en="Japanese" data-ar="ياباني">Japanese</div>
-          <div class="vnote" data-en="Swan Lake" data-ar="سوان ليك">Swan Lake</div>
-          <div class="vphoto" role="img" aria-label="Photo of Kazoku to come from the venue"><span class="mono">K</span><span class="vph" data-en="Photo from the venue" data-ar="صورة من المكان">Photo from the venue</span></div>
-        </article>
-        <article class="venue">
-          <h3 data-en="The Smokery" data-ar="ذا سموكري">The Smokery</h3>
-          <div class="vtype" data-en="Restaurant &amp; bar" data-ar="مطعم وبار">Restaurant &amp; bar</div>
-          <div class="vnote" data-en="Katameya Heights, over the golf course" data-ar="كاتاميا هايتس، على الجولف">Katameya Heights, over the golf course</div>
-          <div class="vphoto" role="img" aria-label="Photo of The Smokery to come from the venue"><span class="mono">T</span><span class="vph" data-en="Photo from the venue" data-ar="صورة من المكان">Photo from the venue</span></div>
-        </article>
-        <article class="venue">
-          <h3 data-en="Brasserie" data-ar="براسيري">Brasserie</h3>
-          <div class="vtype" data-en="Restaurant &amp; lounge" data-ar="مطعم ولونج">Restaurant &amp; lounge</div>
-          <div class="vnote" data-en="Lake View" data-ar="ليك فيو">Lake View</div>
-          <div class="vphoto" role="img" aria-label="Photo of Brasserie to come from the venue"><span class="mono">B</span><span class="vph" data-en="Photo from the venue" data-ar="صورة من المكان">Photo from the venue</span></div>
-        </article>
-        <article class="venue">
-          <h3 data-en="Tao" data-ar="تاو">Tao</h3>
-          <div class="vtype" data-en="Pan-Asian restaurant &amp; bar" data-ar="مطعم وبار آسيوي">Pan-Asian restaurant &amp; bar</div>
-          <div class="vnote" data-en="Dusit Thani LakeView" data-ar="دوسيت ثاني ليك فيو">Dusit Thani LakeView</div>
-          <div class="vphoto" role="img" aria-label="Photo of Tao to come from the venue"><span class="mono">T</span><span class="vph" data-en="Photo from the venue" data-ar="صورة من المكان">Photo from the venue</span></div>
-        </article>
-      </div>
-    </div>
-    <div class="area">
-      <div class="gal-head"><span class="eyebrow" data-en="Maadi" data-ar="المعادي">Maadi</span></div>
-      <div class="vgrid">
-        <article class="venue">
-          <h3 data-en="Estro" data-ar="إسترو">Estro</h3>
-          <div class="vtype" data-en="Rooftop restobar" data-ar="ريستوبار على السطح">Rooftop restobar</div>
-          <div class="vnote" data-en="9th floor, Royal Maadi Hotel" data-ar="الدور التاسع، رويال معادي هوتيل">9th floor, Royal Maadi Hotel</div>
-          <div class="vphoto" role="img" aria-label="Photo of Estro to come from the venue"><span class="mono">E</span><span class="vph" data-en="Photo from the venue" data-ar="صورة من المكان">Photo from the venue</span></div>
-        </article>
-      </div>
-    </div>
-    <div class="area">
-      <div class="gal-head"><span class="eyebrow" data-en="Downtown" data-ar="وسط البلد">Downtown</span></div>
-      <div class="vgrid">
-        <article class="venue">
-          <h3 data-en="Mazeej Balad" data-ar="مزاج بلد">Mazeej Balad</h3>
-          <div class="vtype" data-en="Rooftop restaurant &amp; bar" data-ar="مطعم وبار على السطح">Rooftop restaurant &amp; bar</div>
-          <div class="vnote" data-en="On top of the Mazeej Balad hotel, adult-only" data-ar="فوق فندق مزاج بلد، للكبار فقط">On top of the Mazeej Balad hotel, adult-only</div>
-          <div class="vphoto" role="img" aria-label="Photo of Mazeej Balad to come from the venue"><span class="mono">M</span><span class="vph" data-en="Photo from the venue" data-ar="صورة من المكان">Photo from the venue</span></div>
-        </article>
-        <article class="venue">
-          <h3 data-en="Carlton Roof Garden" data-ar="كارلتون رووف جاردن">Carlton Roof Garden</h3>
-          <div class="vtype" data-en="Rooftop bar" data-ar="بار على السطح">Rooftop bar</div>
-          <div class="vnote" data-en="Carlton Hotel" data-ar="فندق كارلتون">Carlton Hotel</div>
-          <div class="vphoto" role="img" aria-label="Photo of Carlton Roof Garden to come from the venue"><span class="mono">C</span><span class="vph" data-en="Photo from the venue" data-ar="صورة من المكان">Photo from the venue</span></div>
-        </article>
-        <article class="venue">
-          <h3 data-en="Odeon Palace Bar" data-ar="أوديون بالاس">Odeon Palace Bar</h3>
-          <div class="vtype" data-en="Rooftop bar" data-ar="بار على السطح">Rooftop bar</div>
-          <div class="vnote" data-en="Odeon Palace Hotel, open 24 hours" data-ar="فندق أوديون بالاس، مفتوح ٢٤ ساعة">Odeon Palace Hotel, open 24 hours</div>
-          <div class="vphoto" role="img" aria-label="Photo of Odeon Palace Bar to come from the venue"><span class="mono">O</span><span class="vph" data-en="Photo from the venue" data-ar="صورة من المكان">Photo from the venue</span></div>
-        </article>
-      </div>
-    </div>
-    <div class="area">
-      <div class="gal-head"><span class="eyebrow" data-en="Garden City" data-ar="جاردن سيتي">Garden City</span></div>
-      <div class="vgrid">
-        <article class="venue">
-          <h3 data-en="Kempinski Nile rooftop" data-ar="كيمبينسكي النيل">Kempinski Nile rooftop</h3>
-          <div class="vtype" data-en="Hotel rooftop bar" data-ar="بار على سطح فندق">Hotel rooftop bar</div>
-          <div class="vnote" data-en="11th floor, non-guests after 6 pm" data-ar="الدور الـ١١، لغير النزلاء بعد ٦ مساءً">11th floor, non-guests after 6 pm</div>
-          <div class="vphoto" role="img" aria-label="Photo of Kempinski Nile rooftop to come from the venue"><span class="mono">K</span><span class="vph" data-en="Photo from the venue" data-ar="صورة من المكان">Photo from the venue</span></div>
-        </article>
-      </div>
-    </div>
-    </div>
-  </section>
-  <section class="city" id="city-alexandria">
-    <div class="city-hero" style="background-image:url('/preview/media/areas/alexandria.jpg')">
-      <div class="city-hero-in">
-        <h2 data-en="Alexandria" data-ar="الإسكندرية">Alexandria</h2>
-        <p data-en="Sea-view tables and bars on the Mediterranean side of the city." data-ar="طاولات وبارات بفيو على البحر في الناحية البحرية من المدينة.">Sea-view tables and bars on the Mediterranean side of the city.</p>
-      </div>
-      <span class="hero-credit">Photo: Abdelrhman 1990, CC BY-SA 4.0</span>
-    </div>
-    <div class="wrap">
-    <div class="area">
-      <div class="gal-head"><span class="eyebrow" data-en="Bahary, by the citadel" data-ar="بحري، جنب القلعة">Bahary, by the citadel</span></div>
-      <div class="vgrid">
-        <article class="venue">
-          <h3 data-en="Greek Club (White &amp; Blue)" data-ar="جريك كلوب (وايت آند بلو)">Greek Club (White &amp; Blue)</h3>
-          <div class="vtype" data-en="Greek &amp; seafood restaurant" data-ar="مطعم يوناني وسي فود">Greek &amp; seafood restaurant</div>
-          <div class="vnote" data-en="Harbour view next to Qaitbey Citadel" data-ar="فيو على الميناء جنب قلعة قايتباي">Harbour view next to Qaitbey Citadel</div>
-          <div class="vphoto" role="img" aria-label="Photo of Greek Club (White &amp; Blue) to come from the venue"><span class="mono">G</span><span class="vph" data-en="Photo from the venue" data-ar="صورة من المكان">Photo from the venue</span></div>
-        </article>
-      </div>
-    </div>
-    <div class="area">
-      <div class="gal-head"><span class="eyebrow" data-en="San Stefano" data-ar="سان ستيفانو">San Stefano</span></div>
-      <div class="vgrid">
-        <article class="venue">
-          <h3 data-en="Byblos" data-ar="بيبلوس">Byblos</h3>
-          <div class="vtype" data-en="Lebanese restaurant" data-ar="مطعم لبناني">Lebanese restaurant</div>
-          <div class="vnote" data-en="Four Seasons Alexandria" data-ar="فور سيزونز الإسكندرية">Four Seasons Alexandria</div>
-          <div class="vphoto" role="img" aria-label="Photo of Byblos to come from the venue"><span class="mono">B</span><span class="vph" data-en="Photo from the venue" data-ar="صورة من المكان">Photo from the venue</span></div>
-        </article>
-        <article class="venue">
-          <h3 data-en="Kala" data-ar="كالا">Kala</h3>
-          <div class="vtype" data-en="Mediterranean restaurant" data-ar="مطعم متوسطي">Mediterranean restaurant</div>
-          <div class="vnote" data-en="Four Seasons Alexandria, third floor" data-ar="فور سيزونز الإسكندرية، الدور الثالث">Four Seasons Alexandria, third floor</div>
-          <div class="vphoto" role="img" aria-label="Photo of Kala to come from the venue"><span class="mono">K</span><span class="vph" data-en="Photo from the venue" data-ar="صورة من المكان">Photo from the venue</span></div>
-        </article>
-        <article class="venue">
-          <h3 data-en="Le Bar" data-ar="لو بار">Le Bar</h3>
-          <div class="vtype" data-en="Hotel bar" data-ar="بار في فندق">Hotel bar</div>
-          <div class="vnote" data-en="Four Seasons Alexandria, 30 seats" data-ar="فور سيزونز الإسكندرية، ٣٠ مقعد">Four Seasons Alexandria, 30 seats</div>
-          <div class="vphoto" role="img" aria-label="Photo of Le Bar to come from the venue"><span class="mono">L</span><span class="vph" data-en="Photo from the venue" data-ar="صورة من المكان">Photo from the venue</span></div>
-        </article>
-      </div>
-    </div>
-    <div class="area">
-      <div class="gal-head"><span class="eyebrow" data-en="Raml Station &amp; Fouad" data-ar="محطة الرمل وفؤاد">Raml Station &amp; Fouad</span></div>
-      <div class="vgrid">
-        <article class="venue">
-          <h3 data-en="Jeeda&#x27;s" data-ar="جيداز">Jeeda&#x27;s</h3>
-          <div class="vtype" data-en="Spanish tapas &amp; cocktails" data-ar="تاباس وكوكتيلات إسباني">Spanish tapas &amp; cocktails</div>
-          <div class="vnote" data-en="39 Horreya Avenue, behind Cinema Amir" data-ar="٣٩ شارع الحرية، ورا سينما أمير">39 Horreya Avenue, behind Cinema Amir</div>
-          <div class="vphoto" role="img" aria-label="Photo of Jeeda&#x27;s to come from the venue"><span class="mono">J</span><span class="vph" data-en="Photo from the venue" data-ar="صورة من المكان">Photo from the venue</span></div>
-        </article>
-        <article class="venue">
-          <h3 data-en="Chez Gaby" data-ar="شيه جابي">Chez Gaby</h3>
-          <div class="vtype" data-en="Italian taverna" data-ar="تراتوريا إيطالي">Italian taverna</div>
-          <div class="vnote" data-en="Off Fouad Street, open since 1979" data-ar="جنب شارع فؤاد، من ١٩٧٩">Off Fouad Street, open since 1979</div>
-          <div class="vphoto" role="img" aria-label="Photo of Chez Gaby to come from the venue"><span class="mono">C</span><span class="vph" data-en="Photo from the venue" data-ar="صورة من المكان">Photo from the venue</span></div>
-        </article>
-      </div>
-    </div>
-    </div>
-  </section>
-  <section class="city" id="city-north-coast">
-    <div class="city-hero" style="background-image:url('/preview/media/areas/north-coast.jpg')">
-      <div class="city-hero-in">
-        <h2 data-en="North Coast" data-ar="الساحل الشمالي">North Coast</h2>
-        <p data-en="Beach clubs and sea-front restaurants, open late May to early September. Book ahead in July and August." data-ar="بيتش كلبات ومطاعم على البحر، بتفتح من آخر مايو لأول سبتمبر. احجز بدري في يوليو وأغسطس.">Beach clubs and sea-front restaurants, open late May to early September. Book ahead in July and August.</p>
-      </div>
-      <span class="hero-credit">Photo: Oooways, CC BY-SA 4.0</span>
-    </div>
-    <div class="wrap">
-    <div class="area">
-      <div class="gal-head"><span class="eyebrow" data-en="Marassi" data-ar="مراسي">Marassi</span></div>
-      <div class="vgrid">
-        <article class="venue">
-          <h3 data-en="Sachi Marassi" data-ar="ساتشي مراسي">Sachi Marassi</h3>
-          <div class="vtype" data-en="Japanese-Mediterranean" data-ar="ياباني متوسطي">Japanese-Mediterranean</div>
-          <div class="vnote" data-en="On the water at Marassi Marina" data-ar="على المية في مارينا مراسي">On the water at Marassi Marina</div>
-          <div class="vphoto" role="img" aria-label="Photo of Sachi Marassi to come from the venue"><span class="mono">S</span><span class="vph" data-en="Photo from the venue" data-ar="صورة من المكان">Photo from the venue</span></div>
-        </article>
-        <article class="venue">
-          <h3 data-en="Izakaya SHL" data-ar="إيزاكايا">Izakaya SHL</h3>
-          <div class="vtype" data-en="Peruvian-Japanese" data-ar="بيروفي ياباني">Peruvian-Japanese</div>
-          <div class="vnote" data-en="Beside Vida Marina Resort" data-ar="جنب فيدا مارينا ريزورت">Beside Vida Marina Resort</div>
-          <div class="vphoto" role="img" aria-label="Photo of Izakaya SHL to come from the venue"><span class="mono">I</span><span class="vph" data-en="Photo from the venue" data-ar="صورة من المكان">Photo from the venue</span></div>
-        </article>
-        <article class="venue">
-          <h3 data-en="Maa&#x27;soom" data-ar="معصوم">Maa&#x27;soom</h3>
-          <div class="vtype" data-en="Beachside restaurant &amp; nightlife" data-ar="مطعم وليل على البحر">Beachside restaurant &amp; nightlife</div>
-          <div class="vnote" data-en="Marassi" data-ar="مراسي">Marassi</div>
-          <div class="vphoto" role="img" aria-label="Photo of Maa&#x27;soom to come from the venue"><span class="mono">M</span><span class="vph" data-en="Photo from the venue" data-ar="صورة من المكان">Photo from the venue</span></div>
-        </article>
-      </div>
-    </div>
-    <div class="area">
-      <div class="gal-head"><span class="eyebrow" data-en="Almaza Bay" data-ar="خليج الماظة">Almaza Bay</span></div>
-      <div class="vgrid">
-        <article class="venue">
-          <h3 data-en="Sachi by the Sea" data-ar="ساتشي باي ذا سي">Sachi by the Sea</h3>
-          <div class="vtype" data-en="Beach restaurant" data-ar="مطعم على البحر">Beach restaurant</div>
-          <div class="vnote" data-en="Steps from the beach, sunbeds" data-ar="خطوات من البحر، صن بيدز">Steps from the beach, sunbeds</div>
-          <div class="vphoto" role="img" aria-label="Photo of Sachi by the Sea to come from the venue"><span class="mono">S</span><span class="vph" data-en="Photo from the venue" data-ar="صورة من المكان">Photo from the venue</span></div>
-        </article>
-        <article class="venue">
-          <h3 data-en="Pier 88" data-ar="بير ٨٨">Pier 88</h3>
-          <div class="vtype" data-en="Beach restaurant &amp; bar" data-ar="مطعم وبار على البحر">Beach restaurant &amp; bar</div>
-          <div class="vnote" data-en="Almaza Bay shoreline" data-ar="على شاطئ خليج الماظة">Almaza Bay shoreline</div>
-          <div class="vphoto" role="img" aria-label="Photo of Pier 88 to come from the venue"><span class="mono">P</span><span class="vph" data-en="Photo from the venue" data-ar="صورة من المكان">Photo from the venue</span></div>
-        </article>
-        <article class="venue">
-          <h3 data-en="The Tap North" data-ar="ذا تاب نورث">The Tap North</h3>
-          <div class="vtype" data-en="Pub" data-ar="بوب">Pub</div>
-          <div class="vnote" data-en="Almaza Bay" data-ar="خليج الماظة">Almaza Bay</div>
-          <div class="vphoto" role="img" aria-label="Photo of The Tap North to come from the venue"><span class="mono">T</span><span class="vph" data-en="Photo from the venue" data-ar="صورة من المكان">Photo from the venue</span></div>
-        </article>
-      </div>
-    </div>
-    <div class="area">
-      <div class="gal-head"><span class="eyebrow" data-en="Hacienda White" data-ar="هاسيندا وايت">Hacienda White</span></div>
-      <div class="vgrid">
-        <article class="venue">
-          <h3 data-en="The Lemon Tree and Co" data-ar="ليمون تري آند كو">The Lemon Tree and Co</h3>
-          <div class="vtype" data-en="Restaurant &amp; beach club" data-ar="مطعم وبيتش كلوب">Restaurant &amp; beach club</div>
-          <div class="vnote" data-en="Hacienda White" data-ar="هاسيندا وايت">Hacienda White</div>
-          <div class="vphoto" role="img" aria-label="Photo of The Lemon Tree and Co to come from the venue"><span class="mono">T</span><span class="vph" data-en="Photo from the venue" data-ar="صورة من المكان">Photo from the venue</span></div>
-        </article>
-        <article class="venue">
-          <h3 data-en="Scalini" data-ar="سكاليني">Scalini</h3>
-          <div class="vtype" data-en="Italian restaurant" data-ar="مطعم إيطالي">Italian restaurant</div>
-          <div class="vnote" data-en="Hacienda White" data-ar="هاسيندا وايت">Hacienda White</div>
-          <div class="vphoto" role="img" aria-label="Photo of Scalini to come from the venue"><span class="mono">S</span><span class="vph" data-en="Photo from the venue" data-ar="صورة من المكان">Photo from the venue</span></div>
-        </article>
-      </div>
-    </div>
-    <div class="area">
-      <div class="gal-head"><span class="eyebrow" data-en="Hacienda Red" data-ar="هاسيندا ريد">Hacienda Red</span></div>
-      <div class="vgrid">
-        <article class="venue">
-          <h3 data-en="Lucida Coast" data-ar="لوسيدا كوست">Lucida Coast</h3>
-          <div class="vtype" data-en="Fine dining &amp; bar" data-ar="مطعم فاين دايننج وبار">Fine dining &amp; bar</div>
-          <div class="vnote" data-en="Hacienda Red, El Alamein" data-ar="هاسيندا ريد، العلمين">Hacienda Red, El Alamein</div>
-          <div class="vphoto" role="img" aria-label="Photo of Lucida Coast to come from the venue"><span class="mono">L</span><span class="vph" data-en="Photo from the venue" data-ar="صورة من المكان">Photo from the venue</span></div>
-        </article>
-      </div>
-    </div>
-    <div class="area">
-      <div class="gal-head"><span class="eyebrow" data-en="Bianchi" data-ar="بيانكي">Bianchi</span></div>
-      <div class="vgrid">
-        <article class="venue">
-          <h3 data-en="The Smokery Beach" data-ar="ذا سموكري بيتش">The Smokery Beach</h3>
-          <div class="vtype" data-en="Beach restaurant" data-ar="مطعم على البحر">Beach restaurant</div>
-          <div class="vnote" data-en="Bianchi" data-ar="بيانكي">Bianchi</div>
-          <div class="vphoto" role="img" aria-label="Photo of The Smokery Beach to come from the venue"><span class="mono">T</span><span class="vph" data-en="Photo from the venue" data-ar="صورة من المكان">Photo from the venue</span></div>
-        </article>
-      </div>
-    </div>
-    </div>
-  </section>
-  <section class="city" id="city-el-gouna">
-    <div class="city-hero" style="background-image:url('/preview/media/areas/el-gouna.jpg')">
-      <div class="city-hero-in">
-        <h2 data-en="El Gouna" data-ar="الجونة">El Gouna</h2>
-        <p data-en="Marina tables and beach clubs, open all year. Marina tables go first in high season." data-ar="طاولات المارينا والبيتش كلبات، شغالة طول السنة. طاولات المارينا بتخلص الأول في الموسم.">Marina tables and beach clubs, open all year. Marina tables go first in high season.</p>
-      </div>
-      <span class="hero-credit">Photo: Marc Ryckaert, CC BY-SA 4.0</span>
-    </div>
-    <div class="wrap">
-    <div class="area">
-      <div class="gal-head"><span class="eyebrow" data-en="Abu Tig Marina" data-ar="مارينا أبو تيج">Abu Tig Marina</span></div>
-      <div class="vgrid">
-        <article class="venue">
-          <h3 data-en="Pier 88 El Gouna" data-ar="بير ٨٨ الجونة">Pier 88 El Gouna</h3>
-          <div class="vtype" data-en="Italian &amp; seafood" data-ar="إيطالي وسي فود">Italian &amp; seafood</div>
-          <div class="vnote" data-en="On the marina promenade" data-ar="على ممشى المارينا">On the marina promenade</div>
-          <div class="vphoto" role="img" aria-label="Photo of Pier 88 El Gouna to come from the venue"><span class="mono">P</span><span class="vph" data-en="Photo from the venue" data-ar="صورة من المكان">Photo from the venue</span></div>
-        </article>
-        <article class="venue">
-          <h3 data-en="Barten" data-ar="بارتن">Barten</h3>
-          <div class="vtype" data-en="Japanese" data-ar="ياباني">Japanese</div>
-          <div class="vnote" data-en="Sushi on the promenade" data-ar="سوشي على الممشى">Sushi on the promenade</div>
-          <div class="vphoto" role="img" aria-label="Photo of Barten to come from the venue"><span class="mono">B</span><span class="vph" data-en="Photo from the venue" data-ar="صورة من المكان">Photo from the venue</span></div>
-        </article>
-        <article class="venue">
-          <h3 data-en="Sotto Sopra" data-ar="سوتو سوبرا">Sotto Sopra</h3>
-          <div class="vtype" data-en="Italian" data-ar="إيطالي">Italian</div>
-          <div class="vnote" data-en="Wood-fired pizza, marina front" data-ar="بيتزا على الحطب، على المارينا">Wood-fired pizza, marina front</div>
-          <div class="vphoto" role="img" aria-label="Photo of Sotto Sopra to come from the venue"><span class="mono">S</span><span class="vph" data-en="Photo from the venue" data-ar="صورة من المكان">Photo from the venue</span></div>
-        </article>
-        <article class="venue">
-          <h3 data-en="Maritim" data-ar="ماريتيم">Maritim</h3>
-          <div class="vtype" data-en="Seafood &amp; Mediterranean" data-ar="سي فود ومتوسطي">Seafood &amp; Mediterranean</div>
-          <div class="vnote" data-en="On the water" data-ar="على المية">On the water</div>
-          <div class="vphoto" role="img" aria-label="Photo of Maritim to come from the venue"><span class="mono">M</span><span class="vph" data-en="Photo from the venue" data-ar="صورة من المكان">Photo from the venue</span></div>
-        </article>
-        <article class="venue">
-          <h3 data-en="Mer Bey" data-ar="مر باي">Mer Bey</h3>
-          <div class="vtype" data-en="Lebanese-Mediterranean" data-ar="لبناني متوسطي">Lebanese-Mediterranean</div>
-          <div class="vnote" data-en="Mezze by the boats" data-ar="مزّة جنب المراكب">Mezze by the boats</div>
-          <div class="vphoto" role="img" aria-label="Photo of Mer Bey to come from the venue"><span class="mono">M</span><span class="vph" data-en="Photo from the venue" data-ar="صورة من المكان">Photo from the venue</span></div>
-        </article>
-        <article class="venue">
-          <h3 data-en="DuPort Pool Club" data-ar="دوبورت بول كلوب">DuPort Pool Club</h3>
-          <div class="vtype" data-en="Pool club" data-ar="بول كلوب">Pool club</div>
-          <div class="vnote" data-en="Loungers by the water, into the evening" data-ar="صن بيدز على المية لحد المسا">Loungers by the water, into the evening</div>
-          <div class="vphoto" role="img" aria-label="Photo of DuPort Pool Club to come from the venue"><span class="mono">D</span><span class="vph" data-en="Photo from the venue" data-ar="صورة من المكان">Photo from the venue</span></div>
-        </article>
-        <article class="venue">
-          <h3 data-en="Aurora" data-ar="أورورا">Aurora</h3>
-          <div class="vtype" data-en="Cocktail lounge &amp; nightclub" data-ar="لونج كوكتيل ونাইট كلوب">Cocktail lounge &amp; nightclub</div>
-          <div class="vnote" data-en="Music turns electronic late" data-ar="المزيكا بتبقى إلكترونيك بالليل">Music turns electronic late</div>
-          <div class="vphoto" role="img" aria-label="Photo of Aurora to come from the venue"><span class="mono">A</span><span class="vph" data-en="Photo from the venue" data-ar="صورة من المكان">Photo from the venue</span></div>
-        </article>
-        <article class="venue">
-          <h3 data-en="Peanuts Bar" data-ar="بينتس بار">Peanuts Bar</h3>
-          <div class="vtype" data-en="Bar" data-ar="بار">Bar</div>
-          <div class="vnote" data-en="Karaoke and live duets by the water" data-ar="كاراوكي ودويتوهات على المية">Karaoke and live duets by the water</div>
-          <div class="vphoto" role="img" aria-label="Photo of Peanuts Bar to come from the venue"><span class="mono">P</span><span class="vph" data-en="Photo from the venue" data-ar="صورة من المكان">Photo from the venue</span></div>
-        </article>
-      </div>
-    </div>
-    <div class="area">
-      <div class="gal-head"><span class="eyebrow" data-en="Downtown (Kafr El Gouna)" data-ar="الداون تاون (كفر الجونة)">Downtown (Kafr El Gouna)</span></div>
-      <div class="vgrid">
-        <article class="venue">
-          <h3 data-en="Jobo&#x27;s Sports Bar" data-ar="جوبوز سبورتس بار">Jobo&#x27;s Sports Bar</h3>
-          <div class="vtype" data-en="Sports bar &amp; restaurant" data-ar="سبورتس بار ومطعم">Sports bar &amp; restaurant</div>
-          <div class="vnote" data-en="Downtown, good for groups" data-ar="الداون تاون، مناسب للمجموعات">Downtown, good for groups</div>
-          <div class="vphoto" role="img" aria-label="Photo of Jobo&#x27;s Sports Bar to come from the venue"><span class="mono">J</span><span class="vph" data-en="Photo from the venue" data-ar="صورة من المكان">Photo from the venue</span></div>
-        </article>
-      </div>
-    </div>
-    <div class="area">
-      <div class="gal-head"><span class="eyebrow" data-en="Beach" data-ar="البحر">Beach</span></div>
-      <div class="vgrid">
-        <article class="venue">
-          <h3 data-en="Makani Beach Club" data-ar="مكاني بيتش كلوب">Makani Beach Club</h3>
-          <div class="vtype" data-en="Beach club" data-ar="بيتش كلوب">Beach club</div>
-          <div class="vnote" data-en="Kitesurfing, beach bar and restaurant" data-ar="كايت سيرفنج، بيتش بار ومطعم">Kitesurfing, beach bar and restaurant</div>
-          <div class="vphoto" role="img" aria-label="Photo of Makani Beach Club to come from the venue"><span class="mono">M</span><span class="vph" data-en="Photo from the venue" data-ar="صورة من المكان">Photo from the venue</span></div>
-        </article>
-        <article class="venue">
-          <h3 data-en="Moods" data-ar="موودز">Moods</h3>
-          <div class="vtype" data-en="Beach club" data-ar="بيتش كلوب">Beach club</div>
-          <div class="vnote" data-en="Drinks, music and sunset" data-ar="مشاريب ومزيكا وغروب">Drinks, music and sunset</div>
-          <div class="vphoto" role="img" aria-label="Photo of Moods to come from the venue"><span class="mono">M</span><span class="vph" data-en="Photo from the venue" data-ar="صورة من المكان">Photo from the venue</span></div>
-        </article>
-        <article class="venue">
-          <h3 data-en="The Smokery Beach Bar" data-ar="ذا سموكري بيتش بار">The Smokery Beach Bar</h3>
-          <div class="vtype" data-en="Beach bar &amp; restaurant" data-ar="بيتش بار ومطعم">Beach bar &amp; restaurant</div>
-          <div class="vnote" data-en="Beachside dinner and drinks" data-ar="عشا ومشاريب على البحر">Beachside dinner and drinks</div>
-          <div class="vphoto" role="img" aria-label="Photo of The Smokery Beach Bar to come from the venue"><span class="mono">T</span><span class="vph" data-en="Photo from the venue" data-ar="صورة من المكان">Photo from the venue</span></div>
-        </article>
-      </div>
-    </div>
-    </div>
-  </section>
+<div class="picker-wrap"><div class="wrap">
+  <div class="picker">
+    <div class="fld"><label for="city" data-en="City" data-ar="المدينة">City</label><select id="city"></select></div>
+    <div class="fld"><label for="area" data-en="Area" data-ar="المنطقة">Area</label><select id="area"></select></div>
+  </div>
+  <div class="citybar" id="citybar"><div class="citybar-in"><h2 id="cbar-title">Cairo</h2><p id="cbar-note"></p></div></div>
+  <div class="cbar-credit" id="cbar-credit"></div>
+  <p class="note" data-en="Every place here is a real venue, checked against current listings in December 2026. Photos appear only where they come from the venue itself: the five featured places below carry theirs, and the rest get theirs as each venue sends them." data-ar="كل مكان هنا موجود بجد، ومتأكد من قوائم حديثة في ديسمبر ٢٠٢٦. الصور بتظهر بس لما تكون من المكان نفسه: الخمس أماكن المختارة تحت صورهم موجودة، والباقي هيتضاف لما كل مكان يبعت صوره.">Every place here is a real venue, checked against current listings in December 2026.</p>
+</div></div>
 
 <div class="wrap">
+  <div class="results-head"><h3 id="rhead">Places in this area</h3><span class="count" id="rcount"></span></div>
+  <div class="vlist" id="vlist"></div>
+</div>
+
+<section class="featured"><div class="wrap">
+  <div class="gal-head"><span class="eyebrow" data-en="Featured places" data-ar="أماكن مختارة">Featured places</span></div>
+  <p class="sub" data-en="Five places worth starting with. Photos are from each venue&rsquo;s own Instagram, credited with its handle, and come down the same day a venue asks." data-ar="خمس أماكن ينفع تبدأ بيها. الصور من إنستجرام كل مكان نفسه، ومكتوب حسابها، وبتتشال في نفس اليوم لو المكان طلب كده.">Five places worth starting with. Photos are from each venue&rsquo;s own Instagram.</p>
+  <div class="fgrid">
+      <article class="fcard">
+        <div class="fphoto"><img src="/preview/media/featured/scalini.jpg" alt="Scalini" loading="lazy"></div>
+        <h3 data-en="Scalini" data-ar="سكاليني">Scalini</h3>
+        <div class="fmeta"><span data-en="Italian restaurant" data-ar="مطعم إيطالي">Italian restaurant</span> · <span data-en="Sheikh Zayed, Cairo" data-ar="الشيخ زايد, القاهرة">Sheikh Zayed, Cairo</span></div>
+        <a class="fhandle" href="https://www.instagram.com/scaliniegypt/" target="_blank" rel="noopener">@scaliniegypt</a>
+      </article>
+      <article class="fcard">
+        <div class="fphoto"><img src="/preview/media/featured/lucida.jpg" alt="Lucida" loading="lazy"></div>
+        <h3 data-en="Lucida" data-ar="لوسيدا">Lucida</h3>
+        <div class="fmeta"><span data-en="Rooftop fine dining &amp; bar" data-ar="مطعم وبار على السطح">Rooftop fine dining &amp; bar</span> · <span data-en="Sheikh Zayed, Cairo" data-ar="الشيخ زايد, القاهرة">Sheikh Zayed, Cairo</span></div>
+        <a class="fhandle" href="https://www.instagram.com/lucidaegypt/" target="_blank" rel="noopener">@lucidaegypt</a>
+      </article>
+      <article class="fcard textonly">
+        <h3 data-en="Carlo&#x27;s" data-ar="كارلوس">Carlo&#x27;s</h3>
+        <div class="fmeta"><span data-en="Restaurant &amp; lounge" data-ar="مطعم ولونج">Restaurant &amp; lounge</span> · <span data-en="Zamalek, Cairo" data-ar="الزمالك, القاهرة">Zamalek, Cairo</span></div>
+        <p class="fpending" data-en="Photos come when the venue sends them." data-ar="الصور بتوصل لما المكان يبعتها.">Photos come when the venue sends them.</p>
+      </article>
+      <article class="fcard">
+        <div class="fphoto"><img src="/preview/media/featured/white-blue.jpg" alt="Greek Club (White &amp; Blue)" loading="lazy"></div>
+        <h3 data-en="Greek Club (White &amp; Blue)" data-ar="جريك كلوب (وايت آند بلو)">Greek Club (White &amp; Blue)</h3>
+        <div class="fmeta"><span data-en="Greek &amp; seafood restaurant" data-ar="مطعم يوناني وسي فود">Greek &amp; seafood restaurant</span> · <span data-en="Bahary, by the citadel, Alexandria" data-ar="بحري، جنب القلعة, الإسكندرية">Bahary, by the citadel, Alexandria</span></div>
+        <a class="fhandle" href="https://www.instagram.com/whiteandblue.alexandria/" target="_blank" rel="noopener">@whiteandblue.alexandria</a>
+      </article>
+      <article class="fcard">
+        <div class="fphoto"><img src="/preview/media/featured/jeedas.jpg" alt="Jeeda&#x27;s" loading="lazy"></div>
+        <h3 data-en="Jeeda&#x27;s" data-ar="جيداز">Jeeda&#x27;s</h3>
+        <div class="fmeta"><span data-en="Spanish tapas &amp; cocktails" data-ar="تاباس وكوكتيلات إسباني">Spanish tapas &amp; cocktails</span> · <span data-en="Raml Station &amp; Fouad, Alexandria" data-ar="محطة الرمل وفؤاد, الإسكندرية">Raml Station &amp; Fouad, Alexandria</span></div>
+        <a class="fhandle" href="https://www.instagram.com/jeedaseg/" target="_blank" rel="noopener">@jeedaseg</a>
+      </article>
+  </div>
   <div class="credits">
     <h3 data-en="City photo credits" data-ar="مصادر صور المدن">City photo credits</h3>
     <ul>
@@ -540,38 +176,76 @@ a{color:inherit}
     <a class="cta" href="https://travel-maker-eg.github.io/venue/" data-en="Check price &amp; send inquiry" data-ar="اعرف السعر وابعت الطلب">Check price &amp; send inquiry</a>
     <a class="cta ghost" href="/preview/" data-en="Back to the preview" data-ar="رجوع للمعاينة">Back to the preview</a>
   </div>
-</div>
+</div></section>
 
 <section class="promise"><p data-en="Price and availability are confirmed before any payment. Your details go to the Travel Maker team on WhatsApp only, and every request gets its own reference." data-ar="السعر والإتاحة بيتأكدوا قبل أي دفع. بياناتك بتروح لفريق Travel Maker على واتساب بس، وكل طلب له رقم مرجعي خاص بيه.">Price and availability are confirmed before any payment.</p></section>
 
 <script>
 (function(){
   'use strict';
+  var DATA = [{"id": "cairo", "en": "Cairo", "ar": "القاهرة", "photo": "cairo", "note_en": "Lounges, rooftops and restaurants you can book across Cairo. Most take reservations, and weekends fill early.", "note_ar": "لونجات وأسطح ومطاعم ينفع تحجزها في القاهرة. معظمها بياخد حجز، والويك إند بيتملي بدري.", "areas": [{"en": "Zamalek", "ar": "الزمالك", "venues": [{"en": "Crimson", "ar": "كريمزون", "ten": "Rooftop bar & grill", "tar": "بار وجريل على السطح", "nen": "Nile view, reservations recommended at weekends", "nar": "فيو على النيل، الحجز مفضل في الويك إند"}, {"en": "Pier 88", "ar": "بير ٨٨", "ten": "Nile-side restaurant & bar", "tar": "مطعم وبار على النيل", "nen": "On a moored boat on the Nile", "nar": "على مركب راسية على النيل"}, {"en": "Carlo's", "ar": "كارلوس", "ten": "Restaurant & lounge", "tar": "مطعم ولونج", "nen": "Upper deck of Le Pacha 1901", "nar": "الدور العلوي في لو باشا ١٩٠١"}, {"en": "Aperitivo", "ar": "أبيريتيفو", "ten": "Restobar", "tar": "ريستوبار", "nen": "Long cocktail list, bar and dining room", "nar": "قائمة كوكتيلات طويلة، بار وصالة"}, {"en": "La Terrace", "ar": "لا تيراس", "ten": "Rooftop restobar", "tar": "ريستوبار على السطح", "nen": "Top floor of the President Hotel", "nar": "آخر دور في فندق بريزيدنت"}]}, {"en": "Sheikh Zayed", "ar": "الشيخ زايد", "venues": [{"en": "Scalini", "ar": "سكاليني", "ten": "Italian restaurant", "tar": "مطعم إيطالي", "nen": "Palm Hills Central", "nar": "بالم هيلز سنترال"}, {"en": "Lucida", "ar": "لوسيدا", "ten": "Rooftop fine dining & bar", "tar": "مطعم وبار على السطح", "nen": "Arkan Plaza", "nar": "أركان بلازا"}, {"en": "Sachi Park St.", "ar": "ساتشي بارك ستريت", "ten": "Rooftop restaurant & bar", "tar": "مطعم وبار على السطح", "nen": "Open-air rooftop beside the dining room", "nar": "سطح مفتوح جنب صالة المطعم"}, {"en": "Miss Li Lee's", "ar": "ميس لي ليز", "ten": "Rooftop pan-Asian", "tar": "مطعم آسيوي على السطح", "nen": "Crowne Plaza, next to Arkan Plaza", "nar": "كراون بلازا، جنب أركان بلازا"}]}, {"en": "New Cairo", "ar": "القاهرة الجديدة", "venues": [{"en": "Lemon Tree & Co", "ar": "ليمون تري آند كو", "ten": "Restaurant & lounge", "tar": "مطعم ولونج", "nen": "One Ninety", "nar": "ون ناينتي"}, {"en": "Carlo's Restaurant & Lounge", "ar": "كارلوس", "ten": "Restaurant & lounge", "tar": "مطعم ولونج", "nen": "White Waterway, North Teseen", "nar": "وايت ووتر واي، التسعين الشمالي"}, {"en": "Reif Kushiyaki", "ar": "ريف كوشيياكي", "ten": "Japanese", "tar": "ياباني", "nen": "5A by Waterway", "nar": "٥A باي ووتر واي"}, {"en": "Kazoku", "ar": "كازوكو", "ten": "Japanese", "tar": "ياباني", "nen": "Swan Lake", "nar": "سوان ليك"}, {"en": "The Smokery", "ar": "ذا سموكري", "ten": "Restaurant & bar", "tar": "مطعم وبار", "nen": "Katameya Heights, over the golf course", "nar": "كاتاميا هايتس، على الجولف"}, {"en": "Brasserie", "ar": "براسيري", "ten": "Restaurant & lounge", "tar": "مطعم ولونج", "nen": "Lake View", "nar": "ليك فيو"}, {"en": "Tao", "ar": "تاو", "ten": "Pan-Asian restaurant & bar", "tar": "مطعم وبار آسيوي", "nen": "Dusit Thani LakeView", "nar": "دوسيت ثاني ليك فيو"}]}, {"en": "Maadi", "ar": "المعادي", "venues": [{"en": "Estro", "ar": "إسترو", "ten": "Rooftop restobar", "tar": "ريستوبار على السطح", "nen": "9th floor, Royal Maadi Hotel", "nar": "الدور التاسع، رويال معادي هوتيل"}]}, {"en": "Downtown", "ar": "وسط البلد", "venues": [{"en": "Mazeej Balad", "ar": "مزاج بلد", "ten": "Rooftop restaurant & bar", "tar": "مطعم وبار على السطح", "nen": "On top of the Mazeej Balad hotel, adult-only", "nar": "فوق فندق مزاج بلد، للكبار فقط"}, {"en": "Carlton Roof Garden", "ar": "كارلتون رووف جاردن", "ten": "Rooftop bar", "tar": "بار على السطح", "nen": "Carlton Hotel", "nar": "فندق كارلتون"}, {"en": "Odeon Palace Bar", "ar": "أوديون بالاس", "ten": "Rooftop bar", "tar": "بار على السطح", "nen": "Odeon Palace Hotel, open 24 hours", "nar": "فندق أوديون بالاس، مفتوح ٢٤ ساعة"}]}, {"en": "Garden City", "ar": "جاردن سيتي", "venues": [{"en": "Kempinski Nile rooftop", "ar": "كيمبينسكي النيل", "ten": "Hotel rooftop bar", "tar": "بار على سطح فندق", "nen": "11th floor, non-guests after 6 pm", "nar": "الدور الـ١١، لغير النزلاء بعد ٦ مساءً"}]}]}, {"id": "alexandria", "en": "Alexandria", "ar": "الإسكندرية", "photo": "alexandria", "note_en": "Sea-view tables and bars on the Mediterranean side of the city.", "note_ar": "طاولات وبارات بفيو على البحر في الناحية البحرية من المدينة.", "areas": [{"en": "Bahary, by the citadel", "ar": "بحري، جنب القلعة", "venues": [{"en": "Greek Club (White & Blue)", "ar": "جريك كلوب (وايت آند بلو)", "ten": "Greek & seafood restaurant", "tar": "مطعم يوناني وسي فود", "nen": "Harbour view next to Qaitbey Citadel", "nar": "فيو على الميناء جنب قلعة قايتباي"}]}, {"en": "San Stefano", "ar": "سان ستيفانو", "venues": [{"en": "Byblos", "ar": "بيبلوس", "ten": "Lebanese restaurant", "tar": "مطعم لبناني", "nen": "Four Seasons Alexandria", "nar": "فور سيزونز الإسكندرية"}, {"en": "Kala", "ar": "كالا", "ten": "Mediterranean restaurant", "tar": "مطعم متوسطي", "nen": "Four Seasons Alexandria, third floor", "nar": "فور سيزونز الإسكندرية، الدور الثالث"}, {"en": "Le Bar", "ar": "لو بار", "ten": "Hotel bar", "tar": "بار في فندق", "nen": "Four Seasons Alexandria, 30 seats", "nar": "فور سيزونز الإسكندرية، ٣٠ مقعد"}]}, {"en": "Raml Station & Fouad", "ar": "محطة الرمل وفؤاد", "venues": [{"en": "Jeeda's", "ar": "جيداز", "ten": "Spanish tapas & cocktails", "tar": "تاباس وكوكتيلات إسباني", "nen": "39 Horreya Avenue, behind Cinema Amir", "nar": "٣٩ شارع الحرية، ورا سينما أمير"}, {"en": "Chez Gaby", "ar": "شيه جابي", "ten": "Italian taverna", "tar": "تراتوريا إيطالي", "nen": "Off Fouad Street, open since 1979", "nar": "جنب شارع فؤاد، من ١٩٧٩"}]}]}, {"id": "north-coast", "en": "North Coast", "ar": "الساحل الشمالي", "photo": "north-coast", "note_en": "Beach clubs and sea-front restaurants, open late May to early September. Book ahead in July and August.", "note_ar": "بيتش كلبات ومطاعم على البحر، بتفتح من آخر مايو لأول سبتمبر. احجز بدري في يوليو وأغسطس.", "areas": [{"en": "Marassi", "ar": "مراسي", "venues": [{"en": "Sachi Marassi", "ar": "ساتشي مراسي", "ten": "Japanese-Mediterranean", "tar": "ياباني متوسطي", "nen": "On the water at Marassi Marina", "nar": "على المية في مارينا مراسي"}, {"en": "Izakaya SHL", "ar": "إيزاكايا", "ten": "Peruvian-Japanese", "tar": "بيروفي ياباني", "nen": "Beside Vida Marina Resort", "nar": "جنب فيدا مارينا ريزورت"}, {"en": "Maa'soom", "ar": "معصوم", "ten": "Beachside restaurant & nightlife", "tar": "مطعم وليل على البحر", "nen": "Marassi", "nar": "مراسي"}]}, {"en": "Almaza Bay", "ar": "خليج الماظة", "venues": [{"en": "Sachi by the Sea", "ar": "ساتشي باي ذا سي", "ten": "Beach restaurant", "tar": "مطعم على البحر", "nen": "Steps from the beach, sunbeds", "nar": "خطوات من البحر، صن بيدز"}, {"en": "Pier 88", "ar": "بير ٨٨", "ten": "Beach restaurant & bar", "tar": "مطعم وبار على البحر", "nen": "Almaza Bay shoreline", "nar": "على شاطئ خليج الماظة"}, {"en": "The Tap North", "ar": "ذا تاب نورث", "ten": "Pub", "tar": "بوب", "nen": "Almaza Bay", "nar": "خليج الماظة"}]}, {"en": "Hacienda White", "ar": "هاسيندا وايت", "venues": [{"en": "The Lemon Tree and Co", "ar": "ليمون تري آند كو", "ten": "Restaurant & beach club", "tar": "مطعم وبيتش كلوب", "nen": "Hacienda White", "nar": "هاسيندا وايت"}, {"en": "Scalini", "ar": "سكاليني", "ten": "Italian restaurant", "tar": "مطعم إيطالي", "nen": "Hacienda White", "nar": "هاسيندا وايت"}]}, {"en": "Hacienda Red", "ar": "هاسيندا ريد", "venues": [{"en": "Lucida Coast", "ar": "لوسيدا كوست", "ten": "Fine dining & bar", "tar": "مطعم فاين دايننج وبار", "nen": "Hacienda Red, El Alamein", "nar": "هاسيندا ريد، العلمين"}]}, {"en": "Bianchi", "ar": "بيانكي", "venues": [{"en": "The Smokery Beach", "ar": "ذا سموكري بيتش", "ten": "Beach restaurant", "tar": "مطعم على البحر", "nen": "Bianchi", "nar": "بيانكي"}]}]}, {"id": "el-gouna", "en": "El Gouna", "ar": "الجونة", "photo": "el-gouna", "note_en": "Marina tables and beach clubs, open all year. Marina tables go first in high season.", "note_ar": "طاولات المارينا والبيتش كلبات، شغالة طول السنة. طاولات المارينا بتخلص الأول في الموسم.", "areas": [{"en": "Abu Tig Marina", "ar": "مارينا أبو تيج", "venues": [{"en": "Pier 88 El Gouna", "ar": "بير ٨٨ الجونة", "ten": "Italian & seafood", "tar": "إيطالي وسي فود", "nen": "On the marina promenade", "nar": "على ممشى المارينا"}, {"en": "Barten", "ar": "بارتن", "ten": "Japanese", "tar": "ياباني", "nen": "Sushi on the promenade", "nar": "سوشي على الممشى"}, {"en": "Sotto Sopra", "ar": "سوتو سوبرا", "ten": "Italian", "tar": "إيطالي", "nen": "Wood-fired pizza, marina front", "nar": "بيتزا على الحطب، على المارينا"}, {"en": "Maritim", "ar": "ماريتيم", "ten": "Seafood & Mediterranean", "tar": "سي فود ومتوسطي", "nen": "On the water", "nar": "على المية"}, {"en": "Mer Bey", "ar": "مر باي", "ten": "Lebanese-Mediterranean", "tar": "لبناني متوسطي", "nen": "Mezze by the boats", "nar": "مزّة جنب المراكب"}, {"en": "DuPort Pool Club", "ar": "دوبورت بول كلوب", "ten": "Pool club", "tar": "بول كلوب", "nen": "Loungers by the water, into the evening", "nar": "صن بيدز على المية لحد المسا"}, {"en": "Aurora", "ar": "أورورا", "ten": "Cocktail lounge & nightclub", "tar": "لونج كوكتيل ونাইট كلوب", "nen": "Music turns electronic late", "nar": "المزيكا بتبقى إلكترونيك بالليل"}, {"en": "Peanuts Bar", "ar": "بينتس بار", "ten": "Bar", "tar": "بار", "nen": "Karaoke and live duets by the water", "nar": "كاراوكي ودويتوهات على المية"}]}, {"en": "Downtown (Kafr El Gouna)", "ar": "الداون تاون (كفر الجونة)", "venues": [{"en": "Jobo's Sports Bar", "ar": "جوبوز سبورتس بار", "ten": "Sports bar & restaurant", "tar": "سبورتس بار ومطعم", "nen": "Downtown, good for groups", "nar": "الداون تاون، مناسب للمجموعات"}]}, {"en": "Beach", "ar": "البحر", "venues": [{"en": "Makani Beach Club", "ar": "مكاني بيتش كلوب", "ten": "Beach club", "tar": "بيتش كلوب", "nen": "Kitesurfing, beach bar and restaurant", "nar": "كايت سيرفنج، بيتش بار ومطعم"}, {"en": "Moods", "ar": "موودز", "ten": "Beach club", "tar": "بيتش كلوب", "nen": "Drinks, music and sunset", "nar": "مشاريب ومزيكا وغروب"}, {"en": "The Smokery Beach Bar", "ar": "ذا سموكري بيتش بار", "ten": "Beach bar & restaurant", "tar": "بيتش بار ومطعم", "nen": "Beachside dinner and drinks", "nar": "عشا ومشاريب على البحر"}]}]}];
+  var CREDITS = {"cairo": {"author": "Vyacheslav Argenberg", "license": "CC BY 4.0"}, "alexandria": {"author": "Abdelrhman 1990", "license": "CC BY-SA 4.0"}, "north-coast": {"author": "Oooways", "license": "CC BY-SA 4.0"}, "el-gouna": {"author": "Marc Ryckaert", "license": "CC BY-SA 4.0"}};
   var KEY='tm-lang';
   function qs(n){ try{ return new URLSearchParams(location.search).get(n); }catch(e){ return null; } }
   function stored(){ try{ return localStorage.getItem(KEY); }catch(e){ return null; } }
   var lang=(qs('lang')||stored()||'en').toLowerCase();
   if(lang!=='ar'&&lang!=='en') lang='en';
-  function apply(){
+  var T={en:{city:'City',area:'Area',places:'Places in this area',one:'place',many:'places',empty:'No places listed in this area yet.'},
+          ar:{city:'المدينة',area:'المنطقة',places:'أماكن في المنطقة دي',one:'مكان',many:'أماكن',empty:'مفيش أماكن متسجلة في المنطقة دي لسه.'}};
+  var elCity=document.getElementById('city'), elArea=document.getElementById('area'),
+      elList=document.getElementById('vlist'), elHead=document.getElementById('rhead'), elCount=document.getElementById('rcount'),
+      elBar=document.getElementById('citybar'), elTitle=document.getElementById('cbar-title'),
+      elNote=document.getElementById('cbar-note'), elCredit=document.getElementById('cbar-credit');
+
+  function city(){ return DATA.filter(function(c){ return c.id===elCity.value; })[0]; }
+  function area(){ var c=city(); return c.areas.filter(function(a){ return a.en===elArea.value; })[0]; }
+
+  function fillCities(){
+    elCity.innerHTML = DATA.map(function(c){ return '<option value="'+c.id+'">'+c[lang]+'</option>'; }).join('');
+  }
+  function fillAreas(){
+    var c=city(); if(!c) return;
+    var keep=elArea.value;
+    elArea.innerHTML = c.areas.map(function(a){ return '<option value="'+a.en.replace(/"/g,'&quot;')+'">'+a[lang]+'</option>'; }).join('');
+    if(c.areas.some(function(a){ return a.en===keep; })) elArea.value=keep;
+  }
+  function paintCity(){
+    var c=city(); if(!c) return;
+    elBar.style.backgroundImage="url('/preview/media/areas/"+c.photo+".jpg')";
+    elTitle.textContent=c[lang];
+    elNote.textContent = (lang==='ar'? c.note_ar : c.note_en);
+    var cr=CREDITS[c.photo]||{};
+    elCredit.textContent = 'Photo: '+(cr.author||'')+', '+(cr.license||'');
+  }
+  function paintList(){
+    var a=area(); var t=T[lang];
+    elHead.textContent = t.places + (a ? ' · ' + a[lang] : '');
+    if(!a){ elList.innerHTML='<div class="vrow"><span class="nm">'+t.empty+'</span></div>'; elCount.textContent=''; return; }
+    elCount.textContent = a.venues.length + ' ' + (a.venues.length===1?t.one:t.many);
+    elList.innerHTML = a.venues.map(function(v){
+      return '<div class="vrow"><span class="nm">'+v[lang==='ar'?'ar':'en']+'</span>'
+        +'<span class="tp">'+v[lang==='ar'?'tar':'ten']+'</span>'
+        +'<span class="lo">'+v[lang==='ar'?'nar':'nen']+'</span></div>';
+    }).join('');
+  }
+  function applyLang(){
     document.documentElement.lang=lang;
     document.documentElement.dir=(lang==='ar')?'rtl':'ltr';
     document.querySelectorAll('[data-en]').forEach(function(el){
       var v=el.getAttribute('data-'+lang);
-      if(v!==null) el.innerHTML=v;
+      if(v!==null) el.textContent=v;
     });
     document.getElementById('lang').textContent=(lang==='ar')?'EN':'AR';
     try{ localStorage.setItem(KEY,lang); }catch(e){}
+    var cid=elCity.value, aid=elArea.value;
+    fillCities(); elCity.value=cid; fillAreas(); if(aid) elArea.value=aid;
+    paintCity(); paintList();
   }
-  document.getElementById('lang').addEventListener('click',function(){ lang=(lang==='ar')?'en':'ar'; apply(); });
-  document.querySelectorAll('#tabs .tab').forEach(function(b){
-    b.addEventListener('click',function(){
-      var id=b.getAttribute('data-city');
-      document.querySelectorAll('.city').forEach(function(s){ s.classList.toggle('on', s.id==='city-'+id); });
-      document.querySelectorAll('#tabs .tab').forEach(function(x){ x.classList.toggle('on', x===b); });
-      window.scrollTo({top:0,behavior:'smooth'});
-    });
-  });
-  apply();
+  elCity.addEventListener('change',function(){ fillAreas(); paintCity(); paintList(); });
+  elArea.addEventListener('change',function(){ paintList(); });
+  document.getElementById('lang').addEventListener('click',function(){ lang=(lang==='ar')?'en':'ar'; applyLang(); });
+
+  fillCities(); fillAreas(); paintCity(); paintList(); applyLang();
 })();
 </script>
 </body>
