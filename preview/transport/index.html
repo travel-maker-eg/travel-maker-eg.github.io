@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Transportation — Travel Maker preview</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Travel Maker transportation preview: the cars we run, by vehicle type.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:'GT America';src:url('https://travel-maker-eg.github.io/GT-America-Standard-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'GT America';src:url('https://travel-maker-eg.github.io/GT-America-Standard-Medium.woff2') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'GT America';src:url('https://travel-maker-eg.github.io/GT-America-Standard-Bold.woff2') format('woff2');font-weight:600;font-display:swap}
+:root{--navy:#091c26;--navy-2:#12262f;--ink:#1b3540;--text:#33454e;--muted:#5d6870;--soft:#6e7981;--faint:#8b979d;--orange:#f17724;--hair:#d5d8da;--hair-2:#e6e8e9;--paper:#faf7f2;
+--sans:'GT America',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--ar:'Tajawal','GT America',system-ui,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#fff;color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.75;font-weight:400;-webkit-font-smoothing:antialiased}
+[dir="rtl"] body{font-family:var(--ar)}
+h1,h2,h3{font-weight:500}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+.bar{position:sticky;top:0;z-index:40;background:var(--navy);color:#fff}
+.bar .in{display:flex;align-items:center;gap:14px;height:62px;max-width:1160px;margin:0 auto;padding:0 22px}
+.bar img{height:24px;width:auto;display:block}
+.chip{margin-inline-start:auto;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.22);padding:6px 10px;border-radius:99px}
+.langsw{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.42);color:#fff;font:inherit;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;padding:7px 12px;border-radius:999px;cursor:pointer;line-height:1}
+.langsw:hover{background:rgba(255,255,255,.26)}
+.svc-hero{position:relative;background:var(--navy) center/cover no-repeat;color:#fff;text-align:center;padding:clamp(76px,10vw,120px) 22px clamp(48px,6vw,66px)}
+.svc-hero:before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,28,38,.72) 0%,rgba(9,28,38,.56) 48%,rgba(9,28,38,.74) 100%)}
+.svc-hero>*{position:relative;z-index:2}
+.svc-hero .eyebrow{font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--orange)}
+.svc-hero h1{font-family:var(--sans);font-weight:600;letter-spacing:.24em;text-transform:uppercase;font-size:11px;margin:14px auto 0;line-height:1.9;max-width:46ch;color:#fff}
+[dir="rtl"] .svc-hero h1{letter-spacing:0;font-family:var(--ar);font-size:15px;text-transform:none;font-weight:500}
+.svc-hero p{max-width:54ch;margin:18px auto 0;font-size:15px;line-height:1.85;color:rgba(255,255,255,.82)}
+.svc-body{padding:clamp(36px,5vw,64px) 0}
+.gal-head{margin:clamp(28px,4vw,44px) 0 14px}
+.gal-head .eyebrow{display:block;font-size:11px;letter-spacing:.24em;text-transform:uppercase;font-weight:600;color:var(--navy)}
+[dir="rtl"] .gal-head .eyebrow{letter-spacing:0;font-size:13px}
+.gal-head .sub{display:block;margin-top:6px;font-size:13.5px;color:var(--soft)}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin:0 0 clamp(30px,5vw,56px)}
+.gallery img{width:100%;height:clamp(150px,17vw,210px);object-fit:cover;display:block;background:#eee}
+.promise{background:#fff;border-top:1px solid var(--hair-2);border-bottom:1px solid var(--hair-2);text-align:center;padding:clamp(38px,5vw,62px) 22px}
+.promise p{margin:0 auto;max-width:680px;font-size:15px;line-height:1.92;color:var(--muted)}
+.promise b{color:var(--navy);font-weight:500}
+.note{background:var(--paper);border:1px solid var(--hair-2);border-inline-start:3px solid var(--orange);border-radius:10px;padding:14px 16px;color:var(--muted);font-size:13.5px;line-height:1.7;margin:0 0 clamp(24px,4vw,40px)}
+.credits{font-size:11.5px;line-height:1.8;color:var(--faint);padding:0 0 clamp(30px,5vw,54px)}
+.credits h3{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--soft);margin:0 0 8px;font-weight:600}
+.credits ul{list-style:none;margin:0;padding:0}
+.credits li{margin:0 0 3px;overflow-wrap:anywhere}
+.credits a{color:var(--faint);text-decoration:underline;text-underline-offset:2px}
+.backlink{display:inline-block;margin:0 0 22px;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-decoration:none}
+.backlink:hover{color:var(--navy)}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;padding:0 0 clamp(34px,5vw,56px)}
+.cta{display:inline-block;background:var(--orange);color:#fff;text-decoration:none;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:15px 26px;border-radius:999px}
+.cta.ghost{background:transparent;color:var(--navy);border:1px solid var(--hair)}
+@media (max-width:720px){
+  .gallery{grid-template-columns:1fr 1fr}
+  .gallery img{height:38vw}
+  .svc-hero{padding:56px 20px 44px}
+  .bar .in{height:56px}
+}
+</style>
+</head>
+<body>
+
+<div class="bar"><div class="in">
+  <img src="/preview/logo.png" alt="Travel Maker">
+  <span class="chip" data-en="Preview" data-ar="نسخة تجريبية">Preview</span>
+  <button class="langsw" id="lang" type="button">AR</button>
+</div></div>
+
+<header class="svc-hero" style="background-image:url('https://travel-maker-eg.github.io/media/apt-transport-hero-b1ab975d.jpg')">
+  <div class="eyebrow" data-en="Transportation" data-ar="المواصلات">Transportation</div>
+  <h1 data-en="Reliable cars, clear price, professional driver" data-ar="عربيات موثوقة، سعر واضح، وسواق محترف">Reliable cars, clear price, professional driver</h1>
+  <p data-en="Airport transfers, city to city, or a car by the day. Booked and confirmed before you travel, with one price agreed up front." data-ar="ترانسفير من المطار، أو من مدينة لمدينة، أو عربية باليوم. محجوز ومتأكد قبل ما تسافر، وبسعر واحد متفق عليه.">Airport transfers, city to city, or a car by the day.</p>
+</header>
+
+<div class="wrap svc-body">
+
+  <p class="note" data-en="These photos show the class of car, not one specific vehicle. Your exact car and driver are confirmed with you before travel." data-ar="الصور دي بتوضّح فئة العربية، مش عربية بعينها. العربية والسواق بالظبط بيتأكدوا معاك قبل السفر.">These photos show the class of car, not one specific vehicle.</p>
+
+  <div class="gal-head">
+    <span class="eyebrow" data-en="Sedan · Mercedes-Benz E-Class" data-ar="سيدان · مرسيدس E-Class">Sedan · Mercedes-Benz E-Class</span>
+    <span class="sub" data-en="Up to 3 guests · 2 bags · airport transfers and city rides" data-ar="لحد ٣ أفراد · شنطتين · ترانسفير المطار ومشاوير المدينة">Up to 3 guests · 2 bags</span>
+  </div>
+  <div class="gallery">
+    <img src="/preview/media/cars/sedan-1.jpg" alt="Black Mercedes-Benz E-Class sedan, front three-quarter view" loading="lazy">
+    <img src="/preview/media/cars/sedan-2.jpg" alt="Mercedes-Benz E-Class dashboard and steering wheel" loading="lazy">
+    <img src="/preview/media/cars/sedan-3.jpg" alt="Mercedes-Benz E-Class front cabin with ambient lighting" loading="lazy">
+  </div>
+
+  <div class="gal-head">
+    <span class="eyebrow" data-en="SUV · Mercedes-Benz GLE" data-ar="SUV · مرسيدس GLE">SUV · Mercedes-Benz GLE</span>
+    <span class="sub" data-en="Up to 4 guests · 3 bags · extra room on long transfers" data-ar="لحد ٤ أفراد · ٣ شنط · مساحة أكبر في الترانسفير الطويل">Up to 4 guests · 3 bags</span>
+  </div>
+  <div class="gallery">
+    <img src="/preview/media/cars/suv-1.jpg" alt="Silver Mercedes-Benz GLE SUV, front three-quarter view" loading="lazy">
+    <img src="/preview/media/cars/suv-2.jpg" alt="Black Mercedes-Benz GLE SUV, front view" loading="lazy">
+    <img src="/preview/media/cars/suv-3.jpg" alt="Mercedes-Benz GLE dashboard and centre console" loading="lazy">
+  </div>
+
+  <div class="gal-head">
+    <span class="eyebrow" data-en="Van · Kia Carnival, 7 seats" data-ar="فان · كيا كارنفال، ٧ راكب">Van · Kia Carnival, 7 seats</span>
+    <span class="sub" data-en="Up to 6 guests · 4 bags · families and small groups" data-ar="لحد ٦ أفراد · ٤ شنط · عائلات ومجموعات صغيرة">Up to 6 guests · 4 bags</span>
+  </div>
+  <div class="gallery">
+    <img src="/preview/media/cars/van-1.jpg" alt="White Kia Carnival van, front three-quarter view" loading="lazy">
+    <img src="/preview/media/cars/van-2.jpg" alt="Kia Carnival dashboard and steering wheel" loading="lazy">
+    <img src="/preview/media/cars/van-3.jpg" alt="Kia Carnival front cabin and centre console" loading="lazy">
+  </div>
+
+  <div class="gal-head">
+    <span class="eyebrow" data-en="Minibus · 14 seats" data-ar="ميكروباص · ١٤ راكب">Minibus · 14 seats</span>
+    <span class="sub" data-en="Up to 13 guests · 13 bags · tour groups and big families" data-ar="لحد ١٣ فرد · ١٣ شنطة · مجموعات سياحية وعائلات كبيرة">Up to 13 guests · 13 bags</span>
+  </div>
+  <div class="gallery">
+    <img src="/preview/media/cars/minibus-1.jpg" alt="Silver Toyota Hiace minibus, front three-quarter view" loading="lazy">
+    <img src="/preview/media/cars/minibus-2.jpg" alt="Black Toyota Hiace minibus, front view" loading="lazy">
+    <img src="/preview/media/cars/minibus-3.jpg" alt="Toyota Hiace Commuter cabin and seats" loading="lazy">
+  </div>
+
+  <div class="credits">
+    <h3 data-en="Photo credits" data-ar="مصادر الصور">Photo credits</h3>
+    <ul>
+      <li>Sedan 1 — Dinkun Chen, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:MERCEDES-BENZ_E-CLASS_SEDAN_LWB_(V212)_China.jpg">Wikimedia Commons</a></li>
+      <li>Sedan 2 — GillyBerlin, CC BY 2.0, <a href="https://commons.wikimedia.org/wiki/File:Mercedes-Benz_E-Klasse_(2016)_W213.jpg">Wikimedia Commons</a></li>
+      <li>Sedan 3 — Kārlis Dambrāns, CC BY 2.0, <a href="https://commons.wikimedia.org/wiki/File:Mercedes-Benz_W213_(E-class)_interior.jpg">Wikimedia Commons</a></li>
+      <li>SUV 1 — M 93, CC BY-SA 3.0 de, <a href="https://commons.wikimedia.org/wiki/File:Mercedes-Benz_GLE_AMG_Line_(V_167,_Facelift)_%E2%80%93_f_14042024.jpg">Wikimedia Commons</a></li>
+      <li>SUV 2 — Dinkun Chen, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:MERCEDES-BENZ_GLE_350e_(W167)_China.jpg">Wikimedia Commons</a></li>
+      <li>SUV 3 — Y.Leclercq, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:Mercedes-Benz_GLE_-_Int%C3%A9rieur.jpg">Wikimedia Commons</a></li>
+      <li>Van 1 — Benespit, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:0_Kia_Carnival_(KA4).jpg">Wikimedia Commons</a></li>
+      <li>Van 2, Van 3 — Damian B Oh, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:Kia_Carnival_Prestige_KA4_PE_Taupe_(2).jpg">Wikimedia Commons</a></li>
+      <li>Minibus 1 — User3204, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:2019_Toyota_HiAce_(front).jpg">Wikimedia Commons</a></li>
+      <li>Minibus 2 — User3204, CC BY 4.0, <a href="https://commons.wikimedia.org/wiki/File:2021_Toyota_HiAce.jpg">Wikimedia Commons</a></li>
+      <li>Minibus 3 — Ethan Llamas, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:Toyota_Hiace_KDH202L_3.0_Commuter_-_interior_view.jpg">Wikimedia Commons</a></li>
+    </ul>
+  </div>
+
+  <div class="cta-row">
+    <a class="cta" href="https://travel-maker-eg.github.io/transport/" data-en="Check price &amp; send inquiry" data-ar="اعرف السعر وابعت الطلب">Check price &amp; send inquiry</a>
+    <a class="cta ghost" href="/preview/" data-en="Back to the preview" data-ar="رجوع للمعاينة">Back to the preview</a>
+  </div>
+</div>
+
+<section class="promise"><p data-en="Price and availability are confirmed before any payment. Your details go to the Travel Maker team on WhatsApp only, and every request gets its own reference." data-ar="السعر والإتاحة بيتأكدوا قبل أي دفع. بياناتك بتروح لفريق Travel Maker على واتساب بس، وكل طلب له رقم مرجعي خاص بيه.">Price and availability are confirmed before any payment.</p></section>
+
+<script>
+(function(){
+  'use strict';
+  var KEY='tm-lang';
+  function qs(n){ try{ return new URLSearchParams(location.search).get(n); }catch(e){ return null; } }
+  function stored(){ try{ return localStorage.getItem(KEY); }catch(e){ return null; } }
+  var lang=(qs('lang')||stored()||'en').toLowerCase();
+  if(lang!=='ar'&&lang!=='en') lang='en';
+  function apply(){
+    document.documentElement.lang=lang;
+    document.documentElement.dir=(lang==='ar')?'rtl':'ltr';
+    document.querySelectorAll('[data-en]').forEach(function(el){
+      var v=el.getAttribute('data-'+lang);
+      if(v!==null) el.innerHTML=v;
+    });
+    document.getElementById('lang').textContent=(lang==='ar')?'EN':'AR';
+    try{ localStorage.setItem(KEY,lang); }catch(e){}
+  }
+  document.getElementById('lang').addEventListener('click',function(){ lang=(lang==='ar')?'en':'ar'; apply(); });
+  apply();
+})();
+</script>
+</body>
+</html>
