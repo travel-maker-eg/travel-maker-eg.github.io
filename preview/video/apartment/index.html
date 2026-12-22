@@ -2172,7 +2172,7 @@ video.tm-hero{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
 <script id="tm-film-js">
 (function(){
   function paint(v,b,mode){
-    var playing=(!v.paused)&&(!v.ended)&&v.currentTime>0.05;
+    var playing=(!v.paused)&&(!v.ended);
     b.innerHTML='<span class="tm-ic-play"></span>';
     b.setAttribute('aria-label','Play the film');
     b.style.display=playing?'none':'flex';
