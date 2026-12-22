@@ -2164,6 +2164,7 @@ video.tm-hero{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
 .tm-ctl:hover{background:#f17724}
 .tm-ctl-band{left:50%;top:50%;transform:translate(-50%,-50%);width:74px;height:74px;z-index:4}
 .tm-ctl-hero{right:16px;bottom:16px;width:52px;height:52px;z-index:6;opacity:.95;box-shadow:0 8px 24px -8px rgba(0,0,0,.7)}
+.svc-hero .tm-ctl-hero{left:16px;right:auto;bottom:16px}
 .tm-ic-play{display:block;margin-left:5px;width:0;height:0;border-left:16px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent}
 .tm-ic-pause{display:block;width:15px;height:19px;border-left:6px solid #fff;border-right:6px solid #fff}
 .tm-ctl-band .tm-ic-play{margin-left:7px;border-left-width:20px;border-top-width:13px;border-bottom-width:13px}
@@ -2173,13 +2174,16 @@ video.tm-hero{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
 (function(){
   function paint(v,b,mode){
     var playing=(!v.paused)&&(!v.ended);
+    if(v.readyState>=2){ v.__tmReady=1; }
+    var stalled=(!v.__tmReady)&&(v.readyState<2)&&((Date.now()-(v.__tmT0||0))>2000);
     b.innerHTML='<span class="tm-ic-play"></span>';
     b.setAttribute('aria-label','Play the film');
-    b.style.display=playing?'none':'flex';
+    b.style.display=(playing&&!stalled)?'none':'flex';
   }
   function wire(scope,mode){
     var v=scope.querySelector('video'); var b=scope.querySelector('.tm-ctl');
     if(!v||!b) return;
+    if(!v.__tmT0){ v.__tmT0=Date.now(); }
     function p(){ paint(v,b,mode); }
     function toggle(e){ if(e){ e.preventDefault(); e.stopPropagation(); }
       if(v.paused){ var pr=v.play(); if(pr&&pr.catch) pr.catch(function(){}); } else { v.pause(); } }
@@ -2210,7 +2214,7 @@ video.tm-hero{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
     for(var i=0;i<hs.length;i++){
       var v=hs[i].querySelector('video'), b=hs[i].querySelector('.tm-ctl');
       if(!v||!b) continue;
-      if(v.error){ b.style.display='flex'; }
+      paint(v,b,'hero');
     }
   },2000);
   if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',function(){ init(); setTimeout(kick,200); });}else{setTimeout(function(){ init(); kick(); },0);}
