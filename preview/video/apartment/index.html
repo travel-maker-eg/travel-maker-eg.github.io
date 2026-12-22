@@ -850,7 +850,7 @@ body.biz-on > *:not(#bizflow):not(script){display:none!important}
 <section class="page on" data-page="home">
 
 <header class="hero">
-  <img class="hero-img" src="https://travel-maker-eg.github.io/media/hero-pyramids-a2af0bb8.jpg" alt="The pyramids and the Sphinx at Giza">
+  <video class="hero-img tm-hero" muted loop autoplay playsinline webkit-playsinline preload="auto" poster="/preview/video/media/poster.jpg?v=6" style="background-image:url('/preview/video/media/poster.jpg?v=6')"><source src="/preview/video/media/hero.mp4?v=6" type="video/mp4"></video>
   <div class="hero-scrim"></div>
 
 
@@ -860,8 +860,8 @@ body.biz-on > *:not(#bizflow):not(script){display:none!important}
   </div>
 
   <div class="hero-place" data-i18n-html="hero-places">Cairo<span>·</span>Alexandria<span>·</span>North Coast<span>·</span>El Gouna</div>
+  <button class="tm-ctl tm-ctl-hero" type="button" aria-label="Play the film"><span class="tm-ic-play"></span></button>
 </header>
-<section class="tm-film" id="tm-film"><div class="tm-film-wrap" style="background-image:url('/preview/video/media/poster-apartment.jpg?v=5')"><video muted loop autoplay playsinline webkit-playsinline preload="auto" poster="/preview/video/media/poster-apartment.jpg?v=5"><source src="/preview/video/media/apartment.mp4?v=5" type="video/mp4"></video><button class="tm-ctl tm-ctl-band" type="button" aria-label="Play the film"><span class="tm-ic-play"></span></button></div></section>
 
 <main>
   <div class="wrap">
@@ -947,6 +947,7 @@ body.biz-on > *:not(#bizflow):not(script){display:none!important}
     <h1 data-i18n="Furnished apartments, checked before every arrival">Furnished apartments, checked before every arrival</h1>
     <p data-i18n="Hand-picked places in Cairo, Alexandria, the North Coast and El Gouna, cleaned and inspected before you arrive. Send the dates and we come back with the price and availability.">Hand-picked places in Cairo, Alexandria, the North Coast and El Gouna, cleaned and inspected before you arrive. Send the dates and we come back with the price and availability.</p>
   </header>
+<section class="tm-film"><div class="tm-film-wrap" style="background-image:url('/preview/video/media/poster-apartment.jpg?v=6')"><video muted loop autoplay playsinline webkit-playsinline preload="auto" poster="/preview/video/media/poster-apartment.jpg?v=6"><source src="/preview/video/media/apartment.mp4?v=6" type="video/mp4"></video><button class="tm-ctl tm-ctl-band" type="button" aria-label="Play the film"><span class="tm-ic-play"></span></button></div></section>
 
   <section class="engine" id="engine-apartment">
     <div class="wrap">
@@ -996,6 +997,7 @@ body.biz-on > *:not(#bizflow):not(script){display:none!important}
     <h1 data-i18n="Reliable cars, clear price, professional driver">Reliable cars, clear price, professional driver</h1>
     <p data-i18n="Airport transfers, city to city, or a car by the day. Booked and confirmed before you travel, with one price agreed up front.">Airport transfers, city to city, or a car by the day. Booked and confirmed before you travel, with one price agreed up front.</p>
   </header>
+<section class="tm-film"><div class="tm-film-wrap" style="background-image:url('/preview/video/media/poster-transport.jpg?v=6')"><video muted loop autoplay playsinline webkit-playsinline preload="auto" poster="/preview/video/media/poster-transport.jpg?v=6"><source src="/preview/video/media/transport.mp4?v=6" type="video/mp4"></video><button class="tm-ctl tm-ctl-band" type="button" aria-label="Play the film"><span class="tm-ic-play"></span></button></div></section>
 
   <section class="engine" id="engine-transport">
     <div class="wrap">
@@ -1045,6 +1047,7 @@ body.biz-on > *:not(#bizflow):not(script){display:none!important}
     <h1 data-i18n="Venues for groups, birthdays and occasions">Venues for groups, birthdays and occasions</h1>
     <p data-i18n="Roofs, restaurants and beach settings arranged from first message to the day itself, with one person handling it.">Roofs, restaurants and beach settings arranged from first message to the day itself, with one person handling it.</p>
   </header>
+<section class="tm-film"><div class="tm-film-wrap" style="background-image:url('/preview/video/media/poster-venue.jpg?v=6')"><video muted loop autoplay playsinline webkit-playsinline preload="auto" poster="/preview/video/media/poster-venue.jpg?v=6"><source src="/preview/video/media/venue.mp4?v=6" type="video/mp4"></video><button class="tm-ctl tm-ctl-band" type="button" aria-label="Play the film"><span class="tm-ic-play"></span></button></div></section>
 
   <section class="engine" id="engine-venue">
     <div class="wrap">
@@ -2185,7 +2188,15 @@ video.tm-hero{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
     var bands=document.querySelectorAll('.tm-film');
     for(var i=0;i<bands.length;i++){ wire(bands[i],'band'); }
   }
-  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',init);}else{setTimeout(init,0);}
+  function kick(){
+    var vs=document.querySelectorAll('video');
+    for(var i=0;i<vs.length;i++){ var v=vs[i]; if(v.offsetParent!==null){ var pr=v.play(); if(pr&&pr.catch) pr.catch(function(){}); } }
+  }
+  window.addEventListener('hashchange',function(){ setTimeout(kick,80); });
+  document.addEventListener('click',function(e){
+    var t=e.target; while(t&&t!==document){ if(t.tagName==='A'&&(t.getAttribute('href')||'').charAt(0)==='#'){ setTimeout(kick,120); return; } t=t.parentNode; }
+  },true);
+  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',function(){ init(); setTimeout(kick,200); });}else{setTimeout(function(){ init(); kick(); },0);}
 })();
 </script>
 </body>
