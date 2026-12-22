@@ -850,7 +850,7 @@ body.biz-on > *:not(#bizflow):not(script){display:none!important}
 <section class="page on" data-page="home">
 
 <header class="hero">
-  <video class="hero-img tm-hero" muted loop autoplay playsinline webkit-playsinline preload="auto" poster="/preview/video/media/poster.jpg?v=6" style="background-image:url('/preview/video/media/poster.jpg?v=6')"><source src="/preview/video/media/hero.mp4?v=6" type="video/mp4"></video>
+  <video class="hero-img tm-hero" muted loop autoplay playsinline webkit-playsinline preload="auto" poster="/preview/video/media/poster.jpg?v=7" style="background-image:url('/preview/video/media/poster.jpg?v=7')"><source src="/preview/video/media/hero.mp4?v=7" type="video/mp4"></video>
   <div class="hero-scrim"></div>
 
 
@@ -947,7 +947,7 @@ body.biz-on > *:not(#bizflow):not(script){display:none!important}
     <h1 data-i18n="Furnished apartments, checked before every arrival">Furnished apartments, checked before every arrival</h1>
     <p data-i18n="Hand-picked places in Cairo, Alexandria, the North Coast and El Gouna, cleaned and inspected before you arrive. Send the dates and we come back with the price and availability.">Hand-picked places in Cairo, Alexandria, the North Coast and El Gouna, cleaned and inspected before you arrive. Send the dates and we come back with the price and availability.</p>
   </header>
-<section class="tm-film"><div class="tm-film-wrap" style="background-image:url('/preview/video/media/poster-apartment.jpg?v=6')"><video muted loop autoplay playsinline webkit-playsinline preload="auto" poster="/preview/video/media/poster-apartment.jpg?v=6"><source src="/preview/video/media/apartment.mp4?v=6" type="video/mp4"></video><button class="tm-ctl tm-ctl-band" type="button" aria-label="Play the film"><span class="tm-ic-play"></span></button></div></section>
+<section class="tm-film"><div class="tm-film-wrap" style="background-image:url('/preview/video/media/poster-apartment.jpg?v=7')"><video muted loop autoplay playsinline webkit-playsinline preload="auto" poster="/preview/video/media/poster-apartment.jpg?v=7"><source src="/preview/video/media/apartment.mp4?v=7" type="video/mp4"></video><button class="tm-ctl tm-ctl-band" type="button" aria-label="Play the film"><span class="tm-ic-play"></span></button></div></section>
 
   <section class="engine" id="engine-apartment">
     <div class="wrap">
@@ -997,7 +997,7 @@ body.biz-on > *:not(#bizflow):not(script){display:none!important}
     <h1 data-i18n="Reliable cars, clear price, professional driver">Reliable cars, clear price, professional driver</h1>
     <p data-i18n="Airport transfers, city to city, or a car by the day. Booked and confirmed before you travel, with one price agreed up front.">Airport transfers, city to city, or a car by the day. Booked and confirmed before you travel, with one price agreed up front.</p>
   </header>
-<section class="tm-film"><div class="tm-film-wrap" style="background-image:url('/preview/video/media/poster-transport.jpg?v=6')"><video muted loop autoplay playsinline webkit-playsinline preload="auto" poster="/preview/video/media/poster-transport.jpg?v=6"><source src="/preview/video/media/transport.mp4?v=6" type="video/mp4"></video><button class="tm-ctl tm-ctl-band" type="button" aria-label="Play the film"><span class="tm-ic-play"></span></button></div></section>
+<section class="tm-film"><div class="tm-film-wrap" style="background-image:url('/preview/video/media/poster-transport.jpg?v=7')"><video muted loop autoplay playsinline webkit-playsinline preload="auto" poster="/preview/video/media/poster-transport.jpg?v=7"><source src="/preview/video/media/transport.mp4?v=7" type="video/mp4"></video><button class="tm-ctl tm-ctl-band" type="button" aria-label="Play the film"><span class="tm-ic-play"></span></button></div></section>
 
   <section class="engine" id="engine-transport">
     <div class="wrap">
@@ -1047,7 +1047,7 @@ body.biz-on > *:not(#bizflow):not(script){display:none!important}
     <h1 data-i18n="Venues for groups, birthdays and occasions">Venues for groups, birthdays and occasions</h1>
     <p data-i18n="Roofs, restaurants and beach settings arranged from first message to the day itself, with one person handling it.">Roofs, restaurants and beach settings arranged from first message to the day itself, with one person handling it.</p>
   </header>
-<section class="tm-film"><div class="tm-film-wrap" style="background-image:url('/preview/video/media/poster-venue.jpg?v=6')"><video muted loop autoplay playsinline webkit-playsinline preload="auto" poster="/preview/video/media/poster-venue.jpg?v=6"><source src="/preview/video/media/venue.mp4?v=6" type="video/mp4"></video><button class="tm-ctl tm-ctl-band" type="button" aria-label="Play the film"><span class="tm-ic-play"></span></button></div></section>
+<section class="tm-film"><div class="tm-film-wrap" style="background-image:url('/preview/video/media/poster-venue.jpg?v=7')"><video muted loop autoplay playsinline webkit-playsinline preload="auto" poster="/preview/video/media/poster-venue.jpg?v=7"><source src="/preview/video/media/venue.mp4?v=7" type="video/mp4"></video><button class="tm-ctl tm-ctl-band" type="button" aria-label="Play the film"><span class="tm-ic-play"></span></button></div></section>
 
   <section class="engine" id="engine-venue">
     <div class="wrap">
@@ -2170,7 +2170,8 @@ video.tm-hero{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
     var playing=(!v.paused)&&(!v.ended)&&v.readyState>=2&&v.currentTime>0.05;
     b.innerHTML=playing?'<span class="tm-ic-pause"></span>':'<span class="tm-ic-play"></span>';
     b.setAttribute('aria-label',playing?'Pause the film':'Play the film');
-    if(mode!=='hero'){ b.style.display=playing?'none':'flex'; }
+    b.style.display='flex';
+    if(mode!=='hero'){ b.style.opacity=playing?'0.55':'0.95'; }
   }
   function wire(scope,mode){
     var v=scope.querySelector('video'); var b=scope.querySelector('.tm-ctl');
