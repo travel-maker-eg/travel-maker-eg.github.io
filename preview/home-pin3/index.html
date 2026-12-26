@@ -29,7 +29,7 @@ button{font-family:inherit}
 .serif{font-family:var(--serif);font-weight:500;letter-spacing:-.01em}
 
 /* ---------- window card ---------- */
-.win{max-width:var(--w);margin:20px auto 0;background:#fff;border-radius:30px;overflow:hidden;
+.win{max-width:var(--w);margin:20px auto 0;padding-bottom:34px;background:#fff;border-radius:30px;overflow:hidden;
   box-shadow:0 44px 90px -40px rgba(116,64,34,.42),0 1px 0 rgba(255,255,255,.7) inset}
 .hero{position:relative;height:clamp(390px,60vh,560px);overflow:hidden;background:#2a1a12}
 .hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 44%}
@@ -264,6 +264,7 @@ footer{max-width:var(--w);margin:70px auto 0;padding:0 22px 46px}
   .hero{height:clamp(340px,54vh,470px)}
   .hero-note{left:20px;bottom:auto;top:74px;right:20px}
   .barwrap{margin:-38px 16px 0}
+  .win{padding-bottom:22px}
   .rec{padding:22px 18px 26px}
   .win{margin:12px 12px 0;border-radius:24px}
   .sect{padding:44px 16px 0}
@@ -401,38 +402,7 @@ footer{max-width:var(--w);margin:70px auto 0;padding:0 22px 46px}
     </form>
   </div>
 
-  <section class="rec">
-    <div class="rec-head">
-      <h2>Recommended places to stay</h2>
-      <a class="seeall" href="#destinations">See all</a>
-    </div>
-    <div class="rgrid">
-      <a class="rcard js-book" href="#bookform" data-dest="Cairo" data-acc="Serviced apartment">
-        <img src="https://travel-maker-eg.github.io/media/apt-nile-hero-8700dfe3.jpg" alt="Furnished apartment on the Nile">
-        <span class="rtag">Apartment</span>
-        <span class="rgo"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
-        <span class="rname">Zamalek, Cairo<i>Nile side</i></span>
-      </a>
-      <a class="rcard js-book" href="#bookform" data-dest="North Coast" data-acc="Serviced apartment">
-        <img src="https://travel-maker-eg.github.io/preview/media/dest6/north-coast.jpg" alt="North Coast beach">
-        <span class="rtag">Beach stay</span>
-        <span class="rgo"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
-        <span class="rname">North Coast<i>Summer houses</i></span>
-      </a>
-      <a class="rcard js-book" href="#bookform" data-dest="El Gouna" data-acc="Villa">
-        <img src="https://travel-maker-eg.github.io/preview/media/dest6/el-gouna.jpg" alt="El Gouna lagoon">
-        <span class="rtag">Villa</span>
-        <span class="rgo"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
-        <span class="rname">El Gouna<i>Lagoon side</i></span>
-      </a>
-      <a class="rcard js-book" href="#bookform" data-dest="Alexandria" data-acc="Hotel">
-        <img src="https://travel-maker-eg.github.io/preview/media/areas/alexandria.jpg" alt="Alexandria seafront">
-        <span class="rtag">Sea view</span>
-        <span class="rgo"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
-        <span class="rname">Alexandria<i>Sea air</i></span>
-      </a>
-    </div>
-  </section>
+
 </div>
 
 <section class="sect" id="destinations">
