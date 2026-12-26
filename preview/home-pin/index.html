@@ -211,18 +211,20 @@ footer{background:var(--cream);border-top:1px solid var(--line);padding:42px 0 3
 #destinations{padding-bottom:0}
 #destinations .headrow{margin-bottom:0}
 
-/* ---------- journey cta + booking (form inside the block) ---------- */
+/* ---------- journey block + booking modal ---------- */
 .jr{padding:6px 0 74px}
-.jr .band{position:relative;overflow:hidden;background:var(--navy);color:#fff;border-radius:26px;padding:58px 54px 54px}
+.jr .band{position:relative;overflow:hidden;background:var(--navy);color:#fff;border-radius:26px;
+  padding:58px 54px;display:grid;grid-template-columns:1.02fr .98fr;gap:52px;align-items:center}
 .jr .band:after{content:"";position:absolute;right:-130px;top:-150px;width:420px;height:420px;border-radius:50%;
   background:radial-gradient(circle,rgba(241,119,36,.22),rgba(241,119,36,0) 68%);pointer-events:none}
 .jr .band:before{content:"";position:absolute;left:-170px;bottom:-190px;width:440px;height:440px;border-radius:50%;
   background:radial-gradient(circle,rgba(241,119,36,.10),rgba(241,119,36,0) 70%);pointer-events:none}
-.jr .top{position:relative;display:grid;grid-template-columns:1.02fr .98fr;gap:52px;align-items:center}
+.jr .top{position:relative}
 .jr .kicker{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--orange);font-weight:500}
 .jr .band h2{margin:16px 0 0;font-size:clamp(30px,3.5vw,46px);line-height:1.03;letter-spacing:-.028em}
 .jr .lede{margin:16px 0 30px;font-size:15.5px;line-height:1.65;color:rgba(255,255,255,.78);max-width:400px}
-.jr .pill-cta{background:var(--orange);color:#fff;padding:15px 26px;box-shadow:0 14px 30px rgba(241,119,36,.3)}
+.jr .pill-cta{background:var(--orange);color:#fff;padding:15px 26px;box-shadow:0 14px 30px rgba(241,119,36,.3);cursor:pointer}
+.jr .pill-cta:hover{transform:translateY(-1px)}
 .jr .grid4{position:relative;display:grid;grid-template-columns:1fr 1fr;
   border-top:1px solid rgba(255,255,255,.13);border-left:1px solid rgba(255,255,255,.13)}
 .jr .grid4 div{padding:22px 22px 24px;border-right:1px solid rgba(255,255,255,.13);border-bottom:1px solid rgba(255,255,255,.13)}
@@ -230,83 +232,99 @@ footer{background:var(--cream);border-top:1px solid var(--line);padding:42px 0 3
 .jr .grid4 b{display:block;margin:11px 0 6px;font-size:15.5px;font-weight:500;letter-spacing:-.01em}
 .jr .grid4 span{font-size:12.5px;line-height:1.5;color:rgba(255,255,255,.58)}
 
-.jr .bookform{position:relative;margin-top:48px;background:rgba(255,255,255,.045);
-  border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:40px 42px 42px;
-  box-shadow:0 30px 60px rgba(0,0,0,.18)}
-.jr .bhead{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:end;margin-bottom:36px}
-.jr .bhead h3{margin:12px 0 0;font-size:clamp(24px,2.6vw,32px);letter-spacing:-.022em;line-height:1.08}
-.jr .bhead p{margin:0;font-size:13.5px;line-height:1.7;color:rgba(255,255,255,.6);max-width:360px}
-.jr .bookgrid{display:grid;grid-template-columns:1fr 318px;gap:40px;align-items:stretch}
-.jr .grp{margin-bottom:30px}
-.jr .grp:last-child{margin-bottom:0}
-.jr .grp>h4{margin:0 0 18px;display:flex;align-items:center;gap:14px;font-size:10.5px;letter-spacing:.2em;
+/* modal */
+.bkmodal{position:fixed;inset:0;z-index:200;display:none;align-items:flex-start;justify-content:center;
+  padding:38px 20px;overflow-y:auto;overscroll-behavior:contain}
+.bkmodal.open{display:flex}
+.bkmodal .back{position:fixed;inset:0;background:rgba(5,14,20,.74);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.bkpanel{position:relative;width:100%;max-width:1040px;margin:auto;background:var(--navy);color:#fff;
+  border-radius:22px;padding:42px 46px 46px;box-shadow:0 40px 90px rgba(0,0,0,.45);
+  animation:bkin .16s ease-out}
+@keyframes bkin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.bkclose{position:absolute;right:16px;top:16px;width:38px;height:38px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:#fff;font-size:19px;line-height:1;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.bkclose:hover{background:rgba(255,255,255,.14)}
+body.bklock{overflow:hidden}
+
+.bkpanel .kicker{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--orange);font-weight:500}
+.bkpanel .bhead{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:end;margin-bottom:34px}
+.bkpanel .bhead h3{margin:12px 0 0;font-size:clamp(24px,2.6vw,32px);letter-spacing:-.022em;line-height:1.08;color:#fff}
+.bkpanel .bhead p{margin:0;font-size:13.5px;line-height:1.7;color:rgba(255,255,255,.6);max-width:360px}
+.bkpanel .bookgrid{display:grid;grid-template-columns:1fr 318px;gap:40px;align-items:stretch}
+.bkpanel .grp{margin-bottom:30px}
+.bkpanel .grp:last-child{margin-bottom:0}
+.bkpanel .grp>h4{margin:0 0 18px;display:flex;align-items:center;gap:14px;font-size:10.5px;letter-spacing:.2em;
   text-transform:uppercase;color:rgba(255,255,255,.48);font-weight:500}
-.jr .grp>h4:after{content:"";flex:1;height:1px;background:rgba(255,255,255,.13)}
-.jr .row{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px}
-.jr .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px 18px}
-.jr .f{display:block}
-.jr label{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.48);margin-bottom:8px}
-.jr input[type=text],.jr input[type=tel],.jr input[type=email],.jr input[type=date],.jr input[type=number],.jr select,.jr textarea{
+.bkpanel .grp>h4:after{content:"";flex:1;height:1px;background:rgba(255,255,255,.13)}
+.bkpanel .row{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px}
+.bkpanel .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px 18px}
+.bkpanel .f{display:block}
+.bkpanel label{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.48);margin-bottom:8px}
+.bkpanel input[type=text],.bkpanel input[type=tel],.bkpanel input[type=email],.bkpanel input[type=date],
+.bkpanel input[type=number],.bkpanel select,.bkpanel textarea{
   width:100%;font:inherit;font-size:14.5px;color:#fff;background:rgba(255,255,255,.055);
   border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:12px 14px;outline:none;
   transition:border-color .18s ease,box-shadow .18s ease,background .18s ease}
-.jr input::placeholder,.jr textarea::placeholder{color:rgba(255,255,255,.3)}
-.jr select option{background:#0e2130;color:#fff}
-.jr input[type=date]{color-scheme:dark}
-.jr input:focus,.jr select:focus,.jr textarea:focus{border-color:rgba(241,119,36,.9);
+.bkpanel input::placeholder,.bkpanel textarea::placeholder{color:rgba(255,255,255,.3)}
+.bkpanel select option{background:#0e2130;color:#fff}
+.bkpanel input[type=date]{color-scheme:dark}
+.bkpanel input:focus,.bkpanel select:focus,.bkpanel textarea:focus{border-color:rgba(241,119,36,.9);
   box-shadow:0 0 0 3px rgba(241,119,36,.18);background:rgba(255,255,255,.08)}
-.jr textarea{min-height:88px;resize:vertical}
-.jr .checks{display:flex;flex-wrap:wrap;gap:10px 18px}
-.jr .checks label{display:flex;align-items:center;gap:8px;margin:0;font-size:14px;letter-spacing:0;text-transform:none;color:rgba(255,255,255,.84)}
-.jr .checks input{-webkit-appearance:none;appearance:none;position:relative;flex:none;width:17px;height:17px;
+.bkpanel textarea{min-height:88px;resize:vertical}
+.bkpanel .checks{display:flex;flex-wrap:wrap;gap:10px 18px}
+.bkpanel .checks label{display:flex;align-items:center;gap:8px;margin:0;font-size:14px;letter-spacing:0;text-transform:none;color:rgba(255,255,255,.84)}
+.bkpanel .checks input{-webkit-appearance:none;appearance:none;position:relative;flex:none;width:17px;height:17px;
   border:1px solid rgba(255,255,255,.28);border-radius:5px;background:rgba(255,255,255,.05);cursor:pointer;
   transition:background .15s ease,border-color .15s ease}
-.jr .checks input:checked{background:var(--orange);border-color:var(--orange)}
-.jr .checks input:checked:after{content:"";position:absolute;left:5px;top:1px;width:5px;height:10px;
+.bkpanel .checks input:checked{background:var(--orange);border-color:var(--orange)}
+.bkpanel .checks input:checked:after{content:"";position:absolute;left:5px;top:1px;width:5px;height:10px;
   border:2px solid #fff;border-top:0;border-left:0;transform:rotate(40deg)}
 
-.jr .rail{background:#0e2233;border:1px solid rgba(255,255,255,.10);border-radius:18px;
+.bkpanel .rail{background:#0e2233;border:1px solid rgba(255,255,255,.10);border-radius:18px;
   padding:30px 26px 26px;display:flex;flex-direction:column;align-self:stretch}
-.jr .rail>div{display:flex;flex-direction:column;flex:1}
-.jr .rail h5{margin:0 0 16px;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--orange);font-weight:500}
-.jr .rail .sum{font-size:14.5px;line-height:1.7;color:rgba(255,255,255,.84)}
-.jr .rail .sum i{display:block;font-style:normal;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
+.bkpanel .rail>div{display:flex;flex-direction:column;flex:1}
+.bkpanel .rail h5{margin:0 0 16px;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--orange);font-weight:500}
+.bkpanel .rail .sum{font-size:14.5px;line-height:1.7;color:rgba(255,255,255,.84)}
+.bkpanel .rail .sum i{display:block;font-style:normal;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
   color:rgba(255,255,255,.4);margin-bottom:3px}
-.jr .rail .sum div{margin-bottom:16px}
-.jr .steps{margin-top:auto;padding-top:24px;border-top:1px solid rgba(255,255,255,.1)}
-.jr .steps i{display:block;font-style:normal;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;
+.bkpanel .rail .sum div{margin-bottom:16px}
+.bkpanel .steps{margin-top:auto;padding-top:24px;border-top:1px solid rgba(255,255,255,.1)}
+.bkpanel .steps i{display:block;font-style:normal;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;
   color:rgba(255,255,255,.4);margin-bottom:14px}
-.jr .steps ol{margin:0;padding:0;list-style:none;counter-reset:s}
-.jr .steps li{position:relative;counter-increment:s;padding-left:26px;margin-bottom:14px;
+.bkpanel .steps ol{margin:0;padding:0;list-style:none;counter-reset:s}
+.bkpanel .steps li{position:relative;counter-increment:s;padding-left:26px;margin-bottom:14px;
   font-size:12.5px;line-height:1.55;color:rgba(255,255,255,.62)}
-.jr .steps li:last-child{margin-bottom:0}
-.jr .rail .steps{margin-bottom:0}
-.jr .steps li:before{content:counter(s);position:absolute;left:0;top:1px;font-size:10.5px;letter-spacing:.06em;
+.bkpanel .steps li:last-child{margin-bottom:0}
+.bkpanel .steps li:before{content:counter(s);position:absolute;left:0;top:1px;font-size:10.5px;letter-spacing:.06em;
   color:var(--orange)}
-.jr .submit{margin-top:26px;width:100%;justify-content:center;background:var(--orange);color:#fff;
+.bkpanel .submit{margin-top:26px;width:100%;justify-content:center;background:var(--orange);color:#fff;
   padding:16px 20px;box-shadow:0 14px 30px rgba(241,119,36,.28)}
-.jr .submit:hover{transform:translateY(-1px)}
+.bkpanel .submit:hover{transform:translateY(-1px)}
 #bk-done{display:none}
-.jr .done h6{margin:0 0 10px;font-size:19px;font-weight:500;letter-spacing:-.01em}
-.jr .done .ref{color:var(--orange)}
-.jr .done p{font-size:13px;line-height:1.6;color:rgba(255,255,255,.72);margin:0 0 16px}
-.jr .done a.pill{width:100%;justify-content:center;margin-bottom:10px;background:#fff;color:var(--navy);padding:14px 18px}
-.jr .done a.pill.tel{width:100%;justify-content:center;background:transparent;border:1px solid rgba(255,255,255,.3);color:#fff;padding:13px 18px;font-size:13.5px}
+.bkpanel .done h6{margin:0 0 10px;font-size:19px;font-weight:500;letter-spacing:-.01em}
+.bkpanel .done .ref{color:var(--orange)}
+.bkpanel .done p{font-size:13px;line-height:1.6;color:rgba(255,255,255,.72);margin:0 0 16px}
+.bkpanel .done a.pill{width:100%;justify-content:center;margin-bottom:10px;background:#fff;color:var(--navy);padding:14px 18px}
+.bkpanel .done a.pill.tel{width:100%;justify-content:center;background:transparent;border:1px solid rgba(255,255,255,.3);color:#fff;padding:13px 18px;font-size:13.5px}
+
 @media(max-width:1080px){
-  .jr .band{padding:46px 38px}
-  .jr .top{grid-template-columns:1fr;gap:36px}
-  .jr .bookform{padding:34px 32px 36px}
-  .jr .bhead{grid-template-columns:1fr;gap:14px;align-items:start}
-  .jr .bookgrid{grid-template-columns:1fr;gap:32px}
+  .jr .band{grid-template-columns:1fr;gap:36px;padding:46px 38px}
+  .bkpanel{max-width:100%;padding:36px 30px 38px}
+  .bkpanel .bhead{grid-template-columns:1fr;gap:14px;align-items:start}
+  .bkpanel .bookgrid{grid-template-columns:1fr;gap:32px}
 }
 @media(max-width:760px){
   .jr{padding-bottom:56px}
-  .jr .band{padding:34px 22px 34px;border-radius:20px}
+  .jr .band{padding:34px 24px;border-radius:20px}
   .jr .grid4{grid-template-columns:1fr}
-  .jr .bookform{margin-top:34px;padding:26px 20px 28px;border-radius:18px}
-  .jr .row,.jr .row3{grid-template-columns:1fr}
-  .jr .grp{margin-bottom:24px}
-  .jr .rail{padding:26px 22px}
+  .bkmodal{padding:0}
+  .bkpanel{border-radius:0;min-height:100%;padding:30px 20px 34px}
+  .bkpanel .row,.bkpanel .row3{grid-template-columns:1fr}
+  .bkpanel .grp{margin-bottom:24px}
+  .bkpanel .rail{padding:26px 22px}
+  .bkclose{right:12px;top:12px}
 }
 
 </style>
@@ -320,7 +338,7 @@ footer{background:var(--cream);border-top:1px solid var(--line);padding:42px 0 3
       <a class="on" href="#top">Home</a>
       <a href="#destinations">Destinations</a>
       <a href="#services">Services</a>
-      <a href="#plan">Booking</a>
+      <a href="#bookform" class="js-book">Booking</a>
       <a href="#offer">Contact</a>
     </nav>
     <div class="nav-right">
@@ -389,24 +407,28 @@ footer{background:var(--cream);border-top:1px solid var(--line);padding:42px 0 3
 </section>
 
 
-<div class="wrap jr" id="plan">
-  <section class="band">
+<section class="wrap jr" id="plan">
+  <div class="band">
     <div class="top">
-      <div>
-        <div class="kicker">One team, one thread</div>
-        <h2>Your Journey,<br>Perfectly Planned.</h2>
-        <p class="lede">From airport arrival to departure, we arrange every detail of your Egypt experience.</p>
-        <a class="pill pill-cta" href="#bookform">Plan My Trip <span class="arrow">&#8594;</span></a>
-      </div>
-      <div class="grid4">
-        <div><em>01</em><b>Accommodation</b><span>Serviced apartments, hotels and villas, checked before every arrival</span></div>
-        <div><em>02</em><b>Transportation</b><span>Airport transfers, city to city, or a car by the day</span></div>
-        <div><em>03</em><b>Events</b><span>Rooftops, restaurants and tables for a group</span></div>
-        <div><em>04</em><b>Nightlife</b><span>Where it exists, arranged and booked for you</span></div>
-      </div>
+      <div class="kicker">One team, one thread</div>
+      <h2>Your Journey,<br>Perfectly Planned.</h2>
+      <p class="lede">From airport arrival to departure, we arrange every detail of your Egypt experience.</p>
+      <a class="pill pill-cta js-book" href="#bookform">Plan My Trip <span class="arrow">&#8594;</span></a>
     </div>
+    <div class="grid4">
+      <div><em>01</em><b>Accommodation</b><span>Serviced apartments, hotels and villas, checked before every arrival</span></div>
+      <div><em>02</em><b>Transportation</b><span>Airport transfers, city to city, or a car by the day</span></div>
+      <div><em>03</em><b>Events</b><span>Rooftops, restaurants and tables for a group</span></div>
+      <div><em>04</em><b>Nightlife</b><span>Where it exists, arranged and booked for you</span></div>
+    </div>
+  </div>
+</section>
 
-    <form class="bookform" id="bookform" novalidate>
+<div class="bkmodal" id="bkmodal" aria-hidden="true">
+  <div class="back" data-close></div>
+  <div class="bkpanel" role="dialog" aria-modal="true" aria-label="Plan Your Trip">
+    <button type="button" class="bkclose" data-close aria-label="Close">&#215;</button>
+    <form id="bookform" novalidate>
       <div class="bhead">
         <div>
           <div class="kicker">Booking</div>
@@ -518,7 +540,7 @@ footer{background:var(--cream);border-top:1px solid var(--line);padding:42px 0 3
         </aside>
       </div>
     </form>
-  </section>
+  </div>
 </div>
 
 <section id="services">
@@ -674,8 +696,32 @@ footer{background:var(--cream);border-top:1px solid var(--line);padding:42px 0 3
 </script>
 <script>
 (function(){
+  var modal=document.getElementById('bkmodal');
   var f=document.getElementById('bookform');
-  if(!f) return;
+  if(!modal||!f) return;
+  function openBook(e){
+    if(e) e.preventDefault();
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden','false');
+    document.body.classList.add('bklock');
+    var d=document.getElementById('bk-dest');
+    if(d) setTimeout(function(){try{d.focus({preventScroll:true});}catch(err){}},20);
+  }
+  function closeBook(){
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden','true');
+    document.body.classList.remove('bklock');
+  }
+  [].slice.call(document.querySelectorAll('.js-book')).forEach(function(a){
+    a.addEventListener('click',openBook);
+  });
+  [].slice.call(modal.querySelectorAll('[data-close]')).forEach(function(el){
+    el.addEventListener('click',closeBook);
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&modal.classList.contains('open')) closeBook();
+  });
+
   var g=function(id){return (document.getElementById(id).value||'').trim();};
   function trips(){return [].slice.call(f.querySelectorAll('input[name=bkt]:checked')).map(function(c){return c.value;});}
   function refresh(){
