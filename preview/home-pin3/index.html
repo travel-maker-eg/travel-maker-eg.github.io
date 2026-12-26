@@ -125,7 +125,7 @@ button{font-family:inherit}
 .kick{display:block;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:#b07a53;margin-bottom:10px}
 
 /* destinations */
-.dgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.dgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .dtile{position:relative;display:block;border-radius:20px;overflow:hidden;aspect-ratio:4/3;background:#eadfd5;
   text-decoration:none;box-shadow:0 24px 50px -34px rgba(116,64,34,.6)}
 .dtile img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.22,.61,.36,1)}
@@ -342,9 +342,6 @@ footer{max-width:var(--w);margin:70px auto 0;padding:0 22px 46px}
             <option>Alexandria</option>
             <option>North Coast</option>
             <option>El Gouna</option>
-            <option>Hurghada</option>
-            <option>Luxor</option>
-            <option>Sharm El Sheikh</option>
             <option>Not sure yet</option>
           </select>
           <span class="h">Discover the destination</span>
@@ -428,11 +425,11 @@ footer{max-width:var(--w);margin:70px auto 0;padding:0 22px 46px}
         <span class="rgo"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
         <span class="rname">El Gouna<i>Lagoon side</i></span>
       </a>
-      <a class="rcard js-book" href="#bookform" data-dest="Hurghada" data-acc="Hotel">
-        <img src="https://travel-maker-eg.github.io/preview/media/dest6/hurghada.jpg" alt="Hurghada coast">
-        <span class="rtag">Hotel</span>
+      <a class="rcard js-book" href="#bookform" data-dest="Alexandria" data-acc="Hotel">
+        <img src="https://travel-maker-eg.github.io/preview/media/areas/alexandria.jpg" alt="Alexandria seafront">
+        <span class="rtag">Sea view</span>
         <span class="rgo"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
-        <span class="rname">Hurghada<i>Red Sea</i></span>
+        <span class="rname">Alexandria<i>Sea air</i></span>
       </a>
     </div>
   </section>
@@ -442,7 +439,7 @@ footer{max-width:var(--w);margin:70px auto 0;padding:0 22px 46px}
   <div class="sect-head">
     <div>
       <span class="kick">Where to go</span>
-      <h2>Six places we know by heart</h2>
+      <h2>Four places we know by heart</h2>
       <p>Stays, cars and venues from the same team, and one thread from the first message to the day.</p>
     </div>
     <a class="pill js-book" href="#bookform">Plan your trip
@@ -450,35 +447,25 @@ footer{max-width:var(--w);margin:70px auto 0;padding:0 22px 46px}
     </a>
   </div>
   <div class="dgrid">
-    <a class="dtile" href="https://travel-maker-eg.github.io/preview/destinations/cairo.html">
+    <a class="dtile js-book" href="#bookform" data-dest="Cairo">
       <img src="https://travel-maker-eg.github.io/preview/media/dest6/cairo.jpg" alt="Cairo">
       <span class="cnt">City stays</span>
       <span class="lbl"><b>Cairo</b><i>Zamalek · New Cairo · Maadi</i></span>
     </a>
-    <a class="dtile" href="https://travel-maker-eg.github.io/preview/destinations/north-coast.html">
+    <a class="dtile js-book" href="#bookform" data-dest="Alexandria">
+      <img src="https://travel-maker-eg.github.io/preview/media/areas/alexandria.jpg" alt="Alexandria">
+      <span class="cnt">Sea air</span>
+      <span class="lbl"><b>Alexandria</b><i>Bahary · San Stefano</i></span>
+    </a>
+    <a class="dtile js-book" href="#bookform" data-dest="North Coast">
       <img src="https://travel-maker-eg.github.io/preview/media/dest6/north-coast.jpg" alt="North Coast">
       <span class="cnt">Beach stays</span>
       <span class="lbl"><b>North Coast</b><i>Summer houses by the sea</i></span>
     </a>
-    <a class="dtile" href="https://travel-maker-eg.github.io/preview/destinations/el-gouna.html">
+    <a class="dtile js-book" href="#bookform" data-dest="El Gouna">
       <img src="https://travel-maker-eg.github.io/preview/media/dest6/el-gouna.jpg" alt="El Gouna">
       <span class="cnt">Lagoons</span>
       <span class="lbl"><b>El Gouna</b><i>Lagoon side · marinas</i></span>
-    </a>
-    <a class="dtile" href="https://travel-maker-eg.github.io/preview/destinations/hurghada.html">
-      <img src="https://travel-maker-eg.github.io/preview/media/dest6/hurghada.jpg" alt="Hurghada">
-      <span class="cnt">Red Sea</span>
-      <span class="lbl"><b>Hurghada</b><i>Diving · beach · boats</i></span>
-    </a>
-    <a class="dtile" href="https://travel-maker-eg.github.io/preview/destinations/luxor.html">
-      <img src="https://travel-maker-eg.github.io/preview/media/dest6/luxor.jpg" alt="Luxor">
-      <span class="cnt">Nile history</span>
-      <span class="lbl"><b>Luxor</b><i>Temples · the west bank</i></span>
-    </a>
-    <a class="dtile" href="https://travel-maker-eg.github.io/preview/destinations/sharm.html">
-      <img src="https://travel-maker-eg.github.io/preview/media/dest6/sharm.jpg" alt="Sharm El Sheikh">
-      <span class="cnt">Reef and sun</span>
-      <span class="lbl"><b>Sharm El Sheikh</b><i>Reefs · Naama Bay</i></span>
     </a>
   </div>
 </section>
@@ -553,7 +540,7 @@ footer{max-width:var(--w);margin:70px auto 0;padding:0 22px 46px}
 
 <div class="trust">
   <div><b>3 services</b><span>Stays, transport, venues</span></div>
-  <div><b>6 destinations</b><span>Cairo to Sharm</span></div>
+  <div><b>4 destinations</b><span>Cairo to El Gouna</span></div>
   <div><b>1 reference</b><span>Per request, one thread</span></div>
   <div><b>0 surprises</b><span>Price agreed up front</span></div>
 </div>
@@ -573,7 +560,7 @@ footer{max-width:var(--w);margin:70px auto 0;padding:0 22px 46px}
     </div>
   </div>
   <div class="copy">
-    <span>© 2026 Travel Maker · Cairo · North Coast · El Gouna · Hurghada · Luxor · Sharm</span>
+    <span>© 2026 Travel Maker · Cairo · Alexandria · North Coast · El Gouna</span>
     <span>Preview page — the live site is unchanged.</span>
   </div>
 </footer>
@@ -599,9 +586,6 @@ footer{max-width:var(--w);margin:70px auto 0;padding:0 22px 46px}
                   <option>Alexandria</option>
                   <option>North Coast</option>
                   <option>El Gouna</option>
-                  <option>Hurghada</option>
-                  <option>Luxor</option>
-                  <option>Sharm El Sheikh</option>
                   <option>Not sure yet</option>
                 </select>
               </span>
