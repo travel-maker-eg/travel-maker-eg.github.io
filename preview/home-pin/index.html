@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Travel Maker — Stays, cars and venues across Egypt</title>
+<link rel="icon" href="/icons/favicon-32.png">
+<style>
+@font-face{font-family:'GT America';src:url('/GT-America-Standard-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'GT America';src:url('/GT-America-Standard-Medium.woff2') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'GT America';src:url('/GT-America-Standard-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
+:root{
+  --orange:#f17724; --navy:#091c26; --ink:#0b1b23; --cream:#f7f4ed;
+  --dark:#07131a; --dark2:#0c1e27; --line:rgba(255,255,255,.13);
+  --muted:#9db0b8; --radius:16px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--dark);color:#fff;font-family:'GT America',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+.pill{display:inline-flex;align-items:center;gap:10px;border-radius:999px;font-weight:500;font-size:14px;transition:transform .15s ease,box-shadow .15s ease}
+.pill:hover{transform:translateY(-1px)}
+.pill-orange{background:var(--orange);color:#fff;padding:13px 24px;box-shadow:0 12px 26px rgba(241,119,36,.28)}
+.pill-line{border:1px solid var(--line);color:#fff;padding:12px 22px}
+.pill-line:hover{background:rgba(255,255,255,.06)}
+.arrow{font-size:15px;line-height:1}
+svg{display:block}
+
+/* ---------- header ---------- */
+.site-head{background:#050e13;border-bottom:1px solid rgba(255,255,255,.08);position:relative;z-index:20}
+.nav{display:flex;align-items:center;justify-content:space-between;height:76px;gap:24px}
+.brand img{height:30px;width:auto}
+.menu{display:flex;gap:30px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;color:rgba(255,255,255,.72)}
+.menu a{position:relative;padding:6px 0}
+.menu a:hover{color:#fff}
+.menu a.on{color:#fff}
+.menu a.on:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1.5px;background:#fff;border-radius:2px}
+.nav-right{display:flex;align-items:center;gap:12px}
+.icon-btn{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.22);display:grid;place-items:center;color:#fff}
+.icon-btn:hover{background:rgba(255,255,255,.08)}
+
+/* ---------- hero carousel ---------- */
+.hero{position:relative;overflow:hidden;isolation:isolate}
+.hero-bg{position:absolute;inset:-8%;filter:blur(30px) brightness(.45) saturate(1.1);transform:scale(1.08);z-index:0}
+.bg-slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity .9s ease}
+.bg-slide.on{opacity:1}
+.hero:before{content:"";position:absolute;inset:0;z-index:1;background:
+  radial-gradient(120% 80% at 50% 40%,rgba(4,12,17,.18) 0%,rgba(4,12,17,.58) 55%,rgba(4,12,17,.88) 100%)}
+.hero-inner{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  min-height:calc(100vh - 76px);min-height:max(600px,calc(100vh - 76px));padding:52px 0 40px}
+.stage{position:relative;width:100%;height:470px;display:flex;align-items:center;justify-content:center;perspective:1700px}
+.card{position:absolute;width:298px;height:420px;border-radius:12px;overflow:hidden;background:#0e222c;
+  box-shadow:0 30px 60px rgba(0,0,0,.55);transition:transform .85s cubic-bezier(.22,.61,.36,1),opacity .6s ease,filter .6s ease;
+  will-change:transform;filter:brightness(.55)}
+.card img{width:100%;height:100%;object-fit:cover}
+.card:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,16,22,.44) 0%,rgba(6,16,22,.24) 30%,rgba(6,16,22,.54) 70%,rgba(6,16,22,.88) 100%)}
+.card[data-off="0"]{transform:translateX(0) scale(1);z-index:6;filter:brightness(1);box-shadow:0 34px 70px rgba(0,0,0,.6)}
+.card[data-off="-1"]{transform:translateX(-86%) scale(.84) rotateY(34deg);z-index:5;filter:brightness(.62)}
+.card[data-off="1"]{transform:translateX(86%) scale(.84) rotateY(-34deg);z-index:5;filter:brightness(.62)}
+.card[data-off="-2"]{transform:translateX(-158%) scale(.68) rotateY(46deg);z-index:4;filter:brightness(.44)}
+.card[data-off="2"]{transform:translateX(158%) scale(.68) rotateY(-46deg);z-index:4;filter:brightness(.44)}
+
+:root{--cardh:420px}
+.hero-copy{position:absolute;inset:0;z-index:8;text-align:center;pointer-events:none;padding:0 16px}
+.titleblock{position:absolute;left:50%;top:calc(50% - var(--cardh)/2 + 136px);transform:translateX(-50%);width:100%;display:flex;flex-direction:column;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.55);border-radius:999px;
+  padding:6px 14px;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.92);
+  background:rgba(6,16,22,.35);backdrop-filter:blur(3px);transition:opacity .35s ease;
+  position:absolute;left:50%;top:calc(50% - var(--cardh)/2 + 30px);transform:translateX(-50%)}
+h1{margin:0;font-size:40px;line-height:1.12;letter-spacing:.05em;text-transform:uppercase;font-weight:700;
+  text-shadow:0 8px 30px rgba(0,0,0,.55);transition:opacity .35s ease}
+h1 span{display:block;font-weight:500;letter-spacing:.12em;font-size:33px;margin-top:10px;color:rgba(255,255,255,.96)}
+.rule{width:210px;height:1px;background:rgba(255,255,255,.7);margin:20px 0 15px;transition:opacity .35s ease}
+.sub{margin:0;font-size:15px;color:rgba(255,255,255,.88);letter-spacing:.01em;transition:opacity .35s ease}
+@keyframes swapIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.swap{animation:swapIn .55s cubic-bezier(.22,.61,.36,1) both}
+
+.nav-arrow{position:absolute;top:calc(50% - 22px);z-index:9;width:46px;height:46px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.38);background:rgba(8,20,27,.25);color:#fff;display:grid;place-items:center;
+  cursor:pointer;transition:background .2s ease,transform .2s ease}
+.nav-arrow:hover{background:rgba(255,255,255,.16)}
+.nav-arrow.prev{left:26px}
+.nav-arrow.next{right:26px}
+.dots{display:flex;gap:11px;margin-top:34px;z-index:9}
+.dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.32);border:0;padding:0;cursor:pointer;transition:background .25s ease,transform .25s ease}
+.dot.on{background:#fff;transform:scale(1.15)}
+
+/* ---------- trust ---------- */
+.trustband{border-top:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.08);background:#061218}
+.trust{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;padding:30px 0}
+.trust>div{display:flex;align-items:center;gap:14px}
+.trust .ic{color:var(--orange);flex:0 0 auto}
+.trust b{display:block;font-size:15px;font-weight:700;letter-spacing:-.01em}
+.trust span.tx{display:block;font-size:13px;color:var(--muted);margin-top:3px}
+
+/* ---------- sections ---------- */
+section{padding:88px 0}
+h2{margin:0;font-size:44px;line-height:1.06;letter-spacing:-.025em;font-weight:700}
+.lead{color:var(--muted);font-size:16px;line-height:1.6;margin:16px 0 26px}
+.headrow{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:34px}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.scard{background:var(--dark2);border:1px solid rgba(255,255,255,.08);border-radius:var(--radius);overflow:hidden;transition:transform .2s ease,border-color .2s ease}
+.scard:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.18)}
+.scard img{width:100%;height:210px;object-fit:cover}
+.scard .body{padding:24px 24px 26px}
+.scard h4{margin:0 0 10px;font-size:20px;letter-spacing:-.01em}
+.scard p{margin:0 0 18px;font-size:14.5px;line-height:1.6;color:var(--muted)}
+.scard .go{font-size:14px;font-weight:500;color:var(--orange);display:inline-flex;gap:8px;align-items:center}
+
+/* ---------- offer ---------- */
+.offer{position:relative;overflow:hidden;border-radius:26px;background:
+  radial-gradient(120% 160% at 6% 0%,rgba(241,119,36,.34) 0%,rgba(241,119,36,0) 55%),
+  linear-gradient(120deg,#0b2230 0%,#123647 58%,#0a1a23 100%);
+  border:1px solid rgba(255,255,255,.10);display:grid;grid-template-columns:1.05fr .95fr;align-items:center}
+.offer .txt{padding:56px 52px}
+.kicker{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#ffc79f;font-weight:500}
+.offer h3{margin:14px 0 14px;font-size:38px;line-height:1.08;letter-spacing:-.02em}
+.offer p{margin:0 0 26px;font-size:15px;line-height:1.6;color:rgba(255,255,255,.78);max-width:420px}
+.offer .pic{position:relative;height:100%;min-height:340px}
+.offer .pic img{width:100%;height:100%;object-fit:cover}
+.offer .pic:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,28,38,.85) 0%,rgba(9,28,38,.05) 46%)}
+
+/* ---------- footer ---------- */
+footer{background:#050d12;border-top:1px solid rgba(255,255,255,.08);padding:54px 0 34px}
+.frow{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.fbrand img{height:30px;width:auto}
+.socials{display:flex;gap:10px}
+.socials a{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.2);display:grid;place-items:center;color:#fff}
+.socials a:hover{background:rgba(255,255,255,.09)}
+.fmeta{display:flex;align-items:center;gap:16px;font-size:14px;color:var(--muted)}
+.fmeta b{color:#fff;font-weight:500}
+.copy{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:34px;padding-top:22px;border-top:1px solid rgba(255,255,255,.08);font-size:12.5px;color:rgba(255,255,255,.45)}
+
+/* ---------- responsive ---------- */
+@media(max-width:1000px){
+  .trust{grid-template-columns:repeat(2,1fr);gap:20px;padding:24px 0}
+  .trust b{font-size:14px}
+  .trust span.tx{font-size:12px}
+  .offer{grid-template-columns:1fr}
+  .offer .pic{min-height:260px;order:-1}
+  .offer .pic:after{background:linear-gradient(180deg,rgba(9,28,38,.15) 0%,rgba(9,28,38,.85) 96%)}
+  .cards3{grid-template-columns:1fr 1fr}
+}
+@media(max-width:760px){
+  .wrap{padding:0 20px}
+  .menu{display:none}
+  .brand img{height:26px}
+  .hero-inner{min-height:0;padding:34px 0 44px}
+  .stage{height:430px;perspective:1200px}
+  .card{width:74vw;max-width:320px;height:400px}
+  :root{--cardh:400px}
+  .card[data-off="-1"]{transform:translateX(-74%) scale(.82) rotateY(28deg);filter:brightness(.55)}
+  .card[data-off="1"]{transform:translateX(74%) scale(.82) rotateY(-28deg);filter:brightness(.55)}
+  .card[data-off="-2"],.card[data-off="2"]{opacity:0}
+  .nav-arrow{width:38px;height:38px;top:calc(50% - 19px)}
+  .nav-arrow.prev{left:6px}
+  .nav-arrow.next{right:6px}
+  h1{font-size:29px}
+  .titleblock{top:calc(50% - var(--cardh)/2 + 116px)}
+  h1 span{font-size:22px;margin-top:8px}
+  .chip{font-size:9px;padding:5px 11px;top:calc(50% - var(--cardh)/2 + 22px)}
+  .rule{width:150px;margin:14px 0 12px}
+  .sub{font-size:13.5px;max-width:250px}
+  section{padding:56px 0}
+  h2{font-size:32px}
+  .headrow{flex-direction:column;align-items:flex-start;gap:14px}
+  .cards3{grid-template-columns:1fr}
+  .offer .txt{padding:34px 26px}
+  .offer h3{font-size:27px}
+  .frow{flex-direction:column;align-items:flex-start;gap:22px}
+  .copy{flex-direction:column;gap:8px}
+}
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap nav">
+    <a class="brand" href="#top"><img src="/preview/logo.png" alt="Travel Maker"></a>
+    <nav class="menu">
+      <a class="on" href="#top">Destinations</a>
+      <a href="https://travel-maker-eg.github.io/#apartment">Stays</a>
+      <a href="https://travel-maker-eg.github.io/#transport">Cars</a>
+      <a href="https://travel-maker-eg.github.io/#venue">Venues</a>
+    </nav>
+    <div class="nav-right">
+      <a class="icon-btn" href="https://wa.me/201044344942" target="_blank" rel="noopener" aria-label="WhatsApp">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.5a8.4 8.4 0 0 0-7.2 12.7L3.6 20.5l4.4-1.1A8.4 8.4 0 1 0 12 3.5Zm4.6 11.7c-.2.5-1.1 1-1.6 1.1-.4.1-1 .1-1.6-.1a9 9 0 0 1-4.6-4c-.4-.7-.7-1.4-.6-2 .1-.6.5-1 .8-1.2.2-.2.4-.2.6-.2h.5c.2 0 .3.1.4.4l.6 1.4c.1.2 0 .4-.1.5l-.4.5c-.1.2-.2.3 0 .6.4.7 1.4 1.6 2.1 1.9.3.1.4.1.6-.1l.6-.6c.2-.2.3-.1.5 0l1.4.7c.2.1.3.2.3.3 0 .2 0 .5-.1.8Z"/></svg>
+      </a>
+      <a class="pill pill-orange" href="https://wa.me/201044344942" target="_blank" rel="noopener">Plan your trip <span class="arrow">→</span></a>
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero-bg" id="heroBg" aria-hidden="true"></div>
+
+  <div class="hero-inner">
+    <div class="stage" id="stage" aria-roledescription="carousel" aria-label="Travel Maker destinations">
+      <div class="hero-copy" id="heroCopy">
+        <div class="chip" id="chip">Cairo, Egypt</div>
+        <div class="titleblock">
+          <h1 id="title">Cairo<span>— City stays</span></h1>
+          <div class="rule"></div>
+          <p class="sub" id="sub">Zamalek · New Cairo · Maadi</p>
+        </div>
+      </div>
+    </div>
+
+    <button class="nav-arrow prev" id="prev" aria-label="Previous destination">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+    <button class="nav-arrow next" id="next" aria-label="Next destination">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+    </button>
+
+    <div class="dots" id="dots"></div>
+  </div>
+</section>
+
+<div class="trustband">
+  <div class="wrap trust">
+    <div>
+      <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 14.5 21 4l-4.6 16-4.2-6.2L3 14.5Z"/></svg></span>
+      <div><b>3 services</b><span class="tx">Stays, transport, venues</span></div>
+    </div>
+    <div>
+      <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
+      <div><b>4 destinations</b><span class="tx">Cairo to El Gouna</span></div>
+    </div>
+    <div>
+      <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3.5 20 6v6c0 4.6-3.3 7.6-8 8.5-4.7-.9-8-3.9-8-8.5V6l8-2.5Z"/><path d="m8.6 12.2 2.3 2.3 4.5-4.6"/></svg></span>
+      <div><b>1 reference</b><span class="tx">Per request, one thread</span></div>
+    </div>
+    <div>
+      <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m12 3.8 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 10l5.9-.9L12 3.8Z"/></svg></span>
+      <div><b>0 surprises</b><span class="tx">Price agreed up front</span></div>
+    </div>
+  </div>
+</div>
+
+<section id="services">
+  <div class="wrap">
+    <div class="headrow">
+      <div>
+        <h2>Our services</h2>
+        <p class="lead" style="max-width:520px;margin-bottom:0">Three things a trip in Egypt actually needs, from one team.</p>
+      </div>
+      <a class="pill pill-line" href="https://travel-maker-eg.github.io/#home">See all <span class="arrow">→</span></a>
+    </div>
+    <div class="cards3">
+      <div class="scard">
+        <img src="https://travel-maker-eg.github.io/media/apt-nile-hero-8700dfe3.jpg" alt="Furnished apartment">
+        <div class="body">
+          <h4>Furnished apartments</h4>
+          <p>Hand-picked places, cleaned and inspected before you arrive. Clear prices, no surprises.</p>
+          <a class="go" href="https://travel-maker-eg.github.io/#apartment">Check price <span>→</span></a>
+        </div>
+      </div>
+      <div class="scard">
+        <img src="/preview/media/cars/egypt-hiace-front.jpg" alt="Car and driver">
+        <div class="body">
+          <h4>Cars and drivers</h4>
+          <p>Airport transfers, city to city, or a car by the day, with one price agreed up front.</p>
+          <a class="go" href="https://travel-maker-eg.github.io/#transport">Check price <span>→</span></a>
+        </div>
+      </div>
+      <div class="scard">
+        <img src="/preview/media/featured/scalini.jpg" alt="Venue">
+        <div class="body">
+          <h4>Venues and occasions</h4>
+          <p>Rooftops, restaurants and beach settings, arranged from the first message to the day.</p>
+          <a class="go" href="https://travel-maker-eg.github.io/#venue">Check price <span>→</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap" id="offer">
+  <div class="offer">
+    <div class="txt">
+      <div class="kicker">One team, one thread</div>
+      <h3>Every request gets<br>its own reference</h3>
+      <p>Price and availability are confirmed before any payment. Your details go to the Travel Maker team on WhatsApp only.</p>
+      <a class="pill pill-orange" href="https://wa.me/201044344942" target="_blank" rel="noopener">Talk to us on WhatsApp <span class="arrow">→</span></a>
+    </div>
+    <div class="pic"><img src="/preview/media/cars/egypt-hiace-front.jpg" alt="Travel Maker car"></div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="frow">
+      <div class="fbrand"><img src="/preview/logo.png" alt="Travel Maker"></div>
+      <div class="socials">
+        <a href="https://www.instagram.com/travel_maker132025/" target="_blank" rel="noopener" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1.1" fill="currentColor" stroke="none"/></svg></a>
+        <a href="https://www.facebook.com/profile.php?id=61573571586243" target="_blank" rel="noopener" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.3h2.5l.4-2.9h-2.9V9c0-.8.2-1.4 1.5-1.4h1.5V5c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.1H8v2.9h2.6V21h2.9Z"/></svg></a>
+        <a href="https://www.tiktok.com/@travel.maker0" target="_blank" rel="noopener" aria-label="TikTok"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16.5 3h-2.6v11.4a2.3 2.3 0 1 1-2.3-2.3c.2 0 .4 0 .6.1V9.5a4.9 4.9 0 1 0 4.3 4.9V8.6c.8.7 1.9 1.1 3 1.1V7.1c-1.7 0-3-1.3-3-3.1V3Z"/></svg></a>
+        <a href="https://wa.me/201044344942" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.5a8.4 8.4 0 0 0-7.2 12.7L3.6 20.5l4.4-1.1A8.4 8.4 0 1 0 12 3.5Zm4.6 11.7c-.2.5-1.1 1-1.6 1.1-.4.1-1 .1-1.6-.1a9 9 0 0 1-4.6-4c-.4-.7-.7-1.4-.6-2 .1-.6.5-1 .8-1.2.2-.2.4-.2.6-.2h.5c.2 0 .3.1.4.4l.6 1.4c.1.2 0 .4-.1.5l-.4.5c-.1.2-.2.3 0 .6.4.7 1.4 1.6 2.1 1.9.3.1.4.1.6-.1l.6-.6c.2-.2.3-.1.5 0l1.4.7c.2.1.3.2.3.3 0 .2 0 .5-.1.8Z"/></svg></a>
+      </div>
+      <div class="fmeta">
+        <a href="https://travel-maker-eg.github.io/#contact">Contact</a>
+        <b>+20 104 434 4942</b>
+      </div>
+    </div>
+    <div class="copy">
+      <span>© 2026 Travel Maker · Cairo · Alexandria · North Coast · El Gouna</span>
+      <span>Preview page — the live site is unchanged.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var slides=[
+    {img:'/preview/media/areas/cairo.jpg',      pos:'center 35%', chip:'Cairo, Egypt',      t1:'Cairo',       t2:'— City stays',    sub:'Zamalek · New Cairo · Maadi'},
+    {img:'/preview/media/areas/alexandria.jpg', pos:'center 55%', chip:'Alexandria, Egypt', t1:'Alexandria',  t2:'— Sea air',       sub:'Bahary · San Stefano'},
+    {img:'/preview/media/areas/north-coast.jpg',pos:'center 60%', chip:'North Coast, Egypt',t1:'North Coast', t2:'— Summer beach',  sub:'Beach stays · summer'},
+    {img:'/preview/media/areas/el-gouna.jpg',   pos:'center 45%', chip:'El Gouna, Egypt',   t1:'El Gouna',    t2:'— Lagoons',       sub:'Lagoon side · marinas'},
+    {img:'https://travel-maker-eg.github.io/media/hero-pyramids-a2af0bb8.jpg', pos:'center 45%', chip:'Egypt', t1:'Egypt', t2:'— One request', sub:'Stays, cars and venues, Cairo to El Gouna'}
+  ];
+  var stage=document.getElementById('stage'), bg=document.getElementById('heroBg'),
+      dots=document.getElementById('dots'), copy=document.getElementById('heroCopy'),
+      chip=document.getElementById('chip'), title=document.getElementById('title'),
+      sub=document.getElementById('sub');
+  var n=slides.length, cur=0, timer=null, cards=[], bgs=[];
+
+  slides.forEach(function(s,i){
+    var c=document.createElement('div');
+    c.className='card';
+    c.innerHTML='<img alt="'+s.t1+'" src="'+s.img+'" style="object-position:'+s.pos+'">';
+    stage.appendChild(c); cards.push(c);
+    var b=document.createElement('div');
+    b.className='bg-slide';
+    b.style.backgroundImage='url("'+s.img+'")';
+    bg.appendChild(b); bgs.push(b);
+    var d=document.createElement('button');
+    d.className='dot'; d.setAttribute('aria-label',s.t1);
+    d.addEventListener('click',function(){go(i);});
+    dots.appendChild(d);
+  });
+
+  function offFor(i){
+    var o=i-cur;
+    if(o>n/2) o-=n;
+    if(o<-n/2) o+=n;
+    return o;
+  }
+  function render(){
+    cards.forEach(function(c,i){
+      var o=offFor(i);
+      c.setAttribute('data-off', o);
+      c.style.opacity = Math.abs(o)>2 ? 0 : 1;
+    });
+    bgs.forEach(function(b,i){ b.classList.toggle('on', i===cur); });
+    Array.prototype.forEach.call(dots.children,function(d,i){ d.classList.toggle('on', i===cur); });
+    var s=slides[cur];
+    chip.textContent=s.chip; title.innerHTML=s.t1+'<span>'+s.t2+'</span>'; sub.textContent=s.sub;
+    [chip, title, sub].forEach(function(el){
+      el.classList.remove('swap');
+      void el.offsetWidth;
+      el.classList.add('swap');
+    });
+  }
+  function go(i){ cur=((i%n)+n)%n; render(); restart(); }
+  function next(){ go(cur+1); }
+  function prev(){ go(cur-1); }
+  function restart(){ clearInterval(timer); timer=setInterval(next, 6000); }
+
+  document.getElementById('next').addEventListener('click', next);
+  document.getElementById('prev').addEventListener('click', prev);
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight') next();
+    if(e.key==='ArrowLeft') prev();
+  });
+  var hero=document.querySelector('.hero');
+  hero.addEventListener('mouseenter',function(){ clearInterval(timer); });
+  hero.addEventListener('mouseleave', restart);
+  var tx=null;
+  hero.addEventListener('touchstart',function(e){ tx=e.touches[0].clientX; },{passive:true});
+  hero.addEventListener('touchend',function(e){
+    if(tx===null) return;
+    var dx=e.changedTouches[0].clientX-tx;
+    if(Math.abs(dx)>40){ dx<0 ? next() : prev(); }
+    tx=null;
+  },{passive:true});
+
+  render(); restart();
+})();
+</script>
+</body>
+</html>
