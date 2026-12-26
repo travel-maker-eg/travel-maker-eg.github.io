@@ -68,7 +68,8 @@ header{background:var(--cream);position:relative;z-index:20;border-bottom:1px so
   box-shadow:0 6px 16px rgba(11,27,35,.14)}
 h1{margin:0;font-size:40px;line-height:1.12;letter-spacing:.05em;text-transform:uppercase;font-weight:700;color:#fff;
   text-shadow:0 8px 26px rgba(0,0,0,.45)}
-h1 span{display:block;font-weight:500;letter-spacing:.12em;font-size:33px;margin-top:10px;color:rgba(255,255,255,.97)}
+h1 b{display:block;font-weight:700;white-space:nowrap}
+h1 span{display:block;font-weight:500;letter-spacing:.12em;font-size:.83em;margin-top:10px;color:rgba(255,255,255,.97)}
 .rule{width:210px;height:1px;background:rgba(255,255,255,.8);margin:20px 0 15px}
 .sub{margin:0;font-size:15px;color:#fff;letter-spacing:.01em;text-shadow:0 2px 12px rgba(0,0,0,.7)}
 @keyframes swapIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -352,12 +353,19 @@ footer{background:var(--cream);border-top:1px solid var(--line);padding:42px 0 3
     });
     Array.prototype.forEach.call(dots.children,function(d,i){ d.classList.toggle('on', i===cur); });
     var s=slides[cur];
-    chip.textContent=s.chip; title.innerHTML=s.t1+'<span>'+s.t2+'</span>'; sub.textContent=s.sub;
+    chip.textContent=s.chip; title.innerHTML='<b>'+s.t1+'</b><span>'+s.t2+'</span>'; sub.textContent=s.sub; fitTitle();
     [chip, title, sub].forEach(function(el){
       el.classList.remove('swap');
       void el.offsetWidth;
       el.classList.add('swap');
     });
+  }
+  function fitTitle(){
+    var w = cards[cur] ? cards[cur].offsetWidth : 298;
+    var max = w - 46, first = title.querySelector('b');
+    title.style.fontSize='';
+    var fs = parseFloat(getComputedStyle(title).fontSize), guard = 0;
+    while(first.scrollWidth > max && fs > 24 && guard++ < 40){ fs -= 1.5; title.style.fontSize = fs + 'px'; }
   }
   function go(i){ cur=((i%n)+n)%n; render(); restart(); }
   function next(){ go(cur+1); }
