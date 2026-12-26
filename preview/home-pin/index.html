@@ -327,6 +327,66 @@ body.bklock{overflow:hidden}
   .bkclose{right:12px;top:12px}
 }
 
+
+/* ---------- search bar under the hero ---------- */
+.srch{position:relative;z-index:6;margin-top:-34px}
+.srchbar{display:grid;grid-template-columns:1.02fr .92fr .92fr 1.02fr auto;align-items:center;
+  background:#fff;border:1px solid var(--line);border-radius:20px;padding:8px 8px 8px 4px;
+  box-shadow:0 20px 46px rgba(9,28,38,.09)}
+.sf{position:relative;display:flex;align-items:center;gap:12px;padding:11px 20px;
+  border-right:1px solid var(--line);min-width:0}
+.sf.sfr{border-right:none}
+.sic{color:var(--navy);opacity:.52;flex:none}
+.sbody{display:block;min-width:0;width:100%}
+.slbl{display:block;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);
+  font-weight:500;margin-bottom:5px}
+.sval{display:block;font-size:15px;font-weight:700;letter-spacing:-.01em;color:var(--ink);
+  line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+select.sel{-webkit-appearance:none;appearance:none;border:0;background:transparent;outline:none;
+  font:inherit;font-size:15px;font-weight:700;color:var(--ink);padding:0;width:100%;cursor:pointer;
+  line-height:1.25}
+select.sel::-ms-expand{display:none}
+input.dtin{position:absolute;left:0;top:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;
+  padding:0;margin:0;font-size:16px}
+.sf:focus-within .slbl{color:var(--orange)}
+.sf:focus-within .sic{opacity:.85}
+.tval{border:0;background:transparent;padding:0;margin:0;font:inherit;font-size:15px;font-weight:700;
+  color:var(--ink);cursor:pointer;text-align:left;width:100%;line-height:1.25}
+.travpop{position:absolute;left:6px;top:calc(100% + 10px);width:252px;background:#fff;
+  border:1px solid var(--line);border-radius:16px;box-shadow:0 26px 54px rgba(9,28,38,.18);
+  padding:12px 16px 14px;z-index:12}
+.travpop[hidden]{display:none}
+.tp-row{display:flex;align-items:center;justify-content:space-between;padding:9px 0;font-size:14px;
+  color:var(--ink)}
+.stepper{display:flex;align-items:center;gap:12px}
+.stepper button{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:#fff;
+  color:var(--navy);font-size:15px;line-height:1;cursor:pointer;padding:0;display:flex;
+  align-items:center;justify-content:center}
+.stepper button:hover{border-color:var(--navy)}
+.stepper button:disabled{opacity:.3;cursor:default;border-color:var(--line)}
+.stepper b{min-width:16px;text-align:center;font-size:14px;font-weight:700}
+.tp-done{width:100%;margin-top:10px;border:0;border-radius:999px;background:var(--navy);color:#fff;
+  font:inherit;font-size:13px;font-weight:500;padding:10px;cursor:pointer}
+.sgo{white-space:nowrap;margin-left:8px;padding:15px 26px}
+
+@media(max-width:1040px){
+  .srch{margin-top:-26px}
+  .srchbar{grid-template-columns:1fr 1fr;padding:6px}
+  .sf{padding:10px 14px}
+  .sf:nth-child(1),.sf:nth-child(2){border-bottom:1px solid var(--line)}
+  .sf:nth-child(2){border-right:none}
+  .sf.sfr{border-right:none;border-bottom:1px solid var(--line)}
+  .sgo{grid-column:1 / -1;justify-content:center;width:100%;margin:6px 0 0}
+  .travpop{left:0;width:min(272px,calc(100vw - 56px))}
+}
+@media(max-width:560px){
+  .srchbar{grid-template-columns:1fr}
+  .sf{border-right:none;border-bottom:1px solid var(--line);padding:11px 12px}
+  .sf:nth-child(2){border-bottom:1px solid var(--line)}
+  .sf.sfr{border-bottom:1px solid var(--line)}
+  .sval,.tval,select.sel{font-size:14.5px}
+}
+
 </style>
 </head>
 <body>
@@ -370,6 +430,73 @@ body.bklock{overflow:hidden}
     <div class="dots" id="dots"></div>
   </div>
 </div>
+
+<section class="srch" id="search">
+  <div class="wrap">
+    <div class="srchbar" id="s-bar" role="search" aria-label="Check price">
+      <div class="sf">
+        <span class="sic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
+        <span class="sbody">
+          <label class="slbl" for="s-dest">Destination</label>
+          <select class="sel" id="s-dest" aria-label="Destination">
+            <option value="Cairo" selected>Cairo</option>
+            <option value="Alexandria">Alexandria</option>
+            <option value="North Coast">North Coast</option>
+            <option value="El Gouna">El Gouna</option>
+            <option value="Not sure yet">Not sure yet</option>
+          </select>
+        </span>
+      </div>
+
+      <div class="sf">
+        <span class="sic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span>
+        <span class="sbody">
+          <label class="slbl" for="s-in">Check in</label>
+          <span class="sval" id="dv-in">Add date</span>
+        </span>
+        <input class="dtin" id="s-in" type="date" aria-label="Check in date">
+      </div>
+
+      <div class="sf">
+        <span class="sic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span>
+        <span class="sbody">
+          <label class="slbl" for="s-out">Check out</label>
+          <span class="sval" id="dv-out">Add date</span>
+        </span>
+        <input class="dtin" id="s-out" type="date" aria-label="Check out date">
+      </div>
+
+      <div class="sf sfr">
+        <span class="sic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20.5c1.4-3.7 4.2-5.6 7.5-5.6s6.1 1.9 7.5 5.6"/></svg></span>
+        <span class="sbody">
+          <span class="slbl">Travellers</span>
+          <button type="button" class="tval" id="s-trav" aria-expanded="false" aria-controls="travpop">2 adults</button>
+        </span>
+        <div class="travpop" id="travpop" hidden>
+          <div class="tp-row">
+            <span>Adults</span>
+            <span class="stepper">
+              <button type="button" data-grp="adults" data-d="-1" aria-label="Fewer adults">&#8722;</button>
+              <b id="tp-adults">2</b>
+              <button type="button" data-grp="adults" data-d="1" aria-label="More adults">+</button>
+            </span>
+          </div>
+          <div class="tp-row">
+            <span>Children</span>
+            <span class="stepper">
+              <button type="button" data-grp="kids" data-d="-1" aria-label="Fewer children">&#8722;</button>
+              <b id="tp-kids">0</b>
+              <button type="button" data-grp="kids" data-d="1" aria-label="More children">+</button>
+            </span>
+          </div>
+          <button type="button" class="tp-done" id="tp-done">Done</button>
+        </div>
+      </div>
+
+      <button type="button" class="pill pill-dark sgo" id="s-go">Check price <span class="arrow">&#8594;</span></button>
+    </div>
+  </div>
+</section>
 
 <div class="wrap">
   <div class="trust">
@@ -748,6 +875,115 @@ body.bklock{overflow:hidden}
     document.getElementById('bk-live').style.display='none';
     document.getElementById('bk-done').style.display='flex';
   });
+})();
+</script>
+<script>
+(function(){
+  var bar=document.getElementById('s-bar');
+  if(!bar) return;
+  var dest=document.getElementById('s-dest');
+  var din=document.getElementById('s-in'), dout=document.getElementById('s-out');
+  var dvIn=document.getElementById('dv-in'), dvOut=document.getElementById('dv-out');
+  var travBtn=document.getElementById('s-trav'), pop=document.getElementById('travpop');
+  var pa=document.getElementById('tp-adults'), pk=document.getElementById('tp-kids');
+  var adults=2, kids=0;
+
+  var today=new Date(); var iso=today.getFullYear()+'-'+('0'+(today.getMonth()+1)).slice(-2)+'-'+('0'+today.getDate()).slice(-2);
+  din.min=iso; dout.min=iso;
+
+  function fmt(v){
+    if(!v) return '';
+    var p=v.split('-'); if(p.length!==3) return v;
+    var d=new Date(Number(p[0]),Number(p[1])-1,Number(p[2]));
+    if(isNaN(d.getTime())) return v;
+    var m=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getMonth()];
+    return d.getDate()+' '+m;
+  }
+  function paintDates(){
+    dvIn.textContent=fmt(din.value)||'Add date';
+    dvOut.textContent=fmt(dout.value)||'Add date';
+  }
+  function syncOut(){
+    dout.min=din.value||iso;
+    if(din.value&&dout.value&&dout.value<din.value){ dout.value=''; }
+    paintDates();
+  }
+  function guardOut(){
+    if(dout.value&&din.value&&dout.value<din.value){ dout.value=''; }
+    paintDates();
+  }
+  din.addEventListener('change',syncOut); din.addEventListener('input',syncOut);
+  dout.addEventListener('change',guardOut); dout.addEventListener('input',guardOut);
+  paintDates();
+
+  function paintTrav(){
+    var t=adults+' adult'+(adults===1?'':'s');
+    if(kids>0) t+=' \u00b7 '+kids+' child'+(kids===1?'':'ren');
+    travBtn.textContent=t;
+    pa.textContent=adults; pk.textContent=kids;
+    [].slice.call(pop.querySelectorAll('button[data-grp]')).forEach(function(b){
+      var d=Number(b.getAttribute('data-d')), g=b.getAttribute('data-grp');
+      var v=(g==='adults')?adults:kids;
+      b.disabled=(d<0&&v<=0)||(g==='adults'&&d<0&&v<=1)||(d>0&&v>=20);
+    });
+  }
+  function openPop(){ pop.hidden=false; travBtn.setAttribute('aria-expanded','true'); }
+  function closePop(){ pop.hidden=true; travBtn.setAttribute('aria-expanded','false'); }
+  travBtn.addEventListener('click',function(e){ e.stopPropagation(); if(pop.hidden) openPop(); else closePop(); });
+  pop.addEventListener('click',function(e){ e.stopPropagation(); });
+  [].slice.call(pop.querySelectorAll('button[data-grp]')).forEach(function(b){
+    b.addEventListener('click',function(){
+      var d=Number(b.getAttribute('data-d'));
+      if(b.getAttribute('data-grp')==='adults'){ adults=Math.min(20,Math.max(1,adults+d)); }
+      else { kids=Math.min(20,Math.max(0,kids+d)); }
+      paintTrav();
+    });
+  });
+  document.getElementById('tp-done').addEventListener('click',function(){ closePop(); });
+  document.addEventListener('click',function(){ if(!pop.hidden) closePop(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!pop.hidden) closePop(); });
+  paintTrav();
+
+  document.getElementById('s-go').addEventListener('click',function(){
+    var m=document.getElementById('bkmodal'), f=document.getElementById('bookform');
+    if(!m||!f) return;
+    closePop();
+    var map=[['bk-dest',dest.value],['bk-arr',din.value],['bk-dep',dout.value],
+             ['bk-adults',String(adults)],['bk-kids',String(kids)]];
+    map.forEach(function(pair){
+      var el=document.getElementById(pair[0]);
+      if(!el) return;
+      if(pair[0]==='bk-dest'){
+        var ok=false;
+        for(var i=0;i<el.options.length;i++){ if(el.options[i].value===pair[1]) ok=true; }
+        if(!ok) return;
+      }
+      el.value=pair[1];
+      el.dispatchEvent(new Event('input',{bubbles:true}));
+      el.dispatchEvent(new Event('change',{bubbles:true}));
+    });
+    m.classList.add('open');
+    m.setAttribute('aria-hidden','false');
+    document.body.classList.add('bklock');
+    m.scrollTop=0;
+    var first=document.getElementById('bk-acc');
+    if(first) setTimeout(function(){ try{first.focus({preventScroll:true});}catch(err){} },20);
+  });
+
+  /* friendlier trip line in the form's rail: "18 Mar to 22 Mar" instead of ISO dates */
+  var bf=document.getElementById('bookform');
+  if(bf){
+    var paintRail=function(){
+      var s1=document.getElementById('bk-s1');
+      if(!s1) return;
+      var d=document.getElementById('bk-dest'), a=document.getElementById('bk-arr'), b=document.getElementById('bk-dep');
+      var dv=d?d.value:'', av=a?a.value:'', bv=b?b.value:'';
+      s1.textContent=dv+((av&&bv)?(' · '+fmt(av)+' to '+fmt(bv)):' · dates to pick');
+    };
+    bf.addEventListener('input',paintRail);
+    bf.addEventListener('change',paintRail);
+    paintRail();
+  }
 })();
 </script>
 </body>
