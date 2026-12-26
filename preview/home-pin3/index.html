@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Travel Maker — Egypt, arranged</title>
+<meta name="description" content="Furnished apartments, cars and drivers, venues and occasions across Egypt. One team, one thread, one price agreed before anything is paid.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#14181c; --ink2:#6b6158; --muted:#9a9089; --line:#efe8e1;
+  --peach:#fbe8d8; --peach2:#f5d8c7; --sand:#fdf7f2;
+  --accent:#f17724; --dark:#14181c;
+  --serif:'Playfair Display',Georgia,'Times New Roman',serif;
+  --sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;
+  --w:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans);color:var(--ink);
+  background:linear-gradient(176deg,#fdeee1 0%,#f9ddcc 34%,#f4d3c3 62%,#f9e6d9 100%);
+  background-attachment:fixed;-webkit-font-smoothing:antialiased;font-size:16px;line-height:1.55}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font-family:inherit}
+.wrap{width:100%;max-width:var(--w);margin:0 auto;padding:0 22px}
+.serif{font-family:var(--serif);font-weight:500;letter-spacing:-.01em}
+
+/* ---------- window card ---------- */
+.win{max-width:var(--w);margin:20px auto 0;background:#fff;border-radius:30px;overflow:hidden;
+  box-shadow:0 44px 90px -40px rgba(116,64,34,.42),0 1px 0 rgba(255,255,255,.7) inset}
+.hero{position:relative;height:clamp(390px,60vh,560px);overflow:hidden;background:#2a1a12}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 44%}
+.hero .tint{position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(26,12,6,.46) 0%,rgba(26,12,6,.06) 32%,rgba(26,12,6,.12) 60%,rgba(26,12,6,.5) 100%),
+             radial-gradient(115% 78% at 76% 4%,rgba(255,168,108,.42) 0%,rgba(255,150,90,0) 62%)}
+
+/* ---------- nav ---------- */
+.nav{position:absolute;top:0;left:0;right:0;z-index:6;display:flex;align-items:center;gap:22px;
+  padding:24px 34px;color:#fff}
+.nav .brand img{height:25px;filter:brightness(0) invert(1);opacity:.97}
+.nav .sep{width:1px;height:22px;background:rgba(255,255,255,.34);flex:none}
+.nav .links{display:flex;align-items:center;gap:26px}
+.nav .links a{color:rgba(255,255,255,.88);text-decoration:none;font-size:13.5px;
+  transition:color .18s ease}
+.nav .links a:hover,.nav .links a.on{color:#fff}
+.nav .right{margin-left:auto;display:flex;align-items:center;gap:12px}
+.nav .ghost{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.3);color:#fff;text-decoration:none}
+.nav .cta{background:#fff;color:#14181c;border-radius:999px;padding:11px 20px;font-size:12.5px;
+  font-weight:600;text-decoration:none;white-space:nowrap}
+.nav .cta:hover{background:#fff6ef}
+.burger{display:none;margin-left:auto;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.34);
+  background:rgba(255,255,255,.1);color:#fff;cursor:pointer;place-items:center}
+.hero-note{position:absolute;left:34px;bottom:78px;z-index:4;color:rgba(255,255,255,.94);
+  font-size:11px;letter-spacing:.22em;text-transform:uppercase}
+.hero-note b{display:block;font-family:var(--serif);font-size:clamp(20px,2.2vw,27px);font-weight:400;
+  letter-spacing:-.01em;text-transform:none;margin-bottom:8px;text-shadow:0 10px 30px rgba(0,0,0,.4)}
+
+/* ---------- search bar ---------- */
+.barwrap{position:relative;z-index:7;margin:-50px 34px 0}
+.sbar{display:grid;grid-template-columns:1.06fr .94fr .94fr 1fr auto;align-items:center;
+  background:#fff;border-radius:18px;padding:8px 8px 8px 6px;
+  box-shadow:0 26px 54px -22px rgba(74,38,16,.48),0 1px 0 rgba(255,255,255,.8) inset}
+.sg{position:relative;display:flex;align-items:center;gap:11px;padding:11px 18px;border-right:1px solid var(--line);min-width:0}
+.sg.last{border-right:0}
+.sg .ic{color:#8d8379;flex:none;display:flex}
+.sg .box{min-width:0;width:100%}
+.sg .v{display:block;font-size:14.5px;font-weight:600;color:var(--ink);line-height:1.25;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sg .h{display:block;font-size:10.5px;color:var(--muted);margin-top:2px;letter-spacing:.02em}
+.sg select{-webkit-appearance:none;appearance:none;border:0;background:transparent;outline:0;
+  font-family:inherit;font-size:14.5px;font-weight:600;color:var(--ink);padding:0;width:100%;cursor:pointer}
+.sg select::-ms-expand{display:none}
+.sg input[type=date]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;padding:0}
+.sg .tbtn{border:0;background:transparent;padding:0;margin:0;text-align:left;width:100%;cursor:pointer}
+.sg:focus-within .h{color:var(--accent)}
+.sgo{width:52px;height:52px;border-radius:14px;border:0;background:var(--dark);color:#fff;
+  display:grid;place-items:center;cursor:pointer;margin-left:8px;transition:background .18s ease}
+.sgo:hover{background:#000}
+.tpop{position:absolute;left:4px;top:calc(100% + 12px);width:264px;background:#fff;border:1px solid var(--line);
+  border-radius:16px;box-shadow:0 28px 60px -20px rgba(74,38,16,.36);padding:14px 18px 16px;z-index:20}
+.tpop[hidden]{display:none}
+.trow{display:flex;align-items:center;justify-content:space-between;padding:10px 0;font-size:14px}
+.trow b{font-weight:600}
+.step{display:flex;align-items:center;gap:12px}
+.step button{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:#fff;
+  color:var(--ink);font-size:15px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0}
+.step button:hover{border-color:#c9bdb2}
+.step button:disabled{opacity:.28;cursor:default;border-color:var(--line)}
+.step i{font-style:normal;min-width:16px;text-align:center;font-weight:600;font-size:14px}
+.tdone{width:100%;margin-top:10px;border:0;border-radius:999px;background:var(--dark);color:#fff;
+  font-size:13px;font-weight:500;padding:11px;cursor:pointer}
+
+/* ---------- recommended row ---------- */
+.rec{padding:26px 34px 34px}
+.rec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:18px}
+.rec h2{margin:0;font-family:var(--serif);font-weight:500;font-size:clamp(21px,2.3vw,29px);letter-spacing:-.012em}
+.seeall{border:1px solid var(--line);border-radius:999px;padding:9px 18px;font-size:12px;font-weight:500;
+  color:#3d352f;text-decoration:none;background:#fff;white-space:nowrap}
+.seeall:hover{background:var(--sand)}
+.rgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.rcard{position:relative;display:block;border-radius:16px;overflow:hidden;aspect-ratio:4/5;background:#efe7df;
+  text-decoration:none}
+.rcard img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.22,.61,.36,1)}
+.rcard:hover img{transform:scale(1.05)}
+.rcard:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,6,3,0) 32%,rgba(10,6,3,.28) 62%,rgba(10,6,3,.82) 100%)}
+.rtag{position:absolute;top:12px;left:12px;z-index:2;background:rgba(255,255,255,.94);border-radius:999px;
+  padding:6px 11px;font-size:11px;font-weight:600;color:#241c16}
+.rgo{position:absolute;top:12px;right:12px;z-index:2;width:30px;height:30px;border-radius:50%;background:#fff;
+  display:grid;place-items:center;color:#14181c}
+.rname{position:absolute;left:14px;right:14px;bottom:13px;z-index:2;color:#fff;font-size:13.5px;
+  font-weight:600;text-shadow:0 2px 12px rgba(0,0,0,.45)}
+.rname i{display:block;font-style:normal;font-size:10.5px;font-weight:400;letter-spacing:.14em;
+  text-transform:uppercase;color:rgba(255,255,255,.8);margin-top:4px}
+
+/* ---------- sections on the warm background ---------- */
+.sect{max-width:var(--w);margin:0 auto;padding:64px 22px 0}
+.sect-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:24px}
+.sect-head h2{margin:0 0 8px;font-family:var(--serif);font-weight:500;font-size:clamp(25px,3.1vw,38px);
+  letter-spacing:-.018em;line-height:1.1}
+.sect-head p{margin:0;color:var(--ink2);font-size:15px;max-width:520px}
+.kick{display:block;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:#b07a53;margin-bottom:10px}
+
+/* destinations */
+.dgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.dtile{position:relative;display:block;border-radius:20px;overflow:hidden;aspect-ratio:4/3;background:#eadfd5;
+  text-decoration:none;box-shadow:0 24px 50px -34px rgba(116,64,34,.6)}
+.dtile img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.22,.61,.36,1)}
+.dtile:hover img{transform:scale(1.045)}
+.dtile:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,5,3,0) 34%,rgba(8,5,3,.26) 60%,rgba(8,5,3,.84) 100%)}
+.dtile .lbl{position:absolute;left:18px;right:18px;bottom:16px;z-index:2;color:#fff}
+.dtile .lbl b{display:block;font-family:var(--serif);font-size:21px;font-weight:500;letter-spacing:-.01em}
+.dtile .lbl i{display:block;font-style:normal;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;
+  color:rgba(255,255,255,.82);margin-top:5px}
+.dtile .cnt{position:absolute;top:14px;right:14px;z-index:2;background:rgba(255,255,255,.92);border-radius:999px;
+  padding:5px 11px;font-size:10.5px;font-weight:600;letter-spacing:.06em;color:#241c16}
+
+/* services */
+.sgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.scard{background:#fff;border-radius:22px;overflow:hidden;display:flex;flex-direction:column;
+  box-shadow:0 30px 60px -44px rgba(116,64,34,.7)}
+.scard .ph{aspect-ratio:16/10;overflow:hidden;background:#eee}
+.scard .ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.22,.61,.36,1)}
+.scard:hover .ph img{transform:scale(1.04)}
+.scard .bd{padding:22px 22px 24px;display:flex;flex-direction:column;flex:1}
+.scard h3{margin:0 0 8px;font-family:var(--serif);font-size:21px;font-weight:500;letter-spacing:-.01em}
+.scard p{margin:0 0 18px;color:var(--ink2);font-size:14px;line-height:1.6}
+.scard ul{margin:0 0 20px;padding:0;list-style:none}
+.scard li{font-size:13px;color:#4a423b;padding:7px 0;border-top:1px solid var(--line);display:flex;gap:9px}
+.scard li:first-child{border-top:0}
+.scard li:before{content:"·";color:var(--accent);font-weight:700}
+.scard .go{margin-top:auto;display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;
+  color:var(--ink);text-decoration:none;border-top:1px solid var(--line);padding-top:16px}
+.scard .go span{transition:transform .2s ease}
+.scard .go:hover span{transform:translateX(3px)}
+
+/* plan band */
+.plan{max-width:var(--w);margin:70px auto 0;padding:0 22px}
+.band{background:radial-gradient(120% 120% at 88% 0%,#2b2f34 0%,#161a1e 52%,#0f1215 100%);
+  border-radius:26px;padding:44px;color:#fff;box-shadow:0 40px 80px -40px rgba(40,20,8,.75)}
+.band .kick{color:#f0a86f}
+.band h2{margin:0 0 12px;font-family:var(--serif);font-weight:500;font-size:clamp(28px,3.6vw,44px);
+  letter-spacing:-.02em;line-height:1.08}
+.band p{margin:0 0 24px;color:rgba(255,255,255,.72);font-size:15px;max-width:520px}
+.pill{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:14px 24px;font-size:12.5px;
+  font-weight:600;text-decoration:none;border:0;cursor:pointer;background:var(--accent);color:#fff}
+.pill:hover{filter:brightness(1.06)}
+.band .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:38px;
+  border-top:1px solid rgba(255,255,255,.14)}
+.band .steps div{padding:22px 20px 0 0;border-right:1px solid rgba(255,255,255,.12)}
+.band .steps div:last-child{border-right:0}
+.band .steps em{font-style:normal;display:block;font-size:10.5px;letter-spacing:.2em;color:#f0a86f;margin-bottom:10px}
+.band .steps b{display:block;font-size:15px;font-weight:600;margin-bottom:6px}
+.band .steps span{display:block;font-size:12.5px;color:rgba(255,255,255,.6);line-height:1.5}
+
+/* trust row */
+.trust{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;max-width:var(--w);margin:56px auto 0;padding:0 22px}
+.trust div{background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.8);border-radius:16px;padding:18px 20px}
+.trust b{display:block;font-family:var(--serif);font-size:19px;font-weight:500;letter-spacing:-.01em}
+.trust span{display:block;font-size:12px;color:var(--ink2);margin-top:4px}
+
+/* footer */
+footer{max-width:var(--w);margin:70px auto 0;padding:0 22px 46px}
+.frow{display:flex;align-items:center;gap:18px;padding:26px 0;border-top:1px solid rgba(120,80,50,.18);flex-wrap:wrap}
+.frow img{height:22px;opacity:.9}
+.socials{display:flex;gap:10px;margin-left:auto}
+.socials a{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#3d352f;
+  border:1px solid rgba(120,80,50,.22);text-decoration:none}
+.socials a:hover{background:rgba(255,255,255,.7)}
+.fmeta{display:flex;flex-direction:column;gap:3px;font-size:12.5px;color:var(--ink2);text-align:right}
+.fmeta b{font-size:14px;color:var(--ink);font-weight:600}
+.copy{display:flex;justify-content:space-between;gap:16px;font-size:11.5px;color:#8a7d72;flex-wrap:wrap}
+
+/* ---------- booking overlay ---------- */
+.ov{position:fixed;inset:0;z-index:60;display:none}
+.ov.open{display:block}
+.ov-bg{position:absolute;inset:0;background:rgba(20,12,7,.55);backdrop-filter:blur(3px)}
+.ov-panel{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(980px,calc(100vw - 32px));
+  max-height:calc(100vh - 40px);overflow:auto;background:#fff;border-radius:24px;
+  box-shadow:0 50px 100px -30px rgba(20,10,4,.6)}
+.ov-x{position:absolute;top:14px;right:16px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);
+  background:#fff;font-size:18px;line-height:1;cursor:pointer;color:#3d352f;z-index:3}
+.ov-head{padding:30px 34px 6px}
+.ov-head h3{margin:0 0 8px;font-family:var(--serif);font-weight:500;font-size:30px;letter-spacing:-.015em}
+.ov-head p{margin:0;color:var(--ink2);font-size:14px;max-width:560px}
+.ov-body{display:grid;grid-template-columns:1.25fr .85fr;gap:28px;padding:22px 34px 34px}
+.grp{margin-bottom:22px}
+.grp h4{margin:0 0 12px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#a2938a;font-weight:600}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.row2 + .row2{margin-top:14px}
+.fld{display:flex;flex-direction:column;gap:6px;min-width:0}
+.fld label{font-size:11.5px;color:#6b6158;font-weight:500}
+.fld input,.fld select,.fld textarea{font-family:inherit;font-size:14px;color:var(--ink);background:var(--sand);
+  border:1px solid var(--line);border-radius:11px;padding:11px 13px;width:100%;outline:0}
+.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:#d8c6b6;background:#fff}
+.fld textarea{resize:vertical;min-height:74px}
+.checks{display:flex;flex-wrap:wrap;gap:8px}
+.checks label{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;background:var(--sand);
+  border:1px solid var(--line);border-radius:999px;padding:8px 13px;cursor:pointer;color:#3d352f}
+.checks input{accent-color:var(--accent)}
+.rail{background:var(--sand);border:1px solid var(--line);border-radius:18px;padding:20px 20px 22px;height:fit-content}
+.rail h5{margin:0 0 14px;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:#a2938a}
+.sum div{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px dashed #e4d8cd;font-size:13px}
+.sum div:last-child{border-bottom:0}
+.sum i{font-style:normal;color:#8a7d72;flex:none}
+.sum span{text-align:right;font-weight:500}
+.how{margin:18px 0 20px;font-size:12px;color:#7d7168}
+.how ol{margin:8px 0 0;padding-left:18px}
+.how li{margin-bottom:5px;line-height:1.5}
+.rail .send{width:100%;justify-content:center}
+.err{margin:10px 0 0;font-size:12px;color:#c0392b;display:none}
+.err.on{display:block}
+.done{display:none}
+.done.on{display:block}
+.done h6{margin:0 0 10px;font-size:14px}
+.done .ref{font-weight:600;color:var(--accent)}
+.done p{font-size:12.5px;color:#6b6158;line-height:1.6}
+.done a{display:block;text-align:center;margin-top:10px}
+.done .tel{background:#fff;color:var(--ink);border:1px solid var(--line)}
+
+/* ---------- responsive ---------- */
+@media(max-width:1080px){
+  .rgrid{grid-template-columns:repeat(2,1fr)}
+  .dgrid{grid-template-columns:repeat(2,1fr)}
+  .sgrid{grid-template-columns:1fr}
+  .sbar{grid-template-columns:1fr 1fr}
+  .sg:nth-child(1),.sg:nth-child(2){border-bottom:1px solid var(--line)}
+  .sg:nth-child(2){border-right:0}
+  .sg.last{border-bottom:1px solid var(--line)}
+  .sgo{grid-column:1/-1;width:100%;margin:6px 0 0;border-radius:12px;height:46px}
+  .band .steps{grid-template-columns:1fr 1fr;row-gap:8px}
+  .band .steps div:nth-child(2){border-right:0}
+  .trust{grid-template-columns:1fr 1fr}
+  .ov-body{grid-template-columns:1fr;gap:20px}
+}
+@media(max-width:820px){
+  .nav{padding:18px 20px;gap:14px}
+  .nav .links,.nav .sep,.nav .ghost{display:none}
+  .burger{display:grid}
+  .hero{height:clamp(340px,54vh,470px)}
+  .hero-note{left:20px;bottom:auto;top:74px;right:20px}
+  .barwrap{margin:-38px 16px 0}
+  .rec{padding:22px 18px 26px}
+  .win{margin:12px 12px 0;border-radius:24px}
+  .sect{padding:44px 16px 0}
+  .plan{margin-top:48px;padding:0 12px}
+  .band{padding:30px 22px;border-radius:22px}
+  .band .steps{grid-template-columns:1fr;border-top:0;margin-top:26px}
+  .band .steps div{border-right:0;border-top:1px solid rgba(255,255,255,.14);padding:16px 0 0}
+  .trust{margin:38px auto 0;padding:0 16px;gap:12px}
+  footer{padding:0 16px 34px;margin-top:48px}
+  .frow{gap:14px}
+  .fmeta{text-align:left;width:100%}
+  .ov-head{padding:26px 22px 4px}
+  .ov-body{padding:18px 22px 26px}
+  .ov-head h3{font-size:25px}
+}
+@media(max-width:560px){
+  .rgrid{grid-template-columns:1fr 1fr;gap:11px}
+  .dgrid{grid-template-columns:1fr 1fr;gap:11px}
+  .dtile{aspect-ratio:3/4;border-radius:15px}
+  .dtile .lbl{left:12px;right:12px;bottom:11px}
+  .dtile .lbl b{font-size:16px}
+  .dtile .lbl i{font-size:8.5px;letter-spacing:.12em}
+  .dtile .cnt{top:10px;right:10px;padding:4px 8px;font-size:9px}
+  .sbar{grid-template-columns:1fr 1fr;padding:6px}
+  .sg{padding:10px 12px;border-right:1px solid var(--line)}
+  .sg:nth-child(1){grid-column:1/-1;border-right:0;border-bottom:1px solid var(--line)}
+  .sg:nth-child(2){border-bottom:1px solid var(--line)}
+  .sg:nth-child(3){border-right:0;border-bottom:1px solid var(--line)}
+  .sg.last{border-right:1px solid var(--line);border-bottom:0}
+  .sgo{grid-column:auto;width:100%;height:56px;border-radius:12px;margin:0}
+  .tpop{left:0;width:min(280px,calc(100vw - 60px))}
+  .row2{grid-template-columns:1fr}
+  .sect-head{flex-direction:column;align-items:flex-start;gap:12px}
+  .copy{flex-direction:column;gap:4px}
+}
+</style>
+</head>
+<body>
+
+<div class="win" id="top">
+  <div class="hero">
+    <img class="bg" src="https://travel-maker-eg.github.io/preview/media/areas/cairo.jpg" alt="Cairo at dusk">
+    <div class="tint"></div>
+
+    <header class="nav">
+      <a class="brand" href="#top"><img src="https://travel-maker-eg.github.io/preview/media/logo-dark.png" alt="Travel Maker"></a>
+      <span class="sep"></span>
+      <nav class="links">
+        <a class="on" href="#top">Home</a>
+        <a href="#destinations">Destinations</a>
+        <a href="#services">Services</a>
+        <a href="#bookform" class="js-book">Booking</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="right">
+        <a class="ghost" href="https://wa.me/201044344942" target="_blank" rel="noopener" aria-label="WhatsApp">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.5a8.4 8.4 0 0 0-7.2 12.7L3.6 20.5l4.4-1.1A8.4 8.4 0 1 0 12 3.5Zm4.6 11.7c-.2.5-1.1 1-1.6 1.1-.4.1-1 .1-1.6-.1a9 9 0 0 1-4.6-4c-.4-.7-.7-1.4-.6-2 .1-.6.5-1 .8-1.2.2-.2.4-.2.6-.2h.5c.2 0 .3.1.4.4l.6 1.4c.1.2 0 .4-.1.5l-.4.5c-.1.2-.2.3 0 .6.4.7 1.4 1.6 2.1 1.9.3.1.4.1.6-.1l.6-.6c.2-.2.3-.1.5 0l1.4.7c.2.1.3.2.3.3 0 .2 0 .5-.1.8Z"/></svg>
+        </a>
+        <a class="cta js-book" href="#bookform">Plan your trip</a>
+        <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="hero-note"><b>Egypt, arranged.</b>Stays, cars and venues, one team</div>
+  </div>
+
+  <div class="barwrap">
+    <form class="sbar" id="qbar" role="search" aria-label="Check price" onsubmit="return false">
+      <div class="sg">
+        <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
+        <span class="box">
+          <select id="q-dest" aria-label="Destination">
+            <option>Cairo</option>
+            <option>Alexandria</option>
+            <option>North Coast</option>
+            <option>El Gouna</option>
+            <option>Hurghada</option>
+            <option>Luxor</option>
+            <option>Sharm El Sheikh</option>
+            <option>Not sure yet</option>
+          </select>
+          <span class="h">Discover the destination</span>
+        </span>
+      </div>
+
+      <div class="sg">
+        <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span>
+        <span class="box">
+          <span class="v" id="qv-in">Add date</span>
+          <span class="h">Check in</span>
+        </span>
+        <input type="date" id="q-in" aria-label="Check in date">
+      </div>
+
+      <div class="sg">
+        <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span>
+        <span class="box">
+          <span class="v" id="qv-out">Add date</span>
+          <span class="h">Check out</span>
+        </span>
+        <input type="date" id="q-out" aria-label="Check out date">
+      </div>
+
+      <div class="sg last">
+        <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M4.6 20.4c1.4-3.7 4.1-5.6 7.4-5.6s6 1.9 7.4 5.6"/></svg></span>
+        <span class="box">
+          <button type="button" class="tbtn" id="q-trav" aria-expanded="false" aria-controls="q-pop">
+            <span class="v" id="qv-trav">2 adults</span>
+          </button>
+          <span class="h">Visitors</span>
+        </span>
+        <div class="tpop" id="q-pop" hidden>
+          <div class="trow">
+            <span>Adults</span>
+            <span class="step">
+              <button type="button" data-who="a" data-d="-1" aria-label="Fewer adults">−</button>
+              <i id="q-a">2</i>
+              <button type="button" data-who="a" data-d="1" aria-label="More adults">+</button>
+            </span>
+          </div>
+          <div class="trow">
+            <span>Children</span>
+            <span class="step">
+              <button type="button" data-who="k" data-d="-1" aria-label="Fewer children">−</button>
+              <i id="q-k">0</i>
+              <button type="button" data-who="k" data-d="1" aria-label="More children">+</button>
+            </span>
+          </div>
+          <button type="button" class="tdone" id="q-done">Done</button>
+        </div>
+      </div>
+
+      <button class="sgo" id="q-go" type="submit" aria-label="Check price">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+      </button>
+    </form>
+  </div>
+
+  <section class="rec">
+    <div class="rec-head">
+      <h2>Recommended places to stay</h2>
+      <a class="seeall" href="#destinations">See all</a>
+    </div>
+    <div class="rgrid">
+      <a class="rcard js-book" href="#bookform" data-dest="Cairo" data-acc="Serviced apartment">
+        <img src="https://travel-maker-eg.github.io/media/apt-nile-hero-8700dfe3.jpg" alt="Furnished apartment on the Nile">
+        <span class="rtag">Apartment</span>
+        <span class="rgo"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        <span class="rname">Zamalek, Cairo<i>Nile side</i></span>
+      </a>
+      <a class="rcard js-book" href="#bookform" data-dest="North Coast" data-acc="Serviced apartment">
+        <img src="https://travel-maker-eg.github.io/preview/media/dest6/north-coast.jpg" alt="North Coast beach">
+        <span class="rtag">Beach stay</span>
+        <span class="rgo"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        <span class="rname">North Coast<i>Summer houses</i></span>
+      </a>
+      <a class="rcard js-book" href="#bookform" data-dest="El Gouna" data-acc="Villa">
+        <img src="https://travel-maker-eg.github.io/preview/media/dest6/el-gouna.jpg" alt="El Gouna lagoon">
+        <span class="rtag">Villa</span>
+        <span class="rgo"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        <span class="rname">El Gouna<i>Lagoon side</i></span>
+      </a>
+      <a class="rcard js-book" href="#bookform" data-dest="Hurghada" data-acc="Hotel">
+        <img src="https://travel-maker-eg.github.io/preview/media/dest6/hurghada.jpg" alt="Hurghada coast">
+        <span class="rtag">Hotel</span>
+        <span class="rgo"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        <span class="rname">Hurghada<i>Red Sea</i></span>
+      </a>
+    </div>
+  </section>
+</div>
+
+<section class="sect" id="destinations">
+  <div class="sect-head">
+    <div>
+      <span class="kick">Where to go</span>
+      <h2>Six places we know by heart</h2>
+      <p>Stays, cars and venues from the same team, and one thread from the first message to the day.</p>
+    </div>
+    <a class="pill js-book" href="#bookform">Plan your trip
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+    </a>
+  </div>
+  <div class="dgrid">
+    <a class="dtile" href="https://travel-maker-eg.github.io/preview/destinations/cairo.html">
+      <img src="https://travel-maker-eg.github.io/preview/media/dest6/cairo.jpg" alt="Cairo">
+      <span class="cnt">City stays</span>
+      <span class="lbl"><b>Cairo</b><i>Zamalek · New Cairo · Maadi</i></span>
+    </a>
+    <a class="dtile" href="https://travel-maker-eg.github.io/preview/destinations/north-coast.html">
+      <img src="https://travel-maker-eg.github.io/preview/media/dest6/north-coast.jpg" alt="North Coast">
+      <span class="cnt">Beach stays</span>
+      <span class="lbl"><b>North Coast</b><i>Summer houses by the sea</i></span>
+    </a>
+    <a class="dtile" href="https://travel-maker-eg.github.io/preview/destinations/el-gouna.html">
+      <img src="https://travel-maker-eg.github.io/preview/media/dest6/el-gouna.jpg" alt="El Gouna">
+      <span class="cnt">Lagoons</span>
+      <span class="lbl"><b>El Gouna</b><i>Lagoon side · marinas</i></span>
+    </a>
+    <a class="dtile" href="https://travel-maker-eg.github.io/preview/destinations/hurghada.html">
+      <img src="https://travel-maker-eg.github.io/preview/media/dest6/hurghada.jpg" alt="Hurghada">
+      <span class="cnt">Red Sea</span>
+      <span class="lbl"><b>Hurghada</b><i>Diving · beach · boats</i></span>
+    </a>
+    <a class="dtile" href="https://travel-maker-eg.github.io/preview/destinations/luxor.html">
+      <img src="https://travel-maker-eg.github.io/preview/media/dest6/luxor.jpg" alt="Luxor">
+      <span class="cnt">Nile history</span>
+      <span class="lbl"><b>Luxor</b><i>Temples · the west bank</i></span>
+    </a>
+    <a class="dtile" href="https://travel-maker-eg.github.io/preview/destinations/sharm.html">
+      <img src="https://travel-maker-eg.github.io/preview/media/dest6/sharm.jpg" alt="Sharm El Sheikh">
+      <span class="cnt">Reef and sun</span>
+      <span class="lbl"><b>Sharm El Sheikh</b><i>Reefs · Naama Bay</i></span>
+    </a>
+  </div>
+</section>
+
+<section class="sect" id="services">
+  <div class="sect-head">
+    <div>
+      <span class="kick">Our services</span>
+      <h2>Three things a trip actually needs</h2>
+      <p>Accommodation, transport and the evening, arranged by one team with one reference.</p>
+    </div>
+  </div>
+  <div class="sgrid">
+    <article class="scard">
+      <div class="ph"><img src="https://travel-maker-eg.github.io/media/apt-nile-hero-8700dfe3.jpg" alt="Furnished apartment"></div>
+      <div class="bd">
+        <h3>Furnished apartments</h3>
+        <p>Hand-picked places, cleaned and inspected before you arrive. Clear prices, no surprises.</p>
+        <ul>
+          <li>Serviced apartments, hotels and villas</li>
+          <li>Checked before every arrival</li>
+          <li>One price agreed before anything is paid</li>
+        </ul>
+        <a class="go js-book" href="#bookform" data-acc="Serviced apartment">Check price <span>→</span></a>
+      </div>
+    </article>
+    <article class="scard">
+      <div class="ph"><img src="https://travel-maker-eg.github.io/preview/media/cars/egypt-hiace-front.jpg" alt="Car and driver"></div>
+      <div class="bd">
+        <h3>Cars and drivers</h3>
+        <p>Airport transfers, city to city, or a car by the day, with one price agreed up front.</p>
+        <ul>
+          <li>Airport transfers</li>
+          <li>Car by the day</li>
+          <li>City to city</li>
+        </ul>
+        <a class="go js-book" href="#bookform" data-trans="Airport transfer">Check price <span>→</span></a>
+      </div>
+    </article>
+    <article class="scard">
+      <div class="ph"><img src="https://travel-maker-eg.github.io/preview/media/featured/scalini.jpg" alt="Venue"></div>
+      <div class="bd">
+        <h3>Venues and occasions</h3>
+        <p>Rooftops, restaurants and beach settings, arranged from the first message to the day.</p>
+        <ul>
+          <li>Rooftops and restaurants</li>
+          <li>Beach settings</li>
+          <li>Tables for a group</li>
+        </ul>
+        <a class="go js-book" href="#bookform">Check price <span>→</span></a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="plan" id="plan">
+  <div class="band">
+    <span class="kick">One team, one thread</span>
+    <h2>Your journey,<br>perfectly planned.</h2>
+    <p>From airport arrival to departure, we arrange every detail of your Egypt experience.</p>
+    <a class="pill js-book" href="#bookform">Plan my trip
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+    </a>
+    <div class="steps">
+      <div><em>01</em><b>Accommodation</b><span>Serviced apartments, hotels and villas, checked before every arrival</span></div>
+      <div><em>02</em><b>Transportation</b><span>Airport transfers, city to city, or a car by the day</span></div>
+      <div><em>03</em><b>Events</b><span>Rooftops, restaurants and tables for a group</span></div>
+      <div><em>04</em><b>Nightlife</b><span>Where it exists, arranged and booked for you</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="trust">
+  <div><b>3 services</b><span>Stays, transport, venues</span></div>
+  <div><b>6 destinations</b><span>Cairo to Sharm</span></div>
+  <div><b>1 reference</b><span>Per request, one thread</span></div>
+  <div><b>0 surprises</b><span>Price agreed up front</span></div>
+</div>
+
+<footer id="contact">
+  <div class="frow">
+    <img src="https://travel-maker-eg.github.io/preview/media/logo-dark.png" alt="Travel Maker">
+    <div class="socials">
+      <a href="https://www.instagram.com/travel_maker132025/" target="_blank" rel="noopener" aria-label="Instagram"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1.1" fill="currentColor" stroke="none"/></svg></a>
+      <a href="https://www.facebook.com/profile.php?id=61573571586243" target="_blank" rel="noopener" aria-label="Facebook"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.3h2.5l.4-2.9h-2.9V9c0-.8.2-1.4 1.5-1.4h1.5V5c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.1H8v2.9h2.6V21h2.9Z"/></svg></a>
+      <a href="https://www.tiktok.com/@travel.maker0" target="_blank" rel="noopener" aria-label="TikTok"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M16.5 3h-2.6v11.4a2.3 2.3 0 1 1-2.3-2.3c.2 0 .4 0 .6.1V9.5a4.9 4.9 0 1 0 4.3 4.9V8.6c.8.7 1.9 1.1 3 1.1V7.1c-1.7 0-3-1.3-3-3.1V3Z"/></svg></a>
+      <a href="https://wa.me/201044344942" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.5a8.4 8.4 0 0 0-7.2 12.7L3.6 20.5l4.4-1.1A8.4 8.4 0 1 0 12 3.5Zm4.6 11.7c-.2.5-1.1 1-1.6 1.1-.4.1-1 .1-1.6-.1a9 9 0 0 1-4.6-4c-.4-.7-.7-1.4-.6-2 .1-.6.5-1 .8-1.2.2-.2.4-.2.6-.2h.5c.2 0 .3.1.4.4l.6 1.4c.1.2 0 .4-.1.5l-.4.5c-.1.2-.2.3 0 .6.4.7 1.4 1.6 2.1 1.9.3.1.4.1.6-.1l.6-.6c.2-.2.3-.1.5 0l1.4.7c.2.1.3.2.3.3 0 .2 0 .5-.1.8Z"/></svg></a>
+    </div>
+    <div class="fmeta">
+      <b>+20 104 434 4942</b>
+      <span>WhatsApp, every day</span>
+    </div>
+  </div>
+  <div class="copy">
+    <span>© 2026 Travel Maker · Cairo · North Coast · El Gouna · Hurghada · Luxor · Sharm</span>
+    <span>Preview page — the live site is unchanged.</span>
+  </div>
+</footer>
+
+<div class="ov" id="ov" aria-hidden="true">
+  <div class="ov-bg" data-close></div>
+  <div class="ov-panel" role="dialog" aria-modal="true" aria-labelledby="ov-title">
+    <button type="button" class="ov-x" data-close aria-label="Close">×</button>
+    <form id="bookform" novalidate>
+      <div class="ov-head">
+        <span class="kick">Booking</span>
+        <h3 id="ov-title">Plan your trip</h3>
+        <p>Tell us the dates and who is coming. We come back with the stays, cars and experiences that fit, and one price agreed before anything is paid.</p>
+      </div>
+      <div class="ov-body">
+        <div>
+          <div class="grp">
+            <h4>The trip</h4>
+            <div class="row2">
+              <span class="fld"><label for="bk-dest">Destination</label>
+                <select id="bk-dest">
+                  <option>Cairo</option>
+                  <option>Alexandria</option>
+                  <option>North Coast</option>
+                  <option>El Gouna</option>
+                  <option>Hurghada</option>
+                  <option>Luxor</option>
+                  <option>Sharm El Sheikh</option>
+                  <option>Not sure yet</option>
+                </select>
+              </span>
+              <span class="fld"><label for="bk-acc">Accommodation preference</label>
+                <select id="bk-acc">
+                  <option>Serviced apartment</option>
+                  <option>Hotel</option>
+                  <option>Villa</option>
+                  <option>No accommodation needed</option>
+                </select>
+              </span>
+            </div>
+          </div>
+
+          <div class="grp">
+            <h4>Dates and travellers</h4>
+            <div class="row2">
+              <span class="fld"><label for="bk-arr">Arrival date</label><input id="bk-arr" type="date" required></span>
+              <span class="fld"><label for="bk-dep">Departure date</label><input id="bk-dep" type="date" required></span>
+            </div>
+            <div class="row2">
+              <span class="fld"><label for="bk-adults">Adults</label><input id="bk-adults" type="number" min="1" max="20" value="2"></span>
+              <span class="fld"><label for="bk-kids">Children</label><input id="bk-kids" type="number" min="0" max="20" value="0"></span>
+            </div>
+          </div>
+
+          <div class="grp">
+            <h4>What you need</h4>
+            <div class="fld" style="margin-bottom:14px">
+              <label>Transportation</label>
+              <div class="checks">
+                <label><input type="checkbox" name="bkt" value="Airport transfer"> Airport transfer</label>
+                <label><input type="checkbox" name="bkt" value="Car by the day"> Car by the day</label>
+                <label><input type="checkbox" name="bkt" value="City to city"> City to city</label>
+                <label><input type="checkbox" name="bkt" value="No transport"> No transport</label>
+              </div>
+            </div>
+            <span class="fld" style="margin-bottom:14px"><label for="bk-ev">Events &amp; nightlife</label>
+              <textarea id="bk-ev" placeholder="Rooftop dinner, a boat day, a table for eight..."></textarea>
+            </span>
+            <span class="fld"><label for="bk-budget">Estimated budget</label>
+              <select id="bk-budget">
+                <option>Under $1,000</option>
+                <option>$1,000 – $2,500</option>
+                <option>$2,500 – $5,000</option>
+                <option>$5,000 – $10,000</option>
+                <option>Above $10,000</option>
+              </select>
+            </span>
+          </div>
+
+          <div class="grp" style="margin-bottom:0">
+            <h4>Contact</h4>
+            <div class="row2">
+              <span class="fld"><label for="bk-name">Name</label><input id="bk-name" type="text" autocomplete="name" required></span>
+              <span class="fld"><label for="bk-phone">Phone (WhatsApp)</label><input id="bk-phone" type="tel" autocomplete="tel" placeholder="+20 100 000 0000" required></span>
+            </div>
+            <div class="row2">
+              <span class="fld"><label for="bk-email">Email (optional)</label><input id="bk-email" type="email" autocomplete="email"></span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="rail">
+          <div id="bk-live">
+            <h5>Your request</h5>
+            <div class="sum">
+              <div><i>Trip</i><span id="sum-trip">Cairo · dates to pick</span></div>
+              <div><i>Travellers</i><span id="sum-trav">2 adults</span></div>
+              <div><i>Needs</i><span id="sum-need">Accommodation only</span></div>
+            </div>
+            <div class="how">
+              <i>How it works</i>
+              <ol>
+                <li>You send the request</li>
+                <li>We come back on WhatsApp with the stays, cars and tables that fit</li>
+                <li>One price agreed before anything is paid</li>
+              </ol>
+            </div>
+            <button class="pill send" type="submit">Send request
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+            </button>
+            <p class="err" id="bk-err">Add your name, a phone number and both dates.</p>
+          </div>
+
+          <div class="done" id="bk-done">
+            <h6>Request ready — <span class="ref" id="bk-ref"></span></h6>
+            <p id="bk-summary"></p>
+            <p>One last step: send it on WhatsApp so it reaches the team. Keep the reference in the message.</p>
+            <a class="pill" id="bk-wa" href="https://wa.me/201044344942" target="_blank" rel="noopener">Send on WhatsApp</a>
+            <a class="pill tel" href="tel:+201044344942">Call +20 104 434 4942</a>
+          </div>
+        </aside>
+      </div>
+    </form>
+  </div>
+</div>
+
+<style>
+@media(max-width:820px){
+  .nav.open{background:rgba(14,8,4,.42);backdrop-filter:blur(6px)}
+  .nav.open .links{display:flex;flex-direction:column;align-items:stretch;gap:0;position:absolute;
+    top:calc(100% - 2px);left:14px;right:14px;background:#fff;border-radius:16px;padding:6px;
+    box-shadow:0 26px 54px rgba(20,10,4,.34)}
+  .nav.open .links a{color:#14181c;font-size:15px;padding:13px 14px;border-bottom:1px solid var(--line)}
+  .nav.open .links a:last-child{border-bottom:0}
+}
+</style>
+
+<script>
+(function(){
+  function $(id){ return document.getElementById(id); }
+  function pad(n){ return ('0'+n).slice(-2); }
+  function iso(d){ return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
+  var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  function parts(v){ var p=(v||'').split('-'); return p.length===3 ? {d:+p[2],m:+p[1],y:+p[0]} : null; }
+  function short(v){ var p=parts(v); return p ? p.d+' '+MON[p.m-1] : ''; }
+  function long(v){ var p=parts(v); return p ? p.d+' '+MON[p.m-1]+' '+p.y : ''; }
+
+  var today=new Date(), t0=iso(today);
+
+  /* ---------- nav on phones ---------- */
+  var burger=$('burger'), navEl=document.querySelector('.nav');
+  if(burger&&navEl){
+    burger.addEventListener('click',function(){
+      var o=navEl.classList.toggle('open');
+      burger.setAttribute('aria-expanded', o?'true':'false');
+    });
+    Array.prototype.forEach.call(navEl.querySelectorAll('.links a'),function(a){
+      a.addEventListener('click',function(){ navEl.classList.remove('open'); burger.setAttribute('aria-expanded','false'); });
+    });
+  }
+
+  /* ---------- search bar ---------- */
+  var qDest=$('q-dest'), qIn=$('q-in'), qOut=$('q-out'), qvIn=$('qv-in'), qvOut=$('qv-out');
+  var qTrav=$('q-trav'), qPop=$('q-pop'), qa=$('q-a'), qk=$('q-k'), qvTrav=$('qv-trav');
+  var adults=2, kids=0;
+
+  function travLabel(){ return adults+' adult'+(adults===1?'':'s')+(kids? ' · '+kids+' child'+(kids===1?'':'ren'):''); }
+  function syncTrav(){ if(qa)qa.textContent=adults; if(qk)qk.textContent=kids; if(qvTrav)qvTrav.textContent=travLabel(); }
+
+  if(qIn&&qOut){
+    qIn.min=t0; qOut.min=t0;
+    qIn.addEventListener('change',function(){
+      qvIn.textContent = qIn.value ? short(qIn.value) : 'Add date';
+      if(qIn.value){ qOut.min=qIn.value; }
+      if(qOut.value && qIn.value && qOut.value<qIn.value){ qOut.value=''; qvOut.textContent='Add date'; }
+    });
+    qOut.addEventListener('change',function(){
+      qvOut.textContent = qOut.value ? short(qOut.value) : 'Add date';
+    });
+  }
+
+  if(qTrav&&qPop){
+    qTrav.addEventListener('click',function(e){
+      e.preventDefault();
+      var willOpen=qPop.hidden;
+      qPop.hidden=!willOpen;
+      qTrav.setAttribute('aria-expanded', willOpen?'true':'false');
+    });
+    Array.prototype.forEach.call(qPop.querySelectorAll('[data-who]'),function(b){
+      b.addEventListener('click',function(){
+        var d=+b.getAttribute('data-d');
+        if(b.getAttribute('data-who')==='a'){ adults=Math.max(1,Math.min(20,adults+d)); }
+        else { kids=Math.max(0,Math.min(20,kids+d)); }
+        syncTrav();
+      });
+    });
+    var qd=$('q-done');
+    if(qd){ qd.addEventListener('click',function(){ qPop.hidden=true; qTrav.setAttribute('aria-expanded','false'); }); }
+    document.addEventListener('click',function(e){
+      if(!qPop.hidden && !qPop.contains(e.target) && !qTrav.contains(e.target)){
+        qPop.hidden=true; qTrav.setAttribute('aria-expanded','false');
+      }
+    });
+  }
+
+  /* ---------- booking overlay ---------- */
+  var ov=$('ov'), form=$('bookform');
+  var bDest=$('bk-dest'), bAcc=$('bk-acc'), bArr=$('bk-arr'), bDep=$('bk-dep'),
+      bAd=$('bk-adults'), bKid=$('bk-kids'), bEv=$('bk-ev'), bBud=$('bk-budget'),
+      bName=$('bk-name'), bPhone=$('bk-phone'), bEmail=$('bk-email');
+  var sumTrip=$('sum-trip'), sumTrav=$('sum-trav'), sumNeed=$('sum-need'), err=$('bk-err');
+  var live=$('bk-live'), done=$('bk-done');
+
+  function trips(){
+    return Array.prototype.slice.call(form.querySelectorAll('input[name=bkt]:checked')).map(function(c){ return c.value; });
+  }
+
+  function syncSum(){
+    if(!sumTrip) return;
+    var a=bArr.value, b=bDep.value;
+    var when = (a&&b) ? (short(a)+' to '+short(b)) : (a ? short(a)+' · departure to pick' : 'dates to pick');
+    sumTrip.textContent = bDest.value+' · '+when;
+    var ad=+bAd.value||2, kd=+bKid.value||0;
+    sumTrav.textContent = ad+' adult'+(ad===1?'':'s')+(kd ? ' · '+kd+' child'+(kd===1?'':'ren') : '');
+    var t=trips();
+    var need = bAcc.value==='No accommodation needed' ? 'No stay' : bAcc.value;
+    sumNeed.textContent = need + (t.length ? ' · '+t.join(', ') : '');
+  }
+
+  function openBook(o){
+    o=o||{};
+    if(o.dest){ bDest.value=o.dest; }
+    if(o.acc){ bAcc.value=o.acc; }
+    if(o.arr){ bArr.value=o.arr; }
+    if(o.dep){ bDep.value=o.dep; }
+    if(o.adults){ bAd.value=o.adults; }
+    if(o.kids!==undefined && o.kids!==null && o.kids!==''){ bKid.value=o.kids; }
+    if(o.trans){
+      Array.prototype.forEach.call(form.querySelectorAll('input[name=bkt]'),function(c){ c.checked=(c.value===o.trans); });
+    }
+    bDep.min=bArr.value||t0;
+    live.style.display=''; done.classList.remove('on'); err.classList.remove('on');
+    syncSum();
+    ov.classList.add('open'); ov.setAttribute('aria-hidden','false');
+    document.body.style.overflow='hidden';
+  }
+  function closeBook(){
+    ov.classList.remove('open'); ov.setAttribute('aria-hidden','true');
+    document.body.style.overflow='';
+  }
+
+  var go=$('q-go');
+  if(go){ go.addEventListener('click',function(e){ e.preventDefault(); openBook({dest:qDest.value, arr:qIn.value, dep:qOut.value, adults:adults, kids:kids}); }); }
+
+  Array.prototype.forEach.call(document.querySelectorAll('.js-book'),function(el){
+    el.addEventListener('click',function(e){
+      e.preventDefault();
+      openBook({
+        dest: el.getAttribute('data-dest')||undefined,
+        acc: el.getAttribute('data-acc')||undefined,
+        trans: el.getAttribute('data-trans')||undefined
+      });
+    });
+  });
+
+  if(ov){
+    ov.addEventListener('click',function(e){ if(e.target.hasAttribute('data-close')) closeBook(); });
+    document.addEventListener('keydown',function(e){
+      if(e.key==='Escape'){
+        if(ov.classList.contains('open')) closeBook();
+        if(qPop && !qPop.hidden){ qPop.hidden=true; if(qTrav) qTrav.setAttribute('aria-expanded','false'); }
+      }
+    });
+  }
+
+  if(bArr&&bDep){
+    bArr.addEventListener('change',function(){
+      if(bArr.value){ bDep.min=bArr.value; }
+      if(bDep.value && bArr.value && bDep.value<bArr.value){ bDep.value=''; }
+      syncSum();
+    });
+    bDep.addEventListener('change',syncSum);
+    [bDest,bAcc,bAd,bKid].forEach(function(el){ if(el) el.addEventListener('change',syncSum); });
+    Array.prototype.forEach.call(form.querySelectorAll('input[name=bkt]'),function(c){ c.addEventListener('change',syncSum); });
+  }
+
+  if(form){
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      if(!bName.value.trim() || !bPhone.value.trim() || !bArr.value || !bDep.value){
+        err.textContent='Add your name, a phone number and both dates.';
+        err.classList.add('on'); return;
+      }
+      if(bDep.value < bArr.value){
+        err.textContent='The departure date is before the arrival date.';
+        err.classList.add('on'); return;
+      }
+      err.classList.remove('on');
+      var ref='TM-'+Math.random().toString(36).slice(2,6).toUpperCase();
+      var t=trips(), ad=+bAd.value||2, kd=+bKid.value||0;
+      var who=ad+' adult'+(ad===1?'':'s')+(kd ? ' · '+kd+' child'+(kd===1?'':'ren') : '');
+      var lines=[
+        'Travel Maker request '+ref,
+        'Destination: '+bDest.value,
+        'Arrival: '+long(bArr.value),
+        'Departure: '+long(bDep.value),
+        'Travellers: '+who,
+        'Accommodation: '+bAcc.value,
+        'Transport: '+(t.length ? t.join(', ') : 'none selected'),
+        'Budget: '+bBud.value,
+        'Events: '+(bEv.value.trim() || 'none'),
+        'Name: '+bName.value.trim(),
+        'Phone: '+bPhone.value.trim()
+      ];
+      if(bEmail.value.trim()){ lines.push('Email: '+bEmail.value.trim()); }
+      $('bk-ref').textContent=ref;
+      $('bk-summary').textContent=bDest.value+' · '+short(bArr.value)+' to '+short(bDep.value)+' · '+who;
+      $('bk-wa').href='https://wa.me/201044344942?text='+encodeURIComponent(lines.join('\n'));
+      live.style.display='none';
+      done.classList.add('on');
+      done.scrollIntoView({block:'nearest'});
+    });
+  }
+})();
+</script>
+</body>
+</html>
