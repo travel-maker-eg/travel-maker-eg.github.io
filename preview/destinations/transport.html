@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Transportation &mdash; Travel Maker Egypt</title>
+<meta name="description" content="Cars and drivers across Egypt: airport transfers, hotel to hotel, a car by the day and the road to the coast, arranged by Travel Maker.">
+<meta property="og:title" content="Transportation &mdash; Travel Maker Egypt">
+<meta property="og:description" content="Cars and drivers across Egypt: airport transfers, hotel to hotel, a car by the day and the road to the coast, arranged by Travel Maker.">
+<meta name="theme-color" content="#14283F">
+<link rel="icon" href="https://travel-maker-eg.github.io/preview/media/logo-dark.png">
+<style>
+:root{--navy:#14283F;--gold:#C69C57;--ivory:#FAF8F4;--ink:#14283F;--muted:#5C6672;--line:#E4DED2;--paper:#fff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ivory);color:var(--ink);font-family:'GT America',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;line-height:1.6}
+@font-face{font-family:'GT America';src:url('https://travel-maker-eg.github.io/GT-America-Standard-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'GT America';src:url('https://travel-maker-eg.github.io/GT-America-Standard-Medium.woff2') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'GT America';src:url('https://travel-maker-eg.github.io/GT-America-Standard-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+.kicker{font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:500}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(250,248,244,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:24px;height:74px}
+.hbrand img{height:30px}
+nav{display:flex;gap:30px;font-size:14.5px;color:var(--navy)}
+nav a{opacity:.82}
+nav a:hover{opacity:1}
+.btn{display:inline-flex;align-items:center;gap:10px;border-radius:999px;font-weight:500;font-size:14.5px;padding:14px 24px;
+  transition:transform .2s ease,box-shadow .2s ease,background .2s ease;border:1px solid transparent;cursor:pointer}
+.btn-gold{background:var(--gold);color:#1b1206;box-shadow:0 10px 24px rgba(198,156,87,.28)}
+.btn-gold:hover{transform:translateY(-1px);box-shadow:0 14px 30px rgba(198,156,87,.34)}
+.btn-navy{background:var(--navy);color:#fff}
+.btn-navy:hover{transform:translateY(-1px)}
+.btn-ghost{border-color:var(--line);background:#fff;color:var(--navy)}
+.btn-ghost:hover{border-color:var(--gold);color:#8a6a2f}
+.arrow{transition:transform .2s ease}
+.btn:hover .arrow{transform:translateX(3px)}
+
+/* hero */
+.hero{padding:74px 0 40px}
+.hero h1{font-size:clamp(34px,4.6vw,60px);line-height:1.03;letter-spacing:-.025em;margin:16px 0 0;font-weight:700;max-width:900px}
+.hero p{color:var(--muted);font-size:16.5px;line-height:1.65;max-width:640px;margin:20px 0 30px}
+
+/* destination grid */
+.dest{padding:26px 0 76px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.dcard{position:relative;display:block;border-radius:18px;overflow:hidden;background:var(--navy);aspect-ratio:4/5;
+  box-shadow:0 18px 40px rgba(20,40,63,.10);transition:box-shadow .35s ease,transform .35s ease}
+.dcard:hover{box-shadow:0 26px 54px rgba(20,40,63,.18);transform:translateY(-2px)}
+.dcard img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.22,.61,.36,1)}
+.dcard:hover img{transform:scale(1.06)}
+.dcard .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,22,35,0) 34%,rgba(10,22,35,.55) 66%,rgba(10,22,35,.92) 100%)}
+.dcard .in{position:absolute;left:0;right:0;bottom:0;padding:26px 24px 24px;color:#fff}
+.dcard h3{margin:0;font-size:25px;line-height:1.12;letter-spacing:-.015em;font-weight:700}
+.dcard .sub{margin:8px 0 0;font-size:14px;color:rgba(255,255,255,.86);line-height:1.5;min-height:42px}
+.dcard .go{margin-top:18px;display:inline-flex;align-items:center;gap:9px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;
+  font-weight:500;color:#fff;border-bottom:1px solid rgba(198,156,87,.9);padding-bottom:6px}
+.dcard .go i{color:var(--gold);font-style:normal}
+.note{margin:26px 0 0;font-size:12px;color:#8b949b;line-height:1.6;max-width:820px}
+
+/* cta */
+.cta{background:var(--navy);color:#fff;border-radius:22px;padding:56px 52px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.cta h2{margin:14px 0 0;font-size:clamp(28px,3.4vw,42px);line-height:1.06;letter-spacing:-.02em}
+.cta p{margin:16px 0 26px;color:rgba(255,255,255,.82);font-size:15.5px;max-width:460px}
+.svc{display:grid;grid-template-columns:1fr;gap:16px}
+.svc div{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;color:rgba(255,255,255,.92)}
+.svc b{display:block;font-weight:500}
+.svc span.t{font-size:12.5px;color:rgba(255,255,255,.62);display:block;margin-top:2px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--gold);margin-top:8px;flex:0 0 7px}
+
+/* form */
+.book{padding:76px 0}
+.book-head{max-width:620px}
+.book-head h2{margin:14px 0 0;font-size:clamp(28px,3.4vw,42px);letter-spacing:-.02em;line-height:1.06}
+.book-head p{color:var(--muted);margin:14px 0 0;font-size:15.5px}
+form{margin-top:34px;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:34px;display:grid;
+  grid-template-columns:1fr 1fr;gap:20px 24px}
+.field{display:flex;flex-direction:column;gap:7px}
+.field.full{grid-column:1/-1}
+label{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500}
+input,select,textarea{font:inherit;font-size:15px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:10px;
+  padding:12px 14px;outline:none;transition:border-color .2s ease,box-shadow .2s ease}
+input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(198,156,87,.16)}
+textarea{min-height:96px;resize:vertical}
+.checks{display:flex;flex-wrap:wrap;gap:10px 18px}
+.checks label{display:flex;align-items:center;gap:8px;font-size:14px;letter-spacing:0;text-transform:none;color:var(--ink)}
+.checks input{width:16px;height:16px;accent-color:var(--gold)}
+.formfoot{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-top:6px}
+.small{font-size:12.5px;color:var(--muted);max-width:430px;line-height:1.55}
+.done{display:none;margin-top:26px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:14px;padding:26px 28px}
+.done h3{margin:0 0 8px;font-size:22px;letter-spacing:-.01em}
+.done p{margin:0 0 6px;color:var(--muted);font-size:14.5px}
+.done .ref{font-weight:500;color:var(--navy)}
+.done .acts{margin-top:18px;display:flex;gap:12px;flex-wrap:wrap}
+
+/* destination page */
+.dhero{position:relative;min-height:56vh;display:flex;align-items:flex-end;color:#fff;overflow:hidden}
+.dhero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dhero .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,22,35,.15) 0%,rgba(10,22,35,.45) 55%,rgba(10,22,35,.9) 100%)}
+.dhero .in{position:relative;padding:64px 0 52px;width:100%}
+.dhero h1{margin:12px 0 0;font-size:clamp(34px,5vw,62px);letter-spacing:-.03em;line-height:1.02}
+.dhero p{margin:14px 0 0;font-size:17px;color:rgba(255,255,255,.9);max-width:560px}
+.crumb{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.72)}
+.crumb a{color:rgba(255,255,255,.72)}
+.dbody{padding:64px 0 30px;display:grid;grid-template-columns:1.25fr .75fr;gap:56px}
+.dbody h2{font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:0 0 14px;font-weight:500}
+.dbody h2:not(:first-child){margin-top:38px}
+.dbody p{color:var(--muted);font-size:15.5px;line-height:1.7;margin:0}
+.dbody ul{margin:0;padding:0;list-style:none}
+.dbody li{position:relative;padding:0 0 0 20px;margin:0 0 10px;color:var(--ink);font-size:15px;line-height:1.6}
+.dbody li:before{content:"";position:absolute;left:0;top:10px;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.aside{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:28px;align-self:start;position:sticky;top:98px}
+.aside h3{margin:0 0 6px;font-size:19px}
+.aside p{margin:0 0 18px;font-size:14px;color:var(--muted)}
+.aside .btn{width:100%;justify-content:center}
+.credit{margin-top:14px;font-size:11.5px;color:#8b949b;line-height:1.5}
+.credit a{color:#8b949b;text-decoration:underline}
+
+footer{background:var(--ivory);border-top:1px solid var(--line);padding:44px 0 34px;margin-top:40px}
+.frow{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+.fbrand img{height:28px}
+.fmeta{display:flex;gap:24px;font-size:14px;color:var(--muted);align-items:center;flex-wrap:wrap}
+.fmeta b{color:var(--ink);font-weight:500}
+.copy{margin-top:24px;font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media(max-width:1000px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .cta{grid-template-columns:1fr;padding:44px 34px}
+  .dbody{grid-template-columns:1fr;gap:34px}
+  .aside{position:static}
+}
+@media(max-width:760px){
+  .wrap{padding:0 20px}
+  nav{display:none}
+  .hrow{height:66px}
+  .hero{padding:44px 0 26px}
+  .grid{grid-template-columns:1fr;gap:20px}
+  .dcard{aspect-ratio:4/5}
+  .dcard .sub{min-height:0}
+  form{grid-template-columns:1fr;padding:22px}
+  .svc{grid-template-columns:1fr}
+  .cta{padding:36px 24px;border-radius:18px}
+  .dhero{min-height:52vh}
+  .dbody{padding:40px 0 20px}
+  .book{padding:52px 0}
+  .dest{padding:18px 0 56px}
+}
+
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:26px;padding:0 0 70px}
+.pcard{position:relative;border-radius:18px;overflow:hidden;background:var(--navy);aspect-ratio:1/1;
+  box-shadow:0 18px 40px rgba(20,40,63,.10)}
+.pcard img{width:100%;height:100%;object-fit:cover}
+.pcard .cap{position:absolute;left:0;right:0;bottom:0;padding:22px 22px 20px;color:#fff;
+  background:linear-gradient(180deg,rgba(10,22,35,0) 0%,rgba(10,22,35,.78) 100%);font-size:14px;line-height:1.5}
+.pcard .cap b{display:block;font-weight:500;font-size:15px;margin-bottom:3px}
+.pcard .cap span{color:rgba(255,255,255,.78);font-size:13px}
+@media(max-width:760px){.pgrid{grid-template-columns:1fr;gap:18px;padding-bottom:50px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap hrow">
+    <a class="hbrand" href="https://travel-maker-eg.github.io/preview/destinations/"><img src="https://travel-maker-eg.github.io/preview/media/logo-dark.png" alt="Travel Maker"></a>
+    <nav>
+      <a href="https://travel-maker-eg.github.io/preview/destinations/#destinations">Destinations</a>
+      <a href="transport.html">Transportation</a>
+      <a href="https://travel-maker-eg.github.io/preview/destinations/#plan">Booking</a>
+    </nav>
+    <a class="btn btn-gold" href="https://travel-maker-eg.github.io/preview/destinations/#plan">Plan Your Trip <span class="arrow">&#8594;</span></a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="kicker">Travel Maker &middot; Transportation</div>
+    <h1>Airport Pickup,<br>and a Driver All Week.</h1>
+    <p>A black VIP van and sedans with a driver who knows the roads. We meet you at the terminal, take you between hotels, and drive you to the coast or the Red Sea.</p>
+    <a class="btn btn-gold" href="https://travel-maker-eg.github.io/preview/destinations/#plan">Plan Your Trip <span class="arrow">&#8594;</span></a>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="pgrid">
+    <div class="pcard">
+      <picture>
+        <source srcset="https://travel-maker-eg.github.io/preview/media/vans/van-gem.webp" type="image/webp">
+        <img src="https://travel-maker-eg.github.io/preview/media/vans/van-gem.jpg" alt="Black VIP van parked at the Grand Egyptian Museum with the pyramids behind" width="736" height="736" fetchpriority="high" decoding="async">
+      </picture>
+      <div class="cap"><b>The VIP van</b><span>Our own van at the Grand Egyptian Museum, Cairo.</span></div>
+    </div>
+    <div class="pcard">
+      <picture>
+        <source srcset="https://travel-maker-eg.github.io/preview/media/vans/van-interior.webp" type="image/webp">
+        <img src="https://travel-maker-eg.github.io/preview/media/vans/van-interior.jpg" alt="The van's interior: cream leather captain seats with the sliding door open" width="720" height="1280" loading="lazy" decoding="async" style="object-position:center 58%">
+      </picture>
+      <div class="cap"><b>Inside</b><span>Cream leather captain seats, air conditioning, room for the luggage.</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap dbody">
+  <div>
+    <h2>What we arrange</h2>
+    <ul>
+      <li>Airport transfers to and from Cairo International, Hurghada, Sharm El Sheikh and Luxor</li>
+      <li>Hotel to hotel, and the drive between cities</li>
+      <li>A car and driver by the day, for as long as you need it</li>
+      <li>Groups and families in the VIP van, with the luggage</li>
+      <li>Day trips out of the city: the pyramids, Alexandria, the Red Sea</li>
+    </ul>
+
+    <h2>How it works</h2>
+    <p>Tell us the dates, the flight and where you are staying. We quote the trip before you travel, and the same driver stays with you for the length of the booking. Airport pickups are timed to the flight, so a delay does not leave you waiting on the pavement.</p>
+
+    <h2>Vehicles</h2>
+    <ul>
+      <li>VIP van &mdash; captain seats in cream leather, air conditioning, luggage in the back</li>
+      <li>Sedan &mdash; for a couple or a short city run</li>
+      <li>Larger vehicles for groups on request</li>
+    </ul>
+
+    <p class="note">Transportation is priced per trip and agreed with you before you book. Nothing is charged from this page.</p>
+  </div>
+  <aside class="aside">
+    <h3>Need a car and driver?</h3>
+    <p>Send the dates, the flight number and where you are staying. We come back with the car and one price.</p>
+    <a class="btn btn-gold" href="https://travel-maker-eg.github.io/preview/destinations/?dest=not-sure#plan">Plan Your Trip <span class="arrow">&#8594;</span></a>
+    <p class="credit">Photographs: Travel Maker&rsquo;s own.</p>
+  </aside>
+</div>
+
+<section class="wrap" style="padding-bottom:76px">
+  <div class="cta">
+    <div>
+      <div class="kicker">One team, one thread</div>
+      <h2>Your Journey, Perfectly Planned.</h2>
+      <p>From airport arrival to departure, we arrange every detail of your Egypt experience.</p>
+      <a class="btn btn-gold" href="https://travel-maker-eg.github.io/preview/destinations/#plan">Plan My Trip <span class="arrow">&#8594;</span></a>
+    </div>
+    <div class="svc">
+      <div><span class="dot"></span><div><b>Accommodation</b><span class="t">Serviced apartments, hotels and villas, checked before every arrival</span></div></div>
+      <div><span class="dot"></span><div><b>Transportation</b><span class="t">Airport transfers, city to city, or a car by the day</span></div></div>
+      <div><span class="dot"></span><div><b>Events</b><span class="t">Rooftops, restaurants and tables for a group</span></div></div>
+      <div><span class="dot"></span><div><b>Nightlife</b><span class="t">Where it exists, arranged and booked for you</span></div></div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="frow">
+      <div class="fbrand"><img src="https://travel-maker-eg.github.io/preview/media/logo-dark.png" alt="Travel Maker"></div>
+      <div class="fmeta">
+        <span>WhatsApp <b>+20 104 434 4942</b></span>
+        <a href="https://www.instagram.com/travel_maker132025/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.facebook.com/profile.php?id=61573571586243" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://www.tiktok.com/@travel.maker0" target="_blank" rel="noopener">TikTok</a>
+      </div>
+    </div>
+    <div class="copy">
+      <span>&copy; 2026 Travel Maker &middot; Cairo &middot; North Coast &middot; El Gouna &middot; Sharm El Sheikh &middot; Hurghada &middot; Luxor &amp; Aswan</span>
+      <span>Preview page &mdash; the live site is unchanged.</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
