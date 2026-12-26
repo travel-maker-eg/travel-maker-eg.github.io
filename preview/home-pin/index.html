@@ -207,6 +207,79 @@ footer{background:var(--cream);border-top:1px solid var(--line);padding:42px 0 3
   .offer .txt{padding:32px 24px}
   .copy{flex-direction:column;gap:8px}
 }
+
+/* ---------- journey cta + booking ---------- */
+.jr{padding:6px 0 74px}
+.jr .band{position:relative;overflow:hidden;background:var(--navy);color:#fff;border-radius:24px;
+  padding:54px 50px;display:grid;grid-template-columns:1.02fr .98fr;gap:48px;align-items:center}
+.jr .band:after{content:"";position:absolute;right:-120px;top:-140px;width:380px;height:380px;border-radius:50%;
+  background:radial-gradient(circle,rgba(241,119,36,.20),rgba(241,119,36,0) 68%);pointer-events:none}
+.jr .kicker{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--orange);font-weight:500}
+.jr .band h2{margin:16px 0 0;font-size:clamp(30px,3.5vw,44px);line-height:1.04;letter-spacing:-.025em}
+.jr .band p{margin:16px 0 28px;font-size:15.5px;line-height:1.65;color:rgba(255,255,255,.8);max-width:400px}
+.jr .pill-cta{background:var(--orange);color:#fff;padding:15px 26px;box-shadow:0 14px 30px rgba(241,119,36,.3)}
+.jr .grid4{position:relative;display:grid;grid-template-columns:1fr 1fr;
+  border-top:1px solid rgba(255,255,255,.14);border-left:1px solid rgba(255,255,255,.14)}
+.jr .grid4 div{padding:22px 22px 24px;border-right:1px solid rgba(255,255,255,.14);border-bottom:1px solid rgba(255,255,255,.14)}
+.jr .grid4 em{font-style:normal;font-size:10.5px;letter-spacing:.2em;color:rgba(255,255,255,.45)}
+.jr .grid4 b{display:block;margin:11px 0 6px;font-size:15.5px;font-weight:500;letter-spacing:-.01em}
+.jr .grid4 span{font-size:12.5px;line-height:1.5;color:rgba(255,255,255,.6)}
+
+.jr .formwrap{margin-top:30px;background:var(--paper);border:1px solid var(--line);border-radius:24px;overflow:hidden;
+  display:grid;grid-template-columns:1fr 336px;box-shadow:0 26px 64px rgba(9,28,38,.08)}
+.jr .fields{padding:40px 42px 34px}
+.jr .fhead{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:30px}
+.jr .fhead h3{margin:10px 0 0;font-size:clamp(24px,2.4vw,30px);letter-spacing:-.02em;line-height:1.1}
+.jr .fhead p{margin:8px 0 0;font-size:14px;color:var(--muted);max-width:420px;line-height:1.6}
+.jr .grp{margin-bottom:26px}
+.jr .grp:last-child{margin-bottom:0}
+.jr .grp>h4{margin:0 0 16px;display:flex;align-items:center;gap:14px;font-size:10.5px;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--muted);font-weight:500}
+.jr .grp>h4:after{content:"";flex:1;height:1px;background:var(--line)}
+.jr .row{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px}
+.jr .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px 18px}
+.jr .f{display:block}
+.jr label{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.jr input[type=text],.jr input[type=tel],.jr input[type=email],.jr input[type=date],.jr input[type=number],.jr select,.jr textarea{
+  width:100%;font:inherit;font-size:14.5px;color:var(--ink);background:#fff;border:1px solid var(--line);
+  border-radius:12px;padding:12px 14px;outline:none;transition:border-color .18s ease,box-shadow .18s ease}
+.jr input:focus,.jr select:focus,.jr textarea:focus{border-color:var(--orange);box-shadow:0 0 0 3px rgba(241,119,36,.14)}
+.jr textarea{min-height:88px;resize:vertical}
+.jr .checks{display:flex;flex-wrap:wrap;gap:10px 18px}
+.jr .checks label{display:flex;align-items:center;gap:8px;margin:0;font-size:14px;letter-spacing:0;text-transform:none;color:var(--ink)}
+.jr .checks input{width:16px;height:16px;accent-color:var(--orange)}
+
+.jr .rail{background:var(--navy);color:#fff;padding:40px 32px 34px;display:flex;flex-direction:column}
+.jr .rail>div{display:flex;flex-direction:column;flex:1}
+.jr .rail h5{margin:0 0 14px;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--orange);font-weight:500}
+.jr .rail .sum{font-size:14.5px;line-height:1.75;color:rgba(255,255,255,.82)}
+.jr .rail .sum i{display:block;font-style:normal;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
+  color:rgba(255,255,255,.42);margin-bottom:2px}
+.jr .rail .sum div{margin-bottom:16px}
+.jr .rail .note{margin-top:auto;padding-top:22px;font-size:12px;line-height:1.6;color:rgba(255,255,255,.5)}
+.jr .submit{margin-top:22px;width:100%;justify-content:center;background:var(--orange);color:#fff;
+  padding:16px 20px;box-shadow:0 14px 30px rgba(241,119,36,.28)}
+.jr .submit:hover{transform:translateY(-1px)}
+#bk-done{display:none}
+.jr .done h6{margin:0 0 10px;font-size:19px;font-weight:500;letter-spacing:-.01em}
+.jr .done .ref{color:var(--orange)}
+.jr .done p{font-size:13px;line-height:1.6;color:rgba(255,255,255,.72);margin:0 0 16px}
+.jr .done a.pill{width:100%;justify-content:center;margin-bottom:10px;background:#fff;color:var(--navy);padding:14px 18px}
+.jr .done a.pill.tel{width:100%;justify-content:center;background:transparent;border:1px solid rgba(255,255,255,.3);color:#fff;padding:13px 18px;font-size:13.5px}
+@media(max-width:1080px){
+  .jr .band{grid-template-columns:1fr;gap:34px;padding:44px 36px}
+  .jr .formwrap{grid-template-columns:1fr}
+  .jr .rail{padding:32px 30px}
+}
+@media(max-width:760px){
+  .jr{padding-bottom:56px}
+  .jr .band{padding:34px 24px;border-radius:20px}
+  .jr .grid4{grid-template-columns:1fr}
+  .jr .fields{padding:26px 22px}
+  .jr .row,.jr .row3{grid-template-columns:1fr}
+  .jr .fhead{flex-direction:column;align-items:flex-start;gap:0}
+}
+
 </style>
 </head>
 <body>
@@ -218,6 +291,7 @@ footer{background:var(--cream);border-top:1px solid var(--line);padding:42px 0 3
       <a class="on" href="#top">Home</a>
       <a href="#destinations">Destinations</a>
       <a href="#services">Services</a>
+      <a href="#plan">Booking</a>
       <a href="#offer">Contact</a>
     </nav>
     <div class="nav-right">
@@ -373,6 +447,128 @@ footer{background:var(--cream);border-top:1px solid var(--line);padding:42px 0 3
   </div>
 </section>
 
+
+<div class="wrap jr" id="plan">
+  <div class="band">
+    <div>
+      <div class="kicker">One team, one thread</div>
+      <h2>Your Journey,<br>Perfectly Planned.</h2>
+      <p>From airport arrival to departure, we arrange every detail of your Egypt experience.</p>
+      <a class="pill pill-cta" href="#bookform">Plan My Trip <span class="arrow">&#8594;</span></a>
+    </div>
+    <div class="grid4">
+      <div><em>01</em><b>Accommodation</b><span>Serviced apartments, hotels and villas, checked before every arrival</span></div>
+      <div><em>02</em><b>Transportation</b><span>Airport transfers, city to city, or a car by the day</span></div>
+      <div><em>03</em><b>Events</b><span>Rooftops, restaurants and tables for a group</span></div>
+      <div><em>04</em><b>Nightlife</b><span>Where it exists, arranged and booked for you</span></div>
+    </div>
+  </div>
+
+  <form class="formwrap" id="bookform" novalidate>
+    <div class="fields">
+      <div class="fhead">
+        <div>
+          <div class="kicker">Booking</div>
+          <h3>Plan Your Trip</h3>
+          <p>Tell us the dates and who is coming. We come back with the stays, cars and experiences that fit, and one price agreed before anything is paid.</p>
+        </div>
+      </div>
+
+      <div class="grp">
+        <h4>The trip</h4>
+        <div class="row">
+          <span class="f"><label for="bk-dest">Destination</label>
+            <select id="bk-dest">
+              <option value="Cairo">Cairo</option>
+              <option value="Alexandria">Alexandria</option>
+              <option value="North Coast">North Coast</option>
+              <option value="El Gouna">El Gouna</option>
+              <option value="Not sure yet">Not sure yet</option>
+            </select>
+          </span>
+          <span class="f"><label for="bk-acc">Accommodation preference</label>
+            <select id="bk-acc">
+              <option>Serviced apartment</option>
+              <option>Hotel</option>
+              <option>Villa</option>
+              <option>No accommodation needed</option>
+            </select>
+          </span>
+        </div>
+      </div>
+
+      <div class="grp">
+        <h4>Dates and travellers</h4>
+        <div class="row">
+          <span class="f"><label for="bk-arr">Arrival date</label><input id="bk-arr" type="date" required></span>
+          <span class="f"><label for="bk-dep">Departure date</label><input id="bk-dep" type="date" required></span>
+        </div>
+        <div class="row" style="margin-top:16px">
+          <span class="f"><label for="bk-adults">Adults</label><input id="bk-adults" type="number" min="1" max="20" value="2" required></span>
+          <span class="f"><label for="bk-kids">Children</label><input id="bk-kids" type="number" min="0" max="20" value="0"></span>
+        </div>
+      </div>
+
+      <div class="grp">
+        <h4>What you need</h4>
+        <div class="f" style="margin-bottom:18px">
+          <label>Transportation</label>
+          <div class="checks">
+            <label><input type="checkbox" name="bkt" value="Airport transfer"> Airport transfer</label>
+            <label><input type="checkbox" name="bkt" value="Car by the day"> Car by the day</label>
+            <label><input type="checkbox" name="bkt" value="City to city"> City to city</label>
+            <label><input type="checkbox" name="bkt" value="No transport"> No transport</label>
+          </div>
+        </div>
+        <span class="f"><label for="bk-ev">Events &amp; nightlife preferences</label>
+          <textarea id="bk-ev" placeholder="Rooftop dinner, a boat day, a table for eight..."></textarea>
+        </span>
+        <span class="f" style="display:block;margin-top:16px"><label for="bk-budget">Estimated budget</label>
+          <select id="bk-budget">
+            <option>Under $1,000</option>
+            <option>$1,000 – $2,500</option>
+            <option>$2,500 – $5,000</option>
+            <option>$5,000 – $10,000</option>
+            <option>Above $10,000</option>
+          </select>
+        </span>
+      </div>
+
+      <div class="grp">
+        <h4>Contact</h4>
+        <div class="row">
+          <span class="f"><label for="bk-name">Name</label><input id="bk-name" type="text" autocomplete="name" required></span>
+          <span class="f"><label for="bk-phone">Phone (WhatsApp)</label><input id="bk-phone" type="tel" autocomplete="tel" placeholder="+20 100 000 0000" required></span>
+        </div>
+        <div class="row" style="margin-top:16px">
+          <span class="f"><label for="bk-email">Email (optional)</label><input id="bk-email" type="email" autocomplete="email"></span>
+        </div>
+      </div>
+    </div>
+
+    <aside class="rail">
+      <div id="bk-live">
+        <h5>Your request</h5>
+        <div class="sum">
+          <div><i>Trip</i><span id="bk-s1">Cairo &middot; dates to pick</span></div>
+          <div><i>Travellers</i><span id="bk-s2">2 adults</span></div>
+          <div><i>Needs</i><span id="bk-s3">Accommodation only</span></div>
+        </div>
+        <p class="note">Price and availability are confirmed before any payment. Your details go to the Travel Maker team on WhatsApp only, and every request gets its own reference.</p>
+        <button class="pill submit" type="submit">Send request <span class="arrow">&#8594;</span></button>
+      </div>
+
+      <div class="done" id="bk-done">
+        <h6>Request ready &mdash; <span class="ref" id="bk-ref"></span></h6>
+        <p id="bk-summary"></p>
+        <p>One last step: send it on WhatsApp so it reaches the team. Keep the reference in the message.</p>
+        <a class="pill" id="bk-wa" href="https://wa.me/201044344942" target="_blank" rel="noopener">Send on WhatsApp <span class="arrow">&#8594;</span></a>
+        <a class="pill tel" href="tel:+201044344942">Call +20 104 434 4942</a>
+      </div>
+    </aside>
+  </form>
+</div>
+
 <section id="services">
   <div class="wrap">
     <div class="headrow">
@@ -522,6 +718,48 @@ footer{background:var(--cream);border-top:1px solid var(--line);padding:42px 0 3
   },{passive:true});
 
   render(); restart();
+})();
+</script>
+<script>
+(function(){
+  var f=document.getElementById('bookform');
+  if(!f) return;
+  var g=function(id){return (document.getElementById(id).value||'').trim();};
+  function trips(){return [].slice.call(f.querySelectorAll('input[name=bkt]:checked')).map(function(c){return c.value;});}
+  function refresh(){
+    var d=document.getElementById('bk-dest');
+    var a=g('bk-arr'), b=g('bk-dep');
+    document.getElementById('bk-s1').textContent=d.value+(a&&b?(' \u00b7 '+a+' to '+b):' \u00b7 dates to pick');
+    var ad=g('bk-adults')||'2', kd=g('bk-kids')||'0';
+    document.getElementById('bk-s2').textContent=ad+' adult'+(ad==='1'?'':'s')+(kd&&kd!=='0'?(', '+kd+' children'):'');
+    var t=trips();
+    document.getElementById('bk-s3').textContent=(t.length?t.join(', '):'Accommodation only');
+  }
+  f.addEventListener('input',refresh);
+  f.addEventListener('change',refresh);
+  refresh();
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(!f.reportValidity()) return;
+    var ref='TM-'+Math.random().toString(36).slice(2,6).toUpperCase();
+    var d=document.getElementById('bk-dest');
+    var msg='Travel Maker booking request '+ref
+      +'\nDestination: '+d.value
+      +'\nArrival: '+g('bk-arr')+'  Departure: '+g('bk-dep')
+      +'\nTravellers: '+g('bk-adults')+' adults, '+g('bk-kids')+' children'
+      +'\nAccommodation: '+document.getElementById('bk-acc').value
+      +'\nTransport: '+(trips().length?trips().join(', '):'none')
+      +'\nEvents & nightlife: '+(g('bk-ev')||'-')
+      +'\nBudget: '+document.getElementById('bk-budget').value
+      +'\nName: '+g('bk-name')
+      +'\nPhone: '+g('bk-phone')
+      +'\nEmail: '+(g('bk-email')||'-');
+    document.getElementById('bk-ref').textContent=ref;
+    document.getElementById('bk-summary').textContent=d.value+' \u00b7 '+g('bk-arr')+' to '+g('bk-dep')+' \u00b7 '+g('bk-adults')+' adults, '+g('bk-kids')+' children';
+    document.getElementById('bk-wa').href='https://wa.me/201044344942?text='+encodeURIComponent(msg);
+    document.getElementById('bk-live').style.display='none';
+    document.getElementById('bk-done').style.display='flex';
+  });
 })();
 </script>
 </body>
