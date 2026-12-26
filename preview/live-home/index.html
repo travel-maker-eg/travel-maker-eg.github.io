@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Travel Maker — Apartments, cars and venues across Egypt</title>
+<meta name="description" content="Furnished apartments, cars and drivers, venues and occasions across Egypt. One team, one thread, one price agreed before anything is paid.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --dk:#0c0e10; --dk2:#121518; --ivory:#f5f2ec; --mute:#a8a29a;
+  --line:#efe8e1; --dkline:rgba(255,255,255,.14); --accent:#f17724;
+  --dark:#14181c; --ink:#14181c; --ink2:#6b6158; --muted:#9a9089; --sand:#fdf7f2; --line2:#efe8e1;
+  --sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;
+  --disp:'Anton','Arial Narrow',Impact,sans-serif;
+  --w:1240px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--dk);color:var(--ivory);font-family:var(--sans);font-size:16px;line-height:1.55;
+  -webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font-family:inherit}
+.wrap{width:100%;max-width:var(--w);margin:0 auto;padding:0 40px}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:min(94vh,880px);overflow:hidden;background:#080a0b;display:flex;flex-direction:column}
+.hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;
+  transition:opacity .9s ease,transform 1.4s ease;transform:scale(1.05)}
+.hero .bg.on{opacity:1;transform:scale(1)}
+.veil{position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,rgba(6,8,10,.9) 0%,rgba(6,8,10,.62) 40%,rgba(6,8,10,.3) 66%,rgba(6,8,10,.66) 100%),
+             linear-gradient(180deg,rgba(6,8,10,.66) 0%,rgba(6,8,10,.08) 26%,rgba(6,8,10,.3) 62%,rgba(6,8,10,.9) 100%)}
+
+.nav{position:relative;z-index:6;display:flex;align-items:center;gap:26px;padding:26px 40px}
+.nav .brand img{height:26px;filter:brightness(0) invert(1);opacity:.95}
+.nav .sep{width:1px;height:20px;background:rgba(255,255,255,.28);flex:none}
+.nav .links{display:flex;align-items:center;gap:26px}
+.nav .links a{position:relative;text-decoration:none;font-size:10.5px;font-weight:500;letter-spacing:.2em;
+  text-transform:uppercase;color:rgba(255,255,255,.7);padding:6px 0}
+.nav .links a:after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--accent);
+  transition:width .22s ease}
+.nav .links a:hover,.nav .links a.on{color:#fff}
+.nav .links a:hover:after,.nav .links a.on:after{width:16px}
+.nav .right{margin-left:auto;display:flex;align-items:center;gap:10px}
+.nav .ico{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.24);display:grid;
+  place-items:center;color:#fff;text-decoration:none;background:transparent;cursor:pointer}
+.nav .ico:hover{background:rgba(255,255,255,.1)}
+.nav .cta{border:1px solid rgba(255,255,255,.34);border-radius:999px;padding:10px 18px;font-size:10.5px;
+  letter-spacing:.18em;text-transform:uppercase;color:#fff;text-decoration:none;font-weight:500}
+.nav .cta:hover{background:rgba(255,255,255,.12)}
+.burger{display:none;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.24);
+  background:transparent;color:#fff;place-items:center;cursor:pointer;margin-left:auto}
+
+.stage{position:relative;z-index:5;flex:1;display:grid;grid-template-columns:minmax(0,1fr) auto;
+  align-items:end;gap:48px;padding:40px 40px 26px;max-width:var(--w);width:100%;margin:0 auto}
+.copy{max-width:560px;min-width:0}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:10px;letter-spacing:.24em;
+  text-transform:uppercase;color:rgba(255,255,255,.72)}
+.eyebrow:before{content:"";width:22px;height:1px;background:var(--accent)}
+.copy h1{margin:16px 0 0;font-family:var(--disp);font-weight:400;text-transform:uppercase;
+  font-size:clamp(52px,7.1vw,104px);line-height:.88;letter-spacing:.005em;color:#fff;overflow-wrap:normal}
+.copy .sub{margin:16px 0 0;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.66)}
+.copy .line{margin:20px 0 0;font-size:14.5px;line-height:1.6;color:rgba(255,255,255,.72);max-width:430px}
+.acts{display:flex;align-items:center;gap:12px;margin-top:28px}
+.act-round{width:54px;height:54px;border-radius:50%;border:0;background:var(--accent);color:#fff;
+  display:grid;place-items:center;cursor:pointer;flex:none;transition:filter .18s ease}
+.act-round:hover{filter:brightness(1.08)}
+.act-line{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(255,255,255,.34);
+  border-radius:999px;padding:15px 24px;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;
+  color:#fff;text-decoration:none;font-weight:500;background:transparent}
+.act-line:hover{background:rgba(255,255,255,.1)}
+
+.cards{display:flex;gap:14px;align-items:flex-end}
+.dcard{position:relative;display:block;width:clamp(104px,10.5vw,134px);aspect-ratio:.5;border-radius:12px;
+  overflow:hidden;background:#15181b;border:1px solid rgba(255,255,255,.12);cursor:pointer;padding:0;
+  text-align:left;transition:border-color .22s ease,transform .3s ease}
+.dcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.22,.61,.36,1)}
+.dcard:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,8,10,0) 34%,rgba(6,8,10,.55) 66%,rgba(6,8,10,.9) 100%)}
+.dcard .txt{position:absolute;left:12px;right:12px;bottom:12px;z-index:2;color:#fff}
+.dcard .lbl{display:block;font-size:8px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.62);
+  margin-bottom:5px}
+.dcard .nm{display:block;font-size:12.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;line-height:1.2}
+.dcard:hover{border-color:rgba(255,255,255,.34)}
+.dcard:hover img{transform:scale(1.05)}
+.dcard.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+
+.hfoot{position:relative;z-index:5;display:flex;align-items:center;gap:22px;padding:0 40px 30px;
+  max-width:var(--w);width:100%;margin:0 auto}
+.prog{position:relative;flex:1;height:1px;background:rgba(255,255,255,.2)}
+.prog i{position:absolute;top:-2px;left:0;width:6px;height:6px;border-radius:50%;background:var(--accent);
+  transition:left .4s cubic-bezier(.22,.61,.36,1)}
+.harrows{display:flex;gap:10px}
+.harrows button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.26);
+  background:transparent;color:#fff;display:grid;place-items:center;cursor:pointer}
+.harrows button:hover{background:rgba(255,255,255,.12)}
+.num{font-family:var(--disp);font-size:32px;line-height:1;color:#fff;letter-spacing:.02em;
+  font-variant-numeric:tabular-nums;min-width:56px;text-align:right}
+
+/* ---------- search band ---------- */
+.band{padding:38px 40px 0;max-width:var(--w);margin:0 auto}
+.barwrap{position:static;margin:0}
+.sbar{box-shadow:0 30px 60px -30px rgba(0,0,0,.7)}
+.sg .h{color:#9a9089}
+
+/* ---------- sections ---------- */
+.sec{max-width:var(--w);margin:0 auto;padding:82px 40px 0}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:30px}
+.sec-head h2{margin:0;font-family:var(--disp);font-weight:400;text-transform:uppercase;
+  font-size:clamp(30px,4.4vw,58px);line-height:.94;letter-spacing:.01em;color:#fff}
+.sec-head p{margin:12px 0 0;font-size:14px;color:var(--mute);max-width:430px}
+.kick{display:inline-flex;align-items:center;gap:10px;font-size:9.5px;letter-spacing:.24em;
+  text-transform:uppercase;color:var(--accent);margin-bottom:16px}
+.kick:before{content:"";width:18px;height:1px;background:var(--accent)}
+
+.sgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.scard{background:var(--dk2);border:1px solid var(--dkline);border-radius:14px;overflow:hidden;
+  display:flex;flex-direction:column}
+.scard .ph{aspect-ratio:16/10;overflow:hidden;background:#181b1e}
+.scard .ph img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.22,.61,.36,1);
+  filter:saturate(.95)}
+.scard:hover .ph img{transform:scale(1.05)}
+.scard .bd{padding:24px 24px 26px;display:flex;flex-direction:column;flex:1}
+.scard h3{margin:0 0 10px;font-family:var(--disp);font-weight:400;text-transform:uppercase;font-size:22px;
+  letter-spacing:.02em;color:#fff}
+.scard p{margin:0 0 18px;font-size:13.5px;line-height:1.65;color:var(--mute)}
+.scard ul{margin:0 0 22px;padding:0;list-style:none}
+.scard li{font-size:12.5px;color:rgba(255,255,255,.74);padding:9px 0;border-top:1px solid var(--dkline);
+  display:flex;gap:10px}
+.scard li:first-child{border-top:0}
+.scard li:before{content:"";width:4px;height:4px;border-radius:50%;background:var(--accent);margin-top:8px;flex:none}
+.scard .go{margin-top:auto;display:inline-flex;align-items:center;gap:9px;font-size:10.5px;font-weight:600;
+  letter-spacing:.18em;text-transform:uppercase;color:#fff;text-decoration:none;
+  border-top:1px solid var(--dkline);padding-top:18px}
+.scard .go span{transition:transform .2s ease;color:var(--accent)}
+.scard .go:hover span{transform:translateX(4px)}
+
+/* ---------- plan ---------- */
+.plan{max-width:var(--w);margin:84px auto 0;padding:0 40px}
+.pband{position:relative;border-radius:16px;overflow:hidden;padding:56px 52px;
+  background:radial-gradient(120% 130% at 88% 0%,#24282d 0%,#14171a 55%,#0e1113 100%);
+  border:1px solid var(--dkline)}
+.pband h2{margin:0 0 14px;font-family:var(--disp);font-weight:400;text-transform:uppercase;
+  font-size:clamp(32px,5vw,64px);line-height:.92;color:#fff}
+.pband p{margin:0 0 26px;color:var(--mute);font-size:14.5px;max-width:460px}
+.pbtn{display:inline-flex;align-items:center;gap:12px;background:var(--accent);color:#fff;border:0;
+  border-radius:999px;padding:16px 28px;font-size:10.5px;font-weight:600;letter-spacing:.18em;
+  text-transform:uppercase;cursor:pointer;text-decoration:none}
+.pbtn:hover{filter:brightness(1.08)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);margin-top:44px;border-top:1px solid var(--dkline)}
+.steps div{padding:24px 22px 0 0;border-right:1px solid var(--dkline)}
+.steps div:last-child{border-right:0}
+.steps em{font-style:normal;display:block;font-size:10px;letter-spacing:.24em;color:var(--accent);margin-bottom:12px}
+.steps b{display:block;font-size:14px;font-weight:600;margin-bottom:6px;color:#fff;text-transform:uppercase;
+  letter-spacing:.06em}
+.steps span{display:block;font-size:12.5px;color:var(--mute);line-height:1.55}
+
+/* ---------- trust + footer ---------- */
+.trust{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;max-width:var(--w);margin:70px auto 0;padding:0 40px}
+.trust div{border-top:1px solid var(--dkline);padding-top:18px}
+.trust b{display:block;font-family:var(--disp);font-weight:400;font-size:24px;letter-spacing:.02em;color:#fff}
+.trust span{display:block;font-size:11.5px;color:var(--mute);margin-top:6px;letter-spacing:.04em}
+
+footer{max-width:var(--w);margin:64px auto 0;padding:0 40px 40px}
+.frow{display:flex;align-items:center;gap:18px;padding:26px 0;border-top:1px solid var(--dkline);flex-wrap:wrap}
+.frow img{height:22px;filter:brightness(0) invert(1);opacity:.85}
+.socials{display:flex;gap:10px;margin-left:auto}
+.socials a{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;
+  border:1px solid var(--dkline);text-decoration:none}
+.socials a:hover{background:rgba(255,255,255,.1)}
+.fmeta{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--mute);text-align:right}
+.fmeta b{font-size:14px;color:#fff;font-weight:600;letter-spacing:.02em}
+.fcopy{display:flex;justify-content:space-between;gap:16px;font-size:11px;color:#6f6a64;flex-wrap:wrap}
+/* ---------- search bar ---------- */
+.barwrap{position:relative;z-index:7;margin:-50px 34px 0}
+.sbar{display:grid;grid-template-columns:1.06fr .94fr .94fr 1fr auto;align-items:center;
+  background:#fff;border-radius:18px;padding:8px 8px 8px 6px;
+  box-shadow:0 26px 54px -22px rgba(74,38,16,.48),0 1px 0 rgba(255,255,255,.8) inset}
+.sg{position:relative;display:flex;align-items:center;gap:11px;padding:11px 18px;border-right:1px solid var(--line);min-width:0}
+.sg.last{border-right:0}
+.sg .ic{color:#8d8379;flex:none;display:flex}
+.sg .box{min-width:0;width:100%}
+.sg .v{display:block;font-size:14.5px;font-weight:600;color:var(--ink);line-height:1.25;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sg .h{display:block;font-size:10.5px;color:var(--muted);margin-top:2px;letter-spacing:.02em}
+.sg select{-webkit-appearance:none;appearance:none;border:0;background:transparent;outline:0;
+  font-family:inherit;font-size:14.5px;font-weight:600;color:var(--ink);padding:0;width:100%;cursor:pointer}
+.sg select::-ms-expand{display:none}
+.sg input[type=date]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;padding:0}
+.sg .tbtn{border:0;background:transparent;padding:0;margin:0;text-align:left;width:100%;cursor:pointer}
+.sg:focus-within .h{color:var(--accent)}
+.sgo{width:52px;height:52px;border-radius:14px;border:0;background:var(--dark);color:#fff;
+  display:grid;place-items:center;cursor:pointer;margin-left:8px;transition:background .18s ease}
+.sgo:hover{background:#000}
+.tpop{position:absolute;left:4px;top:calc(100% + 12px);width:264px;background:#fff;border:1px solid var(--line);
+  border-radius:16px;box-shadow:0 28px 60px -20px rgba(74,38,16,.36);padding:14px 18px 16px;z-index:20}
+.tpop[hidden]{display:none}
+.trow{display:flex;align-items:center;justify-content:space-between;padding:10px 0;font-size:14px}
+.trow b{font-weight:600}
+.step{display:flex;align-items:center;gap:12px}
+.step button{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:#fff;
+  color:var(--ink);font-size:15px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0}
+.step button:hover{border-color:#c9bdb2}
+.step button:disabled{opacity:.28;cursor:default;border-color:var(--line)}
+.step i{font-style:normal;min-width:16px;text-align:center;font-weight:600;font-size:14px}
+.tdone{width:100%;margin-top:10px;border:0;border-radius:999px;background:var(--dark);color:#fff;
+  font-size:13px;font-weight:500;padding:11px;cursor:pointer}
+
+/* ---------- booking overlay ---------- */
+.ov{position:fixed;inset:0;z-index:60;display:none}
+.ov.open{display:block}
+.ov-bg{position:absolute;inset:0;background:rgba(20,12,7,.55);backdrop-filter:blur(3px)}
+.ov-panel{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(980px,calc(100vw - 32px));
+  max-height:calc(100vh - 40px);overflow:auto;background:#fff;border-radius:24px;
+  box-shadow:0 50px 100px -30px rgba(20,10,4,.6)}
+.ov-x{position:absolute;top:14px;right:16px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);
+  background:#fff;font-size:18px;line-height:1;cursor:pointer;color:#3d352f;z-index:3}
+.ov-head{padding:30px 34px 6px}
+.ov-head h3{margin:0 0 8px;font-family:var(--serif);font-weight:500;font-size:30px;letter-spacing:-.015em}
+.ov-head p{margin:0;color:var(--ink2);font-size:14px;max-width:560px}
+.ov-body{display:grid;grid-template-columns:1.25fr .85fr;gap:28px;padding:22px 34px 34px}
+.grp{margin-bottom:22px}
+.grp h4{margin:0 0 12px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#a2938a;font-weight:600}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.row2 + .row2{margin-top:14px}
+.fld{display:flex;flex-direction:column;gap:6px;min-width:0}
+.fld label{font-size:11.5px;color:#6b6158;font-weight:500}
+.fld input,.fld select,.fld textarea{font-family:inherit;font-size:14px;color:var(--ink);background:var(--sand);
+  border:1px solid var(--line);border-radius:11px;padding:11px 13px;width:100%;outline:0}
+.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:#d8c6b6;background:#fff}
+.fld textarea{resize:vertical;min-height:74px}
+.checks{display:flex;flex-wrap:wrap;gap:8px}
+.checks label{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;background:var(--sand);
+  border:1px solid var(--line);border-radius:999px;padding:8px 13px;cursor:pointer;color:#3d352f}
+.checks input{accent-color:var(--accent);width:15px;height:15px;padding:0;margin:0;flex:none;border:0;background:none}
+.checks label{white-space:nowrap}
+.rail{background:var(--sand);border:1px solid var(--line);border-radius:18px;padding:20px 20px 22px;height:fit-content}
+.rail h5{margin:0 0 14px;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:#a2938a}
+.sum div{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px dashed #e4d8cd;font-size:13px}
+.sum div:last-child{border-bottom:0}
+.sum i{font-style:normal;color:#8a7d72;flex:none}
+.sum span{text-align:right;font-weight:500}
+.how{margin:18px 0 20px;font-size:12px;color:#7d7168}
+.how ol{margin:8px 0 0;padding-left:18px}
+.how li{margin-bottom:5px;line-height:1.5}
+.rail .send{width:100%;justify-content:center}
+.err{margin:10px 0 0;font-size:12px;color:#c0392b;display:none}
+.err.on{display:block}
+.done{display:none}
+.done.on{display:block}
+.done h6{margin:0 0 10px;font-size:14px}
+.done .ref{font-weight:600;color:var(--accent)}
+.done p{font-size:12.5px;color:#6b6158;line-height:1.6}
+.done a{display:block;text-align:center;margin-top:10px}
+.done .tel{background:#fff;color:var(--ink);border:1px solid var(--line)}
+
+
+
+/* ---------- overlay surface fixes ---------- */
+.ov-panel{color:var(--ink)}
+.ov-panel .pill{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:999px;
+  background:var(--accent);color:#fff;padding:14px 22px;font-size:12.5px;font-weight:600;cursor:pointer;
+  text-decoration:none;line-height:1}
+.ov-panel .pill:hover{filter:brightness(1.06)}
+.ov-panel .pill.tel{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.ov-panel .rail .send{width:100%;margin-top:6px}
+
+/* ---------- responsive ---------- */
+@media(max-width:1080px){
+  .stage{grid-template-columns:1fr;gap:26px;padding-bottom:18px}
+  .cards{order:2}
+  .dcard{width:clamp(100px,22vw,150px)}
+  .sgrid{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .steps div:nth-child(2){border-right:0}
+  .trust{grid-template-columns:1fr 1fr}
+  .sbar{grid-template-columns:1fr 1fr}
+  .sg:nth-child(1),.sg:nth-child(2){border-bottom:1px solid var(--line)}
+  .sg:nth-child(2){border-right:0}
+  .sg.last{border-bottom:1px solid var(--line)}
+  .sgo{grid-column:1/-1;width:100%;margin:6px 0 0;border-radius:12px;height:46px}
+  .ov-body{grid-template-columns:1fr;gap:20px}
+}
+@media(max-width:820px){
+  .nav{padding:18px 20px;gap:14px}
+  .nav .links,.nav .sep,.nav .cta{display:none}
+  .burger{display:grid}
+  .stage{padding:20px 20px 14px}
+  .hfoot{padding:0 20px 22px;gap:14px}
+  .num{font-size:26px;min-width:44px}
+  .wrap{padding:0 20px}
+  .band{padding:26px 20px 0}
+  .sec{padding:56px 20px 0}
+  .plan{margin-top:56px;padding:0 20px}
+  .pband{padding:32px 24px;border-radius:14px}
+  .steps{grid-template-columns:1fr;margin-top:30px}
+  .steps div{border-right:0;border-top:1px solid var(--dkline);padding:16px 0 0}
+  .trust{margin-top:48px;padding:0 20px;gap:14px}
+  footer{padding:0 20px 30px;margin-top:44px}
+  .fmeta{text-align:left;width:100%}
+  .fcopy{flex-direction:column;gap:4px}
+  .sec-head{flex-direction:column;align-items:flex-start;gap:14px}
+  .ov-head{padding:26px 22px 4px}
+  .ov-body{padding:18px 22px 26px}
+  .ov-head h3{font-size:25px}
+}
+@media(max-width:560px){
+  .copy h1{font-size:clamp(46px,13vw,64px)}
+  .copy .line{font-size:13.5px}
+  .act-round{width:48px;height:48px}
+  .act-line{padding:13px 18px;font-size:9.5px}
+  .cards{gap:8px}
+  .dcard{width:calc((100% - 24px)/4);aspect-ratio:.5;border-radius:9px}
+  .dcard .txt{left:8px;right:8px;bottom:9px}
+  .dcard .nm{font-size:9.5px}
+  .dcard .lbl{font-size:7px;letter-spacing:.12em}
+  .sbar{grid-template-columns:1fr 1fr;padding:6px}
+  .sg{padding:10px 12px;border-right:1px solid var(--line)}
+  .sg:nth-child(1){grid-column:1/-1;border-right:0;border-bottom:1px solid var(--line)}
+  .sg:nth-child(2){border-bottom:1px solid var(--line)}
+  .sg:nth-child(3){border-right:0;border-bottom:1px solid var(--line)}
+  .sg.last{border-right:1px solid var(--line);border-bottom:0}
+  .sgo{grid-column:auto;width:100%;height:56px;border-radius:12px;margin:0}
+  .tpop{left:0;width:min(280px,calc(100vw - 60px))}
+  .row2{grid-template-columns:1fr}
+  .trust{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="hero" id="top">
+  <img class="bg on" data-i="0" src="https://travel-maker-eg.github.io/preview/media/dest6/cairo.jpg" alt="">
+  <img class="bg" data-i="1" src="https://travel-maker-eg.github.io/preview/media/areas/alexandria.jpg" alt="">
+  <img class="bg" data-i="2" src="https://travel-maker-eg.github.io/preview/media/dest6/north-coast.jpg" alt="">
+  <img class="bg" data-i="3" src="https://travel-maker-eg.github.io/preview/media/dest6/el-gouna.jpg" alt="">
+  <div class="veil"></div>
+
+  <header class="nav">
+    <a class="brand" href="#top"><img src="https://travel-maker-eg.github.io/preview/media/logo-dark.png" alt="Travel Maker"></a>
+    <span class="sep"></span>
+    <nav class="links">
+      <a class="on" href="#top">Home</a>
+      <a href="/preview/destinations/">Destinations</a>
+      <a href="/apartment/">Apartments</a>
+      <a href="/transport/">Transport</a>
+      <a href="/venue/">Venues</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="right">
+      <a class="ico" href="https://wa.me/201044344942" target="_blank" rel="noopener" aria-label="WhatsApp">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.5a8.4 8.4 0 0 0-7.2 12.7L3.6 20.5l4.4-1.1A8.4 8.4 0 1 0 12 3.5Zm4.6 11.7c-.2.5-1.1 1-1.6 1.1-.4.1-1 .1-1.6-.1a9 9 0 0 1-4.6-4c-.4-.7-.7-1.4-.6-2 .1-.6.5-1 .8-1.2.2-.2.4-.2.6-.2h.5c.2 0 .3.1.4.4l.6 1.4c.1.2 0 .4-.1.5l-.4.5c-.1.2-.2.3 0 .6.4.7 1.4 1.6 2.1 1.9.3.1.4.1.6-.1l.6-.6c.2-.2.3-.1.5 0l1.4.7c.2.1.3.2.3.3 0 .2 0 .5-.1.8Z"/></svg>
+      </a>
+      <a class="cta js-book" href="#bookform">Plan a trip</a>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="stage">
+    <div class="copy">
+      <span class="eyebrow" id="h-eyebrow">Cairo, Egypt</span>
+      <h1 id="h-name">Cairo</h1>
+      <p class="sub" id="h-sub">Zamalek · New Cairo · Maadi</p>
+      <p class="line">Furnished apartments, cars and drivers, venues and occasions. One team, one thread, one price agreed up front.</p>
+      <div class="acts">
+        <a class="act-round js-book" id="h-go" href="#bookform" data-dest="Cairo" aria-label="Start a request">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="act-line js-book" id="h-plan" href="#bookform" data-dest="Cairo">Plan Cairo</a>
+      </div>
+    </div>
+
+    <div class="cards" id="cards">
+      <button type="button" class="dcard on" data-i="0" data-dest="Cairo" aria-label="Cairo">
+        <img src="https://travel-maker-eg.github.io/preview/media/dest6/cairo.jpg" alt="Cairo">
+        <span class="txt"><span class="lbl">Egypt</span><span class="nm">Cairo</span></span>
+      </button>
+      <button type="button" class="dcard" data-i="1" data-dest="Alexandria" aria-label="Alexandria">
+        <img src="https://travel-maker-eg.github.io/preview/media/areas/alexandria.jpg" alt="Alexandria">
+        <span class="txt"><span class="lbl">Egypt</span><span class="nm">Alexandria</span></span>
+      </button>
+      <button type="button" class="dcard" data-i="2" data-dest="North Coast" aria-label="North Coast">
+        <img src="https://travel-maker-eg.github.io/preview/media/dest6/north-coast.jpg" alt="North Coast">
+        <span class="txt"><span class="lbl">Egypt</span><span class="nm">North Coast</span></span>
+      </button>
+      <button type="button" class="dcard" data-i="3" data-dest="El Gouna" aria-label="El Gouna">
+        <img src="https://travel-maker-eg.github.io/preview/media/dest6/el-gouna.jpg" alt="El Gouna">
+        <span class="txt"><span class="lbl">Egypt</span><span class="nm">El Gouna</span></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="hfoot" id="destinations">
+    <div class="prog"><i id="prog-dot"></i></div>
+    <div class="harrows">
+      <button type="button" id="h-prev" aria-label="Previous destination">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <button type="button" id="h-next" aria-label="Next destination">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+    <div class="num" id="h-num">01</div>
+  </div>
+</div>
+
+<div class="band">
+  <form class="sbar" id="qbar" role="search" aria-label="Check price" onsubmit="return false">
+    <div class="sg">
+      <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
+      <span class="box">
+        <select id="q-dest" aria-label="Destination">
+          <option>Cairo</option>
+          <option>Alexandria</option>
+          <option>North Coast</option>
+          <option>El Gouna</option>
+          <option>Not sure yet</option>
+        </select>
+        <span class="h">Discover the destination</span>
+      </span>
+    </div>
+    <div class="sg">
+      <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span>
+      <span class="box"><span class="v" id="qv-in">Add date</span><span class="h">Check in</span></span>
+      <input type="date" id="q-in" aria-label="Check in date">
+    </div>
+    <div class="sg">
+      <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span>
+      <span class="box"><span class="v" id="qv-out">Add date</span><span class="h">Check out</span></span>
+      <input type="date" id="q-out" aria-label="Check out date">
+    </div>
+    <div class="sg last">
+      <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M4.6 20.4c1.4-3.7 4.1-5.6 7.4-5.6s6 1.9 7.4 5.6"/></svg></span>
+      <span class="box">
+        <button type="button" class="tbtn" id="q-trav" aria-expanded="false" aria-controls="q-pop"><span class="v" id="qv-trav">2 adults</span></button>
+        <span class="h">Visitors</span>
+      </span>
+      <div class="tpop" id="q-pop" hidden>
+        <div class="trow"><span>Adults</span><span class="step">
+          <button type="button" data-who="a" data-d="-1" aria-label="Fewer adults">−</button>
+          <i id="q-a">2</i>
+          <button type="button" data-who="a" data-d="1" aria-label="More adults">+</button></span></div>
+        <div class="trow"><span>Children</span><span class="step">
+          <button type="button" data-who="k" data-d="-1" aria-label="Fewer children">−</button>
+          <i id="q-k">0</i>
+          <button type="button" data-who="k" data-d="1" aria-label="More children">+</button></span></div>
+        <button type="button" class="tdone" id="q-done">Done</button>
+      </div>
+    </div>
+    <button class="sgo" id="q-go" type="submit" aria-label="Check price">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+    </button>
+  </form>
+</div>
+
+<section class="sec" id="services">
+  <div class="sec-head">
+    <div>
+      <span class="kick">Our services</span>
+      <h2>Three things<br>a trip needs</h2>
+      <p>Accommodation, transport and the evening, arranged by one team with one reference.</p>
+    </div>
+  </div>
+  <div class="sgrid">
+    <article class="scard">
+      <div class="ph"><img src="https://travel-maker-eg.github.io/media/apt-nile-hero-8700dfe3.jpg" alt="Furnished apartment"></div>
+      <div class="bd">
+        <h3>Furnished apartments</h3>
+        <p>Hand-picked places, cleaned and inspected before you arrive. Clear prices, no surprises.</p>
+        <ul>
+          <li>Serviced apartments, hotels and villas</li>
+          <li>Checked before every arrival</li>
+          <li>One price agreed before anything is paid</li>
+        </ul>
+        <a class="go" href="/apartment/">Apartments <span>→</span></a>
+      </div>
+    </article>
+    <article class="scard">
+      <div class="ph"><img src="https://travel-maker-eg.github.io/preview/media/cars/egypt-hiace-front.jpg" alt="Car and driver"></div>
+      <div class="bd">
+        <h3>Cars and drivers</h3>
+        <p>Airport transfers, city to city, or a car by the day, with one price agreed up front.</p>
+        <ul>
+          <li>Airport transfers</li>
+          <li>Car by the day</li>
+          <li>City to city</li>
+        </ul>
+        <a class="go" href="/transport/">Transport <span>→</span></a>
+      </div>
+    </article>
+    <article class="scard">
+      <div class="ph"><img src="https://travel-maker-eg.github.io/preview/media/featured/scalini.jpg" alt="Venue"></div>
+      <div class="bd">
+        <h3>Venues and occasions</h3>
+        <p>Rooftops, restaurants and beach settings, arranged from the first message to the day.</p>
+        <ul>
+          <li>Rooftops and restaurants</li>
+          <li>Beach settings</li>
+          <li>Tables for a group</li>
+        </ul>
+        <a class="go" href="/venue/">Venues <span>→</span></a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="plan" id="plan">
+  <div class="pband">
+    <span class="kick">One team, one thread</span>
+    <h2>Your journey,<br>perfectly planned</h2>
+    <p>From airport arrival to departure, we arrange every detail of your Egypt experience.</p>
+    <a class="pbtn js-book" href="#bookform">Plan my trip
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+    </a>
+    <div class="steps">
+      <div><em>01</em><b>Accommodation</b><span>Serviced apartments, hotels and villas, checked before every arrival</span></div>
+      <div><em>02</em><b>Transportation</b><span>Airport transfers, city to city, or a car by the day</span></div>
+      <div><em>03</em><b>Events</b><span>Rooftops, restaurants and tables for a group</span></div>
+      <div><em>04</em><b>Nightlife</b><span>Where it exists, arranged and booked for you</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="trust">
+  <div><b>3 services</b><span>Stays, transport, venues</span></div>
+  <div><b>4 destinations</b><span>Cairo to El Gouna</span></div>
+  <div><b>1 reference</b><span>Per request, one thread</span></div>
+  <div><b>0 surprises</b><span>Price agreed up front</span></div>
+</div>
+
+<footer id="contact">
+  <div class="frow">
+    <img src="https://travel-maker-eg.github.io/preview/media/logo-dark.png" alt="Travel Maker">
+    <div class="socials">
+      <a href="https://www.instagram.com/travel_maker132025/" target="_blank" rel="noopener" aria-label="Instagram"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1.1" fill="currentColor" stroke="none"/></svg></a>
+      <a href="https://www.facebook.com/profile.php?id=61573571586243" target="_blank" rel="noopener" aria-label="Facebook"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.3h2.5l.4-2.9h-2.9V9c0-.8.2-1.4 1.5-1.4h1.5V5c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.1H8v2.9h2.6V21h2.9Z"/></svg></a>
+      <a href="https://www.tiktok.com/@travel.maker0" target="_blank" rel="noopener" aria-label="TikTok"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M16.5 3h-2.6v11.4a2.3 2.3 0 1 1-2.3-2.3c.2 0 .4 0 .6.1V9.5a4.9 4.9 0 1 0 4.3 4.9V8.6c.8.7 1.9 1.1 3 1.1V7.1c-1.7 0-3-1.3-3-3.1V3Z"/></svg></a>
+      <a href="https://wa.me/201044344942" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.5a8.4 8.4 0 0 0-7.2 12.7L3.6 20.5l4.4-1.1A8.4 8.4 0 1 0 12 3.5Zm4.6 11.7c-.2.5-1.1 1-1.6 1.1-.4.1-1 .1-1.6-.1a9 9 0 0 1-4.6-4c-.4-.7-.7-1.4-.6-2 .1-.6.5-1 .8-1.2.2-.2.4-.2.6-.2h.5c.2 0 .3.1.4.4l.6 1.4c.1.2 0 .4-.1.5l-.4.5c-.1.2-.2.3 0 .6.4.7 1.4 1.6 2.1 1.9.3.1.4.1.6-.1l.6-.6c.2-.2.3-.1.5 0l1.4.7c.2.1.3.2.3.3 0 .2 0 .5-.1.8Z"/></svg></a>
+    </div>
+    <div class="fmeta"><b>+20 104 434 4942</b><span>WhatsApp, every day</span></div>
+  </div>
+  <div class="fcopy">
+    <span>© 2026 Travel Maker · Cairo · Alexandria · North Coast · El Gouna</span>
+    <span><a href="/preview/destinations/">Destinations</a> · <a href="/apartment/">Apartments</a> · <a href="/transport/">Transport</a> · <a href="/venue/">Venues</a></span>
+  </div>
+</footer>
+<div class="ov" id="ov" aria-hidden="true">
+  <div class="ov-bg" data-close></div>
+  <div class="ov-panel" role="dialog" aria-modal="true" aria-labelledby="ov-title">
+    <button type="button" class="ov-x" data-close aria-label="Close">×</button>
+    <form id="bookform" novalidate>
+      <div class="ov-head">
+        <span class="kick">Booking</span>
+        <h3 id="ov-title">Plan your trip</h3>
+        <p>Tell us the dates and who is coming. We come back with the stays, cars and experiences that fit, and one price agreed before anything is paid.</p>
+      </div>
+      <div class="ov-body">
+        <div>
+          <div class="grp">
+            <h4>The trip</h4>
+            <div class="row2">
+              <span class="fld"><label for="bk-dest">Destination</label>
+                <select id="bk-dest">
+                  <option>Cairo</option>
+                  <option>Alexandria</option>
+                  <option>North Coast</option>
+                  <option>El Gouna</option>
+                  <option>Not sure yet</option>
+                </select>
+              </span>
+              <span class="fld"><label for="bk-acc">Accommodation preference</label>
+                <select id="bk-acc">
+                  <option>Serviced apartment</option>
+                  <option>Hotel</option>
+                  <option>Villa</option>
+                  <option>No accommodation needed</option>
+                </select>
+              </span>
+            </div>
+          </div>
+
+          <div class="grp">
+            <h4>Dates and travellers</h4>
+            <div class="row2">
+              <span class="fld"><label for="bk-arr">Arrival date</label><input id="bk-arr" type="date" required></span>
+              <span class="fld"><label for="bk-dep">Departure date</label><input id="bk-dep" type="date" required></span>
+            </div>
+            <div class="row2">
+              <span class="fld"><label for="bk-adults">Adults</label><input id="bk-adults" type="number" min="1" max="20" value="2"></span>
+              <span class="fld"><label for="bk-kids">Children</label><input id="bk-kids" type="number" min="0" max="20" value="0"></span>
+            </div>
+          </div>
+
+          <div class="grp">
+            <h4>What you need</h4>
+            <div class="fld" style="margin-bottom:14px">
+              <label>Transportation</label>
+              <div class="checks">
+                <label><input type="checkbox" name="bkt" value="Airport transfer"> Airport transfer</label>
+                <label><input type="checkbox" name="bkt" value="Car by the day"> Car by the day</label>
+                <label><input type="checkbox" name="bkt" value="City to city"> City to city</label>
+                <label><input type="checkbox" name="bkt" value="No transport"> No transport</label>
+              </div>
+            </div>
+            <span class="fld" style="margin-bottom:14px"><label for="bk-ev">Events &amp; nightlife</label>
+              <textarea id="bk-ev" placeholder="Rooftop dinner, a boat day, a table for eight..."></textarea>
+            </span>
+            <span class="fld"><label for="bk-budget">Estimated budget</label>
+              <select id="bk-budget">
+                <option>Under $1,000</option>
+                <option>$1,000 – $2,500</option>
+                <option>$2,500 – $5,000</option>
+                <option>$5,000 – $10,000</option>
+                <option>Above $10,000</option>
+              </select>
+            </span>
+          </div>
+
+          <div class="grp" style="margin-bottom:0">
+            <h4>Contact</h4>
+            <div class="row2">
+              <span class="fld"><label for="bk-name">Name</label><input id="bk-name" type="text" autocomplete="name" required></span>
+              <span class="fld"><label for="bk-phone">Phone (WhatsApp)</label><input id="bk-phone" type="tel" autocomplete="tel" placeholder="+20 100 000 0000" required></span>
+            </div>
+            <div class="row2">
+              <span class="fld"><label for="bk-email">Email (optional)</label><input id="bk-email" type="email" autocomplete="email"></span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="rail">
+          <div id="bk-live">
+            <h5>Your request</h5>
+            <div class="sum">
+              <div><i>Trip</i><span id="sum-trip">Cairo · dates to pick</span></div>
+              <div><i>Travellers</i><span id="sum-trav">2 adults</span></div>
+              <div><i>Needs</i><span id="sum-need">Accommodation only</span></div>
+            </div>
+            <div class="how">
+              <i>How it works</i>
+              <ol>
+                <li>You send the request</li>
+                <li>We come back on WhatsApp with the stays, cars and tables that fit</li>
+                <li>One price agreed before anything is paid</li>
+              </ol>
+            </div>
+            <button class="pill send" type="submit">Send request
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+            </button>
+            <p class="err" id="bk-err">Add your name, a phone number and both dates.</p>
+          </div>
+
+          <div class="done" id="bk-done">
+            <h6>Request ready — <span class="ref" id="bk-ref"></span></h6>
+            <p id="bk-summary"></p>
+            <p>One last step: send it on WhatsApp so it reaches the team. Keep the reference in the message.</p>
+            <a class="pill" id="bk-wa" href="https://wa.me/201044344942" target="_blank" rel="noopener">Send on WhatsApp</a>
+            <a class="pill tel" href="tel:+201044344942">Call +20 104 434 4942</a>
+          </div>
+        </aside>
+      </div>
+    </form>
+  </div>
+</div>
+
+
+<style>
+@media(max-width:820px){
+  .nav.open{background:rgba(8,10,12,.6);backdrop-filter:blur(6px)}
+  .nav.open .links{display:flex;flex-direction:column;align-items:stretch;gap:0;position:absolute;
+    top:calc(100% - 2px);left:14px;right:14px;background:#15181b;border:1px solid var(--dkline);
+    border-radius:14px;padding:6px;box-shadow:0 26px 54px rgba(0,0,0,.5)}
+  .nav.open .links a{color:#fff;font-size:12px;padding:13px 14px;border-bottom:1px solid var(--dkline);
+    letter-spacing:.18em}
+  .nav.open .links a:last-child{border-bottom:0}
+  .nav.open .links a:after{display:none}
+}
+</style>
+
+<script>
+(function(){
+  var D=[
+    {name:'Cairo',      sub:'Zamalek · New Cairo · Maadi',   eyebrow:'Cairo, Egypt'},
+    {name:'Alexandria', sub:'Bahary · San Stefano',          eyebrow:'Alexandria, Egypt'},
+    {name:'North Coast',sub:'Summer houses by the sea',      eyebrow:'North Coast, Egypt'},
+    {name:'El Gouna',   sub:'Lagoon side · marinas',         eyebrow:'El Gouna, Egypt'}
+  ];
+  var bgs=[].slice.call(document.querySelectorAll('.hero .bg'));
+  var cards=[].slice.call(document.querySelectorAll('.dcard'));
+  var nm=document.getElementById('h-name'), sub=document.getElementById('h-sub'),
+      eb=document.getElementById('h-eyebrow'), num=document.getElementById('h-num'),
+      dot=document.getElementById('prog-dot'), go=document.getElementById('h-go'),
+      plan=document.getElementById('h-plan');
+  var cur=0, n=D.length, timer=null;
+
+  function pad(i){ return (i+1<10?'0':'')+(i+1); }
+  function show(i){
+    cur=((i%n)+n)%n;
+    var d=D[cur];
+    bgs.forEach(function(b,k){ b.classList.toggle('on', k===cur); });
+    cards.forEach(function(c,k){ c.classList.toggle('on', k===cur); });
+    if(nm) nm.textContent=d.name;
+    if(sub) sub.textContent=d.sub;
+    if(eb) eb.textContent=d.eyebrow;
+    if(num) num.textContent=pad(cur);
+    if(dot) dot.style.left=(cur/(n-1)*100)+'%';
+    if(go) go.setAttribute('data-dest', d.name);
+    if(plan){ plan.setAttribute('data-dest', d.name); plan.textContent='Plan '+d.name; }
+  }
+  function restart(){ clearInterval(timer); timer=setInterval(function(){ show(cur+1); },7000); }
+
+  cards.forEach(function(c){
+    c.addEventListener('click',function(){ show(+c.getAttribute('data-i')); restart(); });
+  });
+  var pv=document.getElementById('h-prev'), nx=document.getElementById('h-next');
+  if(pv) pv.addEventListener('click',function(){ show(cur-1); restart(); });
+  if(nx) nx.addEventListener('click',function(){ show(cur+1); restart(); });
+
+  var hero=document.querySelector('.hero');
+  if(hero){
+    hero.addEventListener('mouseenter',function(){ clearInterval(timer); });
+    hero.addEventListener('mouseleave',restart);
+    var tx=null;
+    hero.addEventListener('touchstart',function(e){ tx=e.touches[0].clientX; },{passive:true});
+    hero.addEventListener('touchend',function(e){
+      if(tx===null) return;
+      var dx=e.changedTouches[0].clientX-tx;
+      if(Math.abs(dx)>44){ dx<0 ? show(cur+1) : show(cur-1); restart(); }
+      tx=null;
+    },{passive:true});
+  }
+  show(0); restart();
+})();
+</script>
+<script>
+(function(){
+  function $(id){ return document.getElementById(id); }
+  function pad(n){ return ('0'+n).slice(-2); }
+  function iso(d){ return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
+  var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  function parts(v){ var p=(v||'').split('-'); return p.length===3 ? {d:+p[2],m:+p[1],y:+p[0]} : null; }
+  function short(v){ var p=parts(v); return p ? p.d+' '+MON[p.m-1] : ''; }
+  function long(v){ var p=parts(v); return p ? p.d+' '+MON[p.m-1]+' '+p.y : ''; }
+
+  var today=new Date(), t0=iso(today);
+
+  /* ---------- nav on phones ---------- */
+  var burger=$('burger'), navEl=document.querySelector('.nav');
+  if(burger&&navEl){
+    burger.addEventListener('click',function(){
+      var o=navEl.classList.toggle('open');
+      burger.setAttribute('aria-expanded', o?'true':'false');
+    });
+    Array.prototype.forEach.call(navEl.querySelectorAll('.links a'),function(a){
+      a.addEventListener('click',function(){ navEl.classList.remove('open'); burger.setAttribute('aria-expanded','false'); });
+    });
+  }
+
+  /* ---------- search bar ---------- */
+  var qDest=$('q-dest'), qIn=$('q-in'), qOut=$('q-out'), qvIn=$('qv-in'), qvOut=$('qv-out');
+  var qTrav=$('q-trav'), qPop=$('q-pop'), qa=$('q-a'), qk=$('q-k'), qvTrav=$('qv-trav');
+  var adults=2, kids=0;
+
+  function travLabel(){ return adults+' adult'+(adults===1?'':'s')+(kids? ' · '+kids+' child'+(kids===1?'':'ren'):''); }
+  function syncTrav(){ if(qa)qa.textContent=adults; if(qk)qk.textContent=kids; if(qvTrav)qvTrav.textContent=travLabel(); }
+
+  if(qIn&&qOut){
+    qIn.min=t0; qOut.min=t0;
+    qIn.addEventListener('change',function(){
+      qvIn.textContent = qIn.value ? short(qIn.value) : 'Add date';
+      if(qIn.value){ qOut.min=qIn.value; }
+      if(qOut.value && qIn.value && qOut.value<qIn.value){ qOut.value=''; qvOut.textContent='Add date'; }
+    });
+    qOut.addEventListener('change',function(){
+      qvOut.textContent = qOut.value ? short(qOut.value) : 'Add date';
+    });
+  }
+
+  if(qTrav&&qPop){
+    qTrav.addEventListener('click',function(e){
+      e.preventDefault();
+      var willOpen=qPop.hidden;
+      qPop.hidden=!willOpen;
+      qTrav.setAttribute('aria-expanded', willOpen?'true':'false');
+    });
+    Array.prototype.forEach.call(qPop.querySelectorAll('[data-who]'),function(b){
+      b.addEventListener('click',function(){
+        var d=+b.getAttribute('data-d');
+        if(b.getAttribute('data-who')==='a'){ adults=Math.max(1,Math.min(20,adults+d)); }
+        else { kids=Math.max(0,Math.min(20,kids+d)); }
+        syncTrav();
+      });
+    });
+    var qd=$('q-done');
+    if(qd){ qd.addEventListener('click',function(){ qPop.hidden=true; qTrav.setAttribute('aria-expanded','false'); }); }
+    document.addEventListener('click',function(e){
+      if(!qPop.hidden && !qPop.contains(e.target) && !qTrav.contains(e.target)){
+        qPop.hidden=true; qTrav.setAttribute('aria-expanded','false');
+      }
+    });
+  }
+
+  /* ---------- booking overlay ---------- */
+  var ov=$('ov'), form=$('bookform');
+  var bDest=$('bk-dest'), bAcc=$('bk-acc'), bArr=$('bk-arr'), bDep=$('bk-dep'),
+      bAd=$('bk-adults'), bKid=$('bk-kids'), bEv=$('bk-ev'), bBud=$('bk-budget'),
+      bName=$('bk-name'), bPhone=$('bk-phone'), bEmail=$('bk-email');
+  var sumTrip=$('sum-trip'), sumTrav=$('sum-trav'), sumNeed=$('sum-need'), err=$('bk-err');
+  var live=$('bk-live'), done=$('bk-done');
+
+  function trips(){
+    return Array.prototype.slice.call(form.querySelectorAll('input[name=bkt]:checked')).map(function(c){ return c.value; });
+  }
+
+  function syncSum(){
+    if(!sumTrip) return;
+    var a=bArr.value, b=bDep.value;
+    var when = (a&&b) ? (short(a)+' to '+short(b)) : (a ? short(a)+' · departure to pick' : 'dates to pick');
+    sumTrip.textContent = bDest.value+' · '+when;
+    var ad=+bAd.value||2, kd=+bKid.value||0;
+    sumTrav.textContent = ad+' adult'+(ad===1?'':'s')+(kd ? ' · '+kd+' child'+(kd===1?'':'ren') : '');
+    var t=trips();
+    var need = bAcc.value==='No accommodation needed' ? 'No stay' : bAcc.value;
+    sumNeed.textContent = need + (t.length ? ' · '+t.join(', ') : '');
+  }
+
+  function openBook(o){
+    o=o||{};
+    if(o.dest){ bDest.value=o.dest; }
+    if(o.acc){ bAcc.value=o.acc; }
+    if(o.arr){ bArr.value=o.arr; }
+    if(o.dep){ bDep.value=o.dep; }
+    if(o.adults){ bAd.value=o.adults; }
+    if(o.kids!==undefined && o.kids!==null && o.kids!==''){ bKid.value=o.kids; }
+    if(o.trans){
+      Array.prototype.forEach.call(form.querySelectorAll('input[name=bkt]'),function(c){ c.checked=(c.value===o.trans); });
+    }
+    bDep.min=bArr.value||t0;
+    live.style.display=''; done.classList.remove('on'); err.classList.remove('on');
+    syncSum();
+    ov.classList.add('open'); ov.setAttribute('aria-hidden','false');
+    document.body.style.overflow='hidden';
+  }
+  function closeBook(){
+    ov.classList.remove('open'); ov.setAttribute('aria-hidden','true');
+    document.body.style.overflow='';
+  }
+
+  var go=$('q-go');
+  if(go){ go.addEventListener('click',function(e){ e.preventDefault(); openBook({dest:qDest.value, arr:qIn.value, dep:qOut.value, adults:adults, kids:kids}); }); }
+
+  Array.prototype.forEach.call(document.querySelectorAll('.js-book'),function(el){
+    el.addEventListener('click',function(e){
+      e.preventDefault();
+      openBook({
+        dest: el.getAttribute('data-dest')||undefined,
+        acc: el.getAttribute('data-acc')||undefined,
+        trans: el.getAttribute('data-trans')||undefined
+      });
+    });
+  });
+
+  if(ov){
+    ov.addEventListener('click',function(e){ if(e.target.hasAttribute('data-close')) closeBook(); });
+    document.addEventListener('keydown',function(e){
+      if(e.key==='Escape'){
+        if(ov.classList.contains('open')) closeBook();
+        if(qPop && !qPop.hidden){ qPop.hidden=true; if(qTrav) qTrav.setAttribute('aria-expanded','false'); }
+      }
+    });
+  }
+
+  if(bArr&&bDep){
+    bArr.addEventListener('change',function(){
+      if(bArr.value){ bDep.min=bArr.value; }
+      if(bDep.value && bArr.value && bDep.value<bArr.value){ bDep.value=''; }
+      syncSum();
+    });
+    bDep.addEventListener('change',syncSum);
+    [bDest,bAcc,bAd,bKid].forEach(function(el){ if(el) el.addEventListener('change',syncSum); });
+    Array.prototype.forEach.call(form.querySelectorAll('input[name=bkt]'),function(c){ c.addEventListener('change',syncSum); });
+  }
+
+  if(form){
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      if(!bName.value.trim() || !bPhone.value.trim() || !bArr.value || !bDep.value){
+        err.textContent='Add your name, a phone number and both dates.';
+        err.classList.add('on'); return;
+      }
+      if(bDep.value < bArr.value){
+        err.textContent='The departure date is before the arrival date.';
+        err.classList.add('on'); return;
+      }
+      err.classList.remove('on');
+      var ref='TM-'+Math.random().toString(36).slice(2,6).toUpperCase();
+      var t=trips(), ad=+bAd.value||2, kd=+bKid.value||0;
+      var who=ad+' adult'+(ad===1?'':'s')+(kd ? ' · '+kd+' child'+(kd===1?'':'ren') : '');
+      var lines=[
+        'Travel Maker request '+ref,
+        'Destination: '+bDest.value,
+        'Arrival: '+long(bArr.value),
+        'Departure: '+long(bDep.value),
+        'Travellers: '+who,
+        'Accommodation: '+bAcc.value,
+        'Transport: '+(t.length ? t.join(', ') : 'none selected'),
+        'Budget: '+bBud.value,
+        'Events: '+(bEv.value.trim() || 'none'),
+        'Name: '+bName.value.trim(),
+        'Phone: '+bPhone.value.trim()
+      ];
+      if(bEmail.value.trim()){ lines.push('Email: '+bEmail.value.trim()); }
+      $('bk-ref').textContent=ref;
+      $('bk-summary').textContent=bDest.value+' · '+short(bArr.value)+' to '+short(bDep.value)+' · '+who;
+      $('bk-wa').href='https://wa.me/201044344942?text='+encodeURIComponent(lines.join('\n'));
+      live.style.display='none';
+      done.classList.add('on');
+      done.scrollIntoView({block:'nearest'});
+    });
+  }
+})();
+</script>
+</body>
+</html>
