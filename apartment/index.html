@@ -1027,7 +1027,7 @@ form.svc-mode .ov-body>div>.grp{display:none}
   function showRef(r){ var sr=document.getElementById('sum-ref'), srr=document.getElementById('sum-ref-row'); if(sr){ sr.textContent=r; if(srr) srr.style.display=''; } }
   function L(s){ if(!s) return s; if(document.documentElement.lang!=='ar') return s; var d=(window.TMDICT&&window.TMDICT.ar)||{}; return d[s]!==undefined?d[s]:s; }
   function paneOf(svc){ return panes.querySelector('.svc-pane[data-pane="'+svc+'"]'); }
-  window.TMsync=function(){ if(ov.classList.contains('open')&&window.TMshown){ var _p2=cur?paneOf(cur):null; if(title) title.textContent=(_p2&&_p2.classList.contains('step2')&&pendingRef)?(L('Your request number')+': '+pendingRef):L('Send inquiry'); if(kick) kick.textContent=L(COPY[window.TMshown].k); if(desc) desc.textContent=L(COPY[window.TMshown].d); if(howOl) howOl.innerHTML=COPY[window.TMshown].how.map(function(t){return '<li>'+L(t)+'</li>';}).join(''); } if(cur){ svcSync(); var _q=paneOf(cur); if(_q) syncBtn(_q); } };
+  window.TMsync=function(){ if(ov.classList.contains('open')&&window.TMshown){ var _p2=cur?paneOf(cur):null; if(title) title.innerHTML=(_p2&&_p2.classList.contains('step2')&&pendingRef)?(L('Your request number')+': <span style="white-space:nowrap">'+pendingRef+'</span>'):L('Send inquiry'); if(kick) kick.textContent=L(COPY[window.TMshown].k); if(desc) desc.textContent=L(COPY[window.TMshown].d); if(howOl) howOl.innerHTML=COPY[window.TMshown].how.map(function(t){return '<li>'+L(t)+'</li>';}).join(''); } if(cur){ svcSync(); var _q=paneOf(cur); if(_q) syncBtn(_q); } };
   function val(p,f){ var el=p.querySelector('[data-f="'+f+'"]'); return el?String(el.value||'').trim():''; }
   function iso2dm(v){ if(!v) return ''; var a=String(v).split('-'); return a.length===3?(a[2]+'/'+a[1]+'/'+a[0].slice(2)):v; }
   function short(d){ if(!d) return ''; var a=String(d).replace(/-/g,'/').split('/');
@@ -1226,7 +1226,7 @@ form.svc-mode .ov-body>div>.grp{display:none}
           if(err) err.classList.remove('on');
           pendingRef=pendingRef||newRef();
           showRef(pendingRef);
-          if(title) title.textContent=L('Your request number')+': '+pendingRef;
+          if(title) title.innerHTML=L('Your request number')+': <span style="white-space:nowrap">'+pendingRef+'</span>';
           p.classList.add('step2');
           syncBtn(p);
           svcSync();
