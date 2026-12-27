@@ -481,25 +481,25 @@ html:not([data-theme="light"]) .lpop{background:#10161a;color:#fff;border-color:
 .dmenu button{display:block;width:100%;text-align:start;background:none;border:0;color:inherit;font:inherit;
   padding:10px 12px;border-radius:10px;cursor:pointer}
 .dmenu button:hover{background:rgba(241,119,36,.16)}
-.calpop{width:min(560px,calc(100vw - 24px));max-height:min(76vh,440px);overflow:auto}
-.calhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
-.calhead .mtitle{font-size:12.5px;font-weight:600;letter-spacing:.02em}
-.calhead .nav{width:30px;height:30px;border-radius:50%;border:1px solid currentColor;background:none;color:inherit;
+.lcalpop{width:min(560px,calc(100vw - 24px));max-height:min(76vh,440px);overflow:auto}
+.lcalhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.lcalhead .lmtitle{font-size:12.5px;font-weight:600;letter-spacing:.02em}
+.lcalhead .lnav{width:30px;height:30px;border-radius:50%;border:1px solid currentColor;background:none;color:inherit;
   cursor:pointer;opacity:.55;font-size:15px;line-height:1}
-.calgrids{display:flex;gap:16px}
-.calmonth{flex:1 1 0;min-width:0}
-.cw,.cd{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
-.cw i{font-style:normal;font-size:9.5px;opacity:.5;text-align:center;padding:4px 0}
-.cd .day{height:32px;border:0;background:none;color:inherit;border-radius:8px;cursor:pointer;font:inherit;font-size:12.5px}
-.cd .day:hover{background:rgba(241,119,36,.16)}
-.cd .day.off{opacity:.22;cursor:default}
-.cd .day.in{background:rgba(241,119,36,.18)}
-.cd .day.start,.cd .day.end{background:var(--accent);color:#fff}
-.calfoot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding-top:10px;
+.lgrids{display:flex;gap:16px}
+.lmonth{flex:1 1 0;min-width:0}
+.lcw,.lcd{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.lcw i{font-style:normal;font-size:9.5px;opacity:.5;text-align:center;padding:4px 0}
+.lday{height:32px;border:0;background:none;color:inherit;border-radius:8px;cursor:pointer;font:inherit;font-size:12.5px}
+.lday:hover{background:rgba(241,119,36,.16)}
+.lday.loff{opacity:.22;cursor:default}
+.lday.lin{background:rgba(241,119,36,.18)}
+.lday.lstart,.lday.lend{background:var(--accent);color:#fff}
+.lfoot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding-top:10px;
   border-top:1px solid rgba(128,128,128,.28)}
-.calfoot .clr{background:none;border:0;color:inherit;opacity:.6;cursor:pointer;font:inherit;font-size:12px}
-.calfoot .sel{font-size:12px;opacity:.85}
-@media(max-width:760px){ .calpop{width:calc(100vw - 20px)} .calgrids{gap:10px} }
+.lfoot .lclr{background:none;border:0;color:inherit;opacity:.6;cursor:pointer;font:inherit;font-size:12px}
+.lfoot .lsel{font-size:12px;opacity:.85}
+@media(max-width:760px){ .lcalpop{width:calc(100vw - 20px)} .lgrids{gap:10px} }
 
 </style>
 </head>
@@ -1813,7 +1813,7 @@ html[data-theme="light"] .nav.open{background:rgba(8,10,12,.55)}
 
   /* ----- date range calendar ----- */
   function calFor(inEl,outEl,host,labIn,labOut){
-    var pop=document.createElement('div'); pop.className='lpop calpop'; pop.hidden=true; document.body.appendChild(pop);
+    var pop=document.createElement('div'); pop.className='lpop lcalpop'; pop.hidden=true; document.body.appendChild(pop);
     var cur=new Date(today.getFullYear(),today.getMonth(),1);
     var start=piso(inEl.value), end=piso(outEl.value);
     function syncLabels(){
@@ -1823,28 +1823,28 @@ html[data-theme="light"] .nav.open{background:rgba(8,10,12,.55)}
     function render(){
       var wide=window.innerWidth>=760, months=wide?2:1;
       var m2=new Date(cur.getFullYear(),cur.getMonth()+1,1);
-      var html='<div class="calhead"><button type="button" class="nav" data-nav="-1" aria-label="Previous month">&#8249;</button>'+
-        '<div class="mtitle">'+(isAr()?MAR[cur.getMonth()]+' '+cur.getFullYear():MEN[cur.getMonth()]+' '+cur.getFullYear())+
+      var html='<div class="lcalhead"><button type="button" class="lnav" data-nav="-1" aria-label="Previous month">&#8249;</button>'+
+        '<div class="lmtitle">'+(isAr()?MAR[cur.getMonth()]+' '+cur.getFullYear():MEN[cur.getMonth()]+' '+cur.getFullYear())+
         (wide? ' · '+(isAr()?MAR[m2.getMonth()]:MEN[m2.getMonth()]) : '')+'</div>'+
-        '<button type="button" class="nav" data-nav="1" aria-label="Next month">&#8250;</button></div><div class="calgrids">';
+        '<button type="button" class="lnav" data-nav="1" aria-label="Next month">&#8250;</button></div><div class="lgrids">';
       for(var m=0;m<months;m++){
         var base=new Date(cur.getFullYear(),cur.getMonth()+m,1);
         var off=(base.getDay()+6)%7, days=new Date(base.getFullYear(),base.getMonth()+1,0).getDate();
-        html+='<div class="calmonth"><div class="cw">';
+        html+='<div class="lmonth"><div class="lcw">';
         (isAr()?WAR:WEN).forEach(function(x){ html+='<i>'+x+'</i>'; });
-        html+='</div><div class="cd">';
+        html+='</div><div class="lcd">';
         for(var b=0;b<off;b++) html+='<span></span>';
         for(var d=1;d<=days;d++){
           var dt=new Date(base.getFullYear(),base.getMonth(),d);
           var dis=dt<today;
-          var cls='day'+(dis?' off':'')+((start&&end&&dt>=start&&dt<=end)?' in':'')+
-            ((start&&dt.getTime()===start.getTime())?' start':'')+((end&&dt.getTime()===end.getTime())?' end':'');
+          var cls='lday'+(dis?' loff':'')+((start&&end&&dt>=start&&dt<=end)?' lin':'')+
+            ((start&&dt.getTime()===start.getTime())?' lstart':'')+((end&&dt.getTime()===end.getTime())?' lend':'');
           html+='<button type="button" class="'+cls+'" data-d="'+iso(dt)+'"'+(dis?' disabled':'')+'>'+d+'</button>';
         }
         html+='</div></div>';
       }
-      html+='</div><div class="calfoot"><button type="button" class="clr">'+t('Clear','مسح')+'</button>'+
-        '<span class="sel">'+(start?(fmt(start)+(end?' → '+fmt(end):'')):t('Pick your dates','اختار التواريخ'))+'</span></div>';
+      html+='</div><div class="lfoot"><button type="button" class="lclr">'+t('Clear','مسح')+'</button>'+
+        '<span class="lsel">'+(start?(fmt(start)+(end?' → '+fmt(end):'')):t('Pick your dates','اختار التواريخ'))+'</span></div>';
       pop.innerHTML=html;
     }
     function place(){
@@ -1864,8 +1864,8 @@ html[data-theme="light"] .nav.open{background:rgba(8,10,12,.55)}
     pop.addEventListener('click',function(e){
       var nav=e.target.closest('[data-nav]');
       if(nav){ cur=new Date(cur.getFullYear(),cur.getMonth()+(+nav.getAttribute('data-nav')),1); render(); place(); return; }
-      if(e.target.closest('.clr')){ start=null; end=null; commit(); render(); place(); return; }
-      var b=e.target.closest('button.day'); if(!b||b.disabled) return;
+      if(e.target.closest('.lclr')){ start=null; end=null; commit(); render(); place(); return; }
+      var b=e.target.closest('button.lday'); if(!b||b.disabled) return;
       var d=piso(b.getAttribute('data-d')); if(!d) return;
       if(!start||(start&&end)){ start=d; end=null; }
       else if(d<start){ start=d; end=null; }
