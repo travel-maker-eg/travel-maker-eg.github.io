@@ -499,6 +499,7 @@ html:not([data-theme="light"]) .lpop{background:#10161a;color:#fff;border-color:
   border-top:1px solid rgba(128,128,128,.28)}
 .lfoot .lclr{background:none;border:0;color:inherit;opacity:.6;cursor:pointer;font:inherit;font-size:12px}
 .lfoot .lsel{font-size:12px;opacity:.85}
+.istrip .ifield,.istrip .ival,.sbar .sg,.sbar .v,.lcalpop,.dmenu{user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 @media(max-width:760px){ .lcalpop{width:calc(100vw - 20px)} .lgrids{gap:10px} }
 
 </style>
@@ -1849,7 +1850,7 @@ html[data-theme="light"] .nav.open{background:rgba(8,10,12,.55)}
         html+='</div></div>';
       }
       html+='</div><div class="lfoot"><button type="button" class="lclr">'+t('Clear','مسح')+'</button>'+
-        '<span class="lsel">'+(start?(fmt(start)+(end?' → '+fmt(end):'')):t('Pick your dates','اختار التواريخ'))+'</span></div>';
+        '<span class="lsel">'+((start&&end)?(fmt(start)+' → '+fmt(end)):(start?t('Now pick the check-out date','دلوقتي اختار تاريخ المغادرة'):t('Pick your dates','اختار التواريخ')))+'</span></div>';
       pop.innerHTML=html;
     }
     function place(){
@@ -1873,7 +1874,7 @@ html[data-theme="light"] .nav.open{background:rgba(8,10,12,.55)}
       var b=e.target.closest('button.lday'); if(!b||b.disabled) return;
       var d=piso(b.getAttribute('data-d')); if(!d) return;
       if(!start||(start&&end)){ start=d; end=null; }
-      else if(d<start){ start=d; end=null; }
+      else if(d<=start){ start=d; end=null; }
       else { end=d; }
       commit(); render(); place();
       if(end){ pop.hidden=true; }
@@ -1885,7 +1886,7 @@ html[data-theme="light"] .nav.open{background:rgba(8,10,12,.55)}
     });
     window.addEventListener('resize',function(){ pop.hidden=true; });
     syncLabels();
-    return {sync:syncLabels};
+    return {sync:syncLabels, ensure:function(){ if(pop.hidden){ open(); } else { render(); place(); } }};
   }
 
   /* ----- wire the site bar (.sbar) ----- */
@@ -1896,8 +1897,8 @@ html[data-theme="light"] .nav.open{background:rgba(8,10,12,.55)}
     if(qi&&qo){
       qi.style.pointerEvents='none'; qo.style.pointerEvents='none';
       var g1=qi.closest('.sg'), g2=qo.closest('.sg');
-      if(g1&&g2){ calFor(qi,qo,g1,document.getElementById('qv-in'),document.getElementById('qv-out'));
-        g2.addEventListener('click',function(e){ if(!e.target.closest('.lpop')) g1.click(); }); }
+      if(g1&&g2){ var c1=calFor(qi,qo,g1,document.getElementById('qv-in'),document.getElementById('qv-out'));
+        g2.addEventListener('click',function(e){ if(!e.target.closest('.lpop')) c1.ensure(); }); }
     }
   })();
 
@@ -1909,8 +1910,8 @@ html[data-theme="light"] .nav.open{background:rgba(8,10,12,.55)}
     if(ii&&io){
       ii.style.pointerEvents='none'; io.style.pointerEvents='none';
       var f1=ii.closest('.ifield'), f2=io.closest('.ifield');
-      if(f1&&f2){ calFor(ii,io,f1,document.getElementById('i-in-v'),document.getElementById('i-out-v'));
-        f2.addEventListener('click',function(e){ if(!e.target.closest('.lpop')) f1.click(); }); }
+      if(f1&&f2){ var c2=calFor(ii,io,f1,document.getElementById('i-in-v'),document.getElementById('i-out-v'));
+        f2.addEventListener('click',function(e){ if(!e.target.closest('.lpop')) c2.ensure(); }); }
     }
   })();
 })();
