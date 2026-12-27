@@ -1017,7 +1017,9 @@ form.svc-mode .ov-body>div>.grp{display:none}
     if(live) live.style.display='';
     if(done) done.classList.remove('on');
     if(err) err.classList.remove('on');
-    svcSync();
+    if(sumTrip) sumTrip.textContent=(val(p,'Location')||'Cairo')+' · '+(svc==='transport'?'date to pick':'dates to pick');
+    if(sumTrav) sumTrav.textContent='2 adults';
+    if(sumNeed) sumNeed.textContent=COPY[svc].k+' only';
     ov.classList.add('open'); ov.setAttribute('aria-hidden','false');
     document.body.style.overflow='hidden';
   }
@@ -1066,7 +1068,7 @@ form.svc-mode .ov-body>div>.grp{display:none}
     var a=document.getElementById('q-a'), k=document.getElementById('q-k');
     setF('Location', d?d.value:''); setF('Check in', i?i.value:''); setF('Check out', o?o.value:''); setF('Date', i?i.value:'');
     setF('Adults', a?a.textContent.trim():''); setF('Children', k?k.textContent.trim():'');
-    svcSync();
+    if(i&&i.value||o&&o.value||(d&&d.value&&d.value!=='Cairo')){ svcSync(); }
   }
   document.addEventListener('click',function(e){
     var el=e.target.closest?e.target.closest('[data-svc]'):null;
