@@ -434,17 +434,17 @@ html[data-theme="light"] .intro-nav .itheme .ic-moon{display:none}
 }
 
 /* ---------- dark / light on the opening screen ---------- */
-html[data-theme="dark"] .istrip{background:rgba(11,14,17,.88);border:1px solid rgba(255,255,255,.14);
+html:not([data-theme="light"]) .istrip{background:rgba(11,14,17,.88);border:1px solid rgba(255,255,255,.14);
   -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 26px 60px rgba(0,0,0,.55)}
-html[data-theme="dark"] .ifield{border-inline-end-color:rgba(255,255,255,.12);border-bottom-color:rgba(255,255,255,.1)}
-html[data-theme="dark"] .ifield .ilbl{color:rgba(255,255,255,.5)}
-html[data-theme="dark"] .ifield .ival,
-html[data-theme="dark"] .ifield select,
-html[data-theme="dark"] .ifield .tbtn2{color:#fff}
-html[data-theme="dark"] .ipop{background:#0f1519;border:1px solid rgba(255,255,255,.14);box-shadow:0 20px 48px rgba(0,0,0,.6)}
-html[data-theme="dark"] .ipop .trow{color:#fff}
-html[data-theme="dark"] .ipop .step button{background:transparent;border-color:rgba(255,255,255,.3);color:#fff}
-html[data-theme="dark"] .ipop .tdone2{background:#fff;color:#14181c}
+html:not([data-theme="light"]) .ifield{border-inline-end-color:rgba(255,255,255,.12);border-bottom-color:rgba(255,255,255,.1)}
+html:not([data-theme="light"]) .ifield .ilbl{color:rgba(255,255,255,.5)}
+html:not([data-theme="light"]) .ifield .ival,
+html:not([data-theme="light"]) .ifield select,
+html:not([data-theme="light"]) .ifield .tbtn2{color:#fff}
+html:not([data-theme="light"]) .ipop{background:#0f1519;border:1px solid rgba(255,255,255,.14);box-shadow:0 20px 48px rgba(0,0,0,.6)}
+html:not([data-theme="light"]) .ipop .trow{color:#fff}
+html:not([data-theme="light"]) .ipop .step button{background:transparent;border-color:rgba(255,255,255,.3);color:#fff}
+html:not([data-theme="light"]) .ipop .tdone2{background:#fff;color:#14181c}
 html[data-theme="light"] .intro{background:#FAF8F4}
 html[data-theme="light"] .intro-veil{background:
   linear-gradient(180deg,rgba(250,248,244,.9) 0%,rgba(250,248,244,.52) 30%,rgba(250,248,244,.66) 62%,rgba(250,248,244,.98) 100%),
