@@ -1135,7 +1135,7 @@ form.svc-mode .ov-body>div>.grp{display:none}
     if(!pageSvc) return;
     var d=document.getElementById('q-dest'), i=document.getElementById('q-in'), o=document.getElementById('q-out');
     var a=document.getElementById('q-a'), k=document.getElementById('q-k');
-    setF('Location', d?d.value:''); setF('Check in', i?iso2dm(i.value):''); setF('Check out', o?iso2dm(o.value):''); setF('Date', i?iso2dm(i.value):'');
+    setF('Location', d?d.value:''); if(d){ var _p=paneOf(pageSvc); if(_p) fillDist(_p); } setF('Check in', i?iso2dm(i.value):''); setF('Check out', o?iso2dm(o.value):''); setF('Date', i?iso2dm(i.value):'');
     setF('Adults', a?a.textContent.trim():''); setF('Children', k?k.textContent.trim():'');
     svcSync();
   }
