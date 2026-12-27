@@ -338,9 +338,9 @@ footer{max-width:var(--w);margin:64px auto 0;padding:0 40px 40px}
 .intro{position:fixed;inset:0;z-index:900;display:flex;flex-direction:column;background:#080a0b;
   transition:opacity .6s ease,visibility .6s ease}
 .intro.gone{opacity:0;visibility:hidden;pointer-events:none}
-.intro-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.06);
-  animation:introZoom 16s ease-out forwards}
-@keyframes introZoom{to{transform:scale(1)}}
+.intro-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;
+  transition:opacity .9s ease,transform 1.4s ease;transform:scale(1.05)}
+.intro-bg.on{opacity:1;transform:scale(1)}
 .intro-veil{position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(180deg,rgba(6,8,10,.76) 0%,rgba(6,8,10,.32) 30%,rgba(6,8,10,.48) 62%,rgba(6,8,10,.95) 100%),
              linear-gradient(90deg,rgba(6,8,10,.74) 0%,rgba(6,8,10,.16) 54%,rgba(6,8,10,.5) 100%)}
@@ -415,7 +415,10 @@ footer{max-width:var(--w);margin:64px auto 0;padding:0 40px 40px}
 </head>
 <body>
 <div class="intro" id="intro">
-  <img class="intro-bg" src="https://travel-maker-eg.github.io/media/dest6/el-gouna.jpg" alt="">
+  <img class="intro-bg on" src="https://travel-maker-eg.github.io/media/dest6/el-gouna.jpg" alt="">
+  <img class="intro-bg" src="https://travel-maker-eg.github.io/media/dest6/cairo.jpg" alt="">
+  <img class="intro-bg" src="https://travel-maker-eg.github.io/media/areas/alexandria.jpg" alt="">
+  <img class="intro-bg" src="https://travel-maker-eg.github.io/media/dest6/north-coast.jpg" alt="">
   <div class="intro-veil"></div>
 
   <header class="intro-nav">
@@ -1645,6 +1648,17 @@ html[data-theme="light"] .nav.open{background:rgba(8,10,12,.55)}
   var skip=document.getElementById('i-skip'); if(skip) skip.addEventListener('click',function(){ dismiss(); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!intro.classList.contains('gone')) dismiss(); });
   var prev=window.TMsync; window.TMsync=function(){ if(prev) prev.apply(window,arguments); sync(); };
+  var bgs=intro.querySelectorAll('.intro-bg'), bi=0, bt=null;
+  if(bgs.length>1){
+    var tick=function(){ bgs[bi].classList.remove('on'); bi=(bi+1)%bgs.length; bgs[bi].classList.add('on'); };
+    var startT=function(){ clearInterval(bt); bt=setInterval(tick,7000); };
+    startT();
+    intro.addEventListener('mouseenter',function(){ clearInterval(bt); });
+    intro.addEventListener('mouseleave',startT);
+    Array.prototype.forEach.call(bgs,function(im){
+      im.addEventListener('error',function(){ if(im.dataset.retried) return; im.dataset.retried='1'; im.src=im.src.split('?')[0]+'?r=1'; });
+    });
+  }
   document.body.style.overflow='hidden';
   sync();
 })();
