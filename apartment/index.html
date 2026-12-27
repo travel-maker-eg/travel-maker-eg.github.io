@@ -852,8 +852,10 @@ window.TMDICT = {"ar": {"Check price & send inquiry": "احسب السعر وا�
     nodes.forEach(function(node){
       var raw=node.nodeValue, t=raw.trim();
       if(!t) return;
-      if(lang!=='en' && d[t]!==undefined){ if(node.__en===undefined) node.__en=raw; node.nodeValue=raw.replace(t,d[t]); }
-      else if(node.__en!==undefined){ node.nodeValue=node.__en; }
+      if(node.__en===undefined) node.__en=raw;
+      var e=node.__en, k=e.trim();
+      if(lang!=='en' && d[k]!==undefined){ node.nodeValue=e.replace(k,d[k]); }
+      else { node.nodeValue=e; }
     });
   }
   function ph(lang){
