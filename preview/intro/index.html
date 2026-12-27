@@ -1653,8 +1653,6 @@ html[data-theme="light"] .nav.open{background:rgba(8,10,12,.55)}
     var tick=function(){ bgs[bi].classList.remove('on'); bi=(bi+1)%bgs.length; bgs[bi].classList.add('on'); };
     var startT=function(){ clearInterval(bt); bt=setInterval(tick,7000); };
     startT();
-    intro.addEventListener('mouseenter',function(){ clearInterval(bt); });
-    intro.addEventListener('mouseleave',startT);
     Array.prototype.forEach.call(bgs,function(im){
       im.addEventListener('error',function(){ if(im.dataset.retried) return; im.dataset.retried='1'; im.src=im.src.split('?')[0]+'?r=1'; });
     });
