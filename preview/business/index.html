@@ -121,6 +121,9 @@ html[data-theme="dark"] .ic-sun{display:none}
   border:1px solid var(--line);border-radius:11px;padding:11px 13px;outline:none;width:100%}
 .fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--accent)}
 .fld textarea{resize:vertical;min-height:84px}
+.linkbox{border:1px solid var(--line);border-radius:14px;padding:15px 18px 16px;background:var(--shot)}
+.linkbox .fld label{color:var(--txt);font-size:11.5px}
+.linkbox .linkhint{margin:9px 0 0;font-size:12px;line-height:1.55;color:var(--mut)}
 .checks{display:flex;flex-wrap:wrap;gap:10px}
 .checks label{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:999px;
   padding:8px 13px;font-size:12.5px;cursor:pointer;color:var(--txt);background:var(--bg2);text-transform:none;
@@ -344,6 +347,14 @@ html[data-theme="dark"] .ic-sun{display:none}
           </span>
         </div>
 
+        <div class="linkbox">
+          <span class="fld full">
+            <label data-en="Your listing link (Airbnb, Booking.com, or your page)" data-ar="لينك إعلانك (Airbnb أو Booking.com أو صفحتك)">Your listing link (Airbnb, Booking.com, or your page)</label>
+            <input id="f-link" type="text" inputmode="url" autocomplete="url" data-ph-en="Paste any link" data-ph-ar="الصق أي لينك">
+          </span>
+          <p class="linkhint" data-en="Optional. Paste the link and we import the photos and the details from it. You check them before anything is published. No link? Fill the fields below as usual." data-ar="اختياري. حط اللينك وإحنا بنجيب الصور والتفاصيل منه، وانت بتراجعها قبل أي نشر. مفيش لينك؟ املا الحقول اللي تحت عادي.">Optional. Paste the link and we import the photos and the details from it. You check them before anything is published. No link? Fill the fields below as usual.</p>
+        </div>
+
         <div class="hr"></div>
 
         <section class="pane on" data-pane="accommodation">
@@ -550,6 +561,7 @@ html[data-theme="dark"] .ic-sun{display:none}
     lines.push(L('Phone: ','الموبايل: ')+v('f-phone'));
     if(v('f-email')) lines.push(L('Email: ','الإيميل: ')+v('f-email'));
     lines.push(L('City: ','المدينة: ')+v('f-city'));
+    if(v('f-link')) lines.push(L('Listing link: ','لينك الإعلان: ')+v('f-link'));
 
     if(type==='accommodation'){
       lines.push(L('Property type: ','نوع العقار: ')+v('a-type'));
