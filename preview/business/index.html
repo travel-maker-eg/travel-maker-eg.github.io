@@ -233,7 +233,7 @@ html[data-theme="dark"] .ic-sun{display:none}
         <p data-en="Apartments, cars and venues. Send your details, we check them, and your listing goes up next to the places we already run." data-ar="شقق وعربيات وأماكن. ابعت بياناتك، بنراجعها، وبعدين شغلك يظهر على الموقع جنب الأماكن اللي بنشغلها.">Apartments, cars and venues. Send your details, we check them, and your listing goes up next to the places we already run.</p>
         <div class="acts">
           <a class="cta" href="#register" data-en="Register as Business" data-ar="سجّل شغلك">Register as Business</a>
-          <a class="ghost" href="#how" data-en="How it works" data-ar="بيتم إزاي">How it works</a>
+          <a class="ghost" id="hero-wa" href="https://wa.me/201044344942?text=Hi%2C%20I%20have%20a%20business%20I%20would%20like%20to%20list%20on%20Travel%20Maker." target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.5a8.4 8.4 0 0 0-7.2 12.7L3.6 20.5l4.4-1.1A8.4 8.4 0 1 0 12 3.5Zm4.6 11.7c-.2.5-1.1 1-1.6 1.1-.4.1-1 .1-1.6-.1a9 9 0 0 1-4.6-4c-.4-.7-.7-1.4-.6-2 .1-.6.5-1 .8-1.2.2-.2.4-.2.6-.2h.5c.2 0 .3.1.4.4l.6 1.4c.1.2 0 .4-.1.5l-.4.5c-.1.2-.2.3 0 .6.4.7 1.4 1.6 2.1 1.9.3.1.4.1.6-.1l.6-.6c.2-.2.3-.1.5 0l1.4.7c.2.1.3.2.3.3 0 .2 0 .5-.1.8Z"/></svg><span data-en="Contact WhatsApp" data-ar="كلمنا على واتساب">Contact WhatsApp</span></a>
         </div>
         <div class="note">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
@@ -485,6 +485,8 @@ html[data-theme="dark"] .ic-sun{display:none}
       var v=ar?el.getAttribute('data-ph-ar'):el.getAttribute('data-ph-en');
       if(v!==null) el.setAttribute('placeholder',v);
     });
+    var hw=document.getElementById('hero-wa');
+    if(hw) hw.href='https://wa.me/201044344942?text='+encodeURIComponent(ar?'أهلاً، عندي شغل عايز أضيفه على ترافيل ميكر.':'Hi, I have a business I would like to list on Travel Maker.');
     var lb=document.getElementById('lang');
     if(lb) lb.textContent=ar?'EN':'عربي';
     document.title=ar?'ترافيل ميكر — للأعمال':'Travel Maker — Business';
