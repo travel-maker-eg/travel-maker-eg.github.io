@@ -648,9 +648,9 @@ footer{max-width:var(--w);margin:64px auto 0;padding:0 40px 40px}
           <div id="bk-live">
             <h5>Your request</h5>
             <div class="sum">
-              <div><i>Trip</i><span id="sum-trip">Cairo · dates to pick</span></div>
-              <div><i>Travellers</i><span id="sum-trav">2 adults</span></div>
-              <div><i>Needs</i><span id="sum-need">Accommodation only</span></div>
+              <div><i>Trip</i><span id="sum-trip">—</span></div>
+              <div><i>Travellers</i><span id="sum-trav">—</span></div>
+              <div><i>Needs</i><span id="sum-need">—</span></div>
               <div id="sum-bud-row" style="display:none"><i>Budget</i><span id="sum-bud"></span></div>
             </div>
             <div class="how">
@@ -1137,13 +1137,14 @@ form.svc-mode .ov-body>div>.grp{display:none}
   function svcSync(){
     if(!cur) return; var p=paneOf(cur); if(!p) return;
     var loc=val(p,'Location')||'Cairo', ad=val(p,'Adults')||'2', kd=val(p,'Children')||'0';
+    var dist=val(p,'District');
     var a=val(p,'Check in'), b=val(p,'Check out'), when='', trip='';
     if(cur==='transport'){
       var dt=val(p,'Date'); when=dt?short(dt):'date to pick';
-      trip=loc+' · '+(val(p,'Trip type')||'transfer').toLowerCase();
+      trip=loc+(dist?' · '+dist:'')+' · '+(val(p,'Trip type')||'transfer').toLowerCase();
     }else{
       when=(a&&b)?(short(a)+' to '+short(b)):(a?short(a)+' · out to pick':'dates to pick');
-      trip=loc+' · '+when;
+      trip=loc+(dist?' · '+dist:'')+' · '+when;
     }
     if(sumTrip) sumTrip.textContent=trip;
     if(sumTrav){
@@ -1152,9 +1153,9 @@ form.svc-mode .ov-body>div>.grp{display:none}
     }
     if(sumNeed){
       var need;
-      if(cur==='apartment') need=(val(p,'Property type')||'Serviced apartment')+(val(p,'Room type')?' · '+val(p,'Room type'):'');
+      if(cur==='apartment'){ need=(val(p,'Property type')||'Serviced apartment'); var rt=val(p,'Room type'), mp=val(p,'Meal plan'); if(rt) need+=' · '+rt; if(mp) need+=' · '+mp; }
       else if(cur==='transport') need=(val(p,'Vehicle type')||'Sedan')+(when?' · '+when:'');
-      else need='Venue'+(val(p,'Group type')?' · '+val(p,'Group type'):'');
+      else { need='Venue'; var gt=val(p,'Group type'); if(gt) need+=' · '+gt; }
       sumNeed.textContent=need;
     }
     var bud=val(p,'Estimated budget'), sb=document.getElementById('sum-bud'), sbr=document.getElementById('sum-bud-row');
@@ -1229,7 +1230,7 @@ form.svc-mode .ov-body>div>.grp{display:none}
     var a=document.getElementById('q-a'), k=document.getElementById('q-k');
     setF('Location', d?d.value:''); setF('Check in', i?iso2dm(i.value):''); setF('Check out', o?iso2dm(o.value):''); setF('Date', i?iso2dm(i.value):'');
     setF('Adults', a?a.textContent.trim():''); setF('Children', k?k.textContent.trim():'');
-    if(i&&i.value||o&&o.value||(d&&d.value&&d.value!=='Cairo')){ svcSync(); }
+    svcSync();
   }
   document.addEventListener('click',function(e){
     var el=e.target.closest?e.target.closest('[data-svc]'):null;
@@ -1249,6 +1250,7 @@ form.svc-mode .ov-body>div>.grp{display:none}
   });
   ov.addEventListener('click',function(e){ if(e.target.hasAttribute&&e.target.hasAttribute('data-close')) setTimeout(clear,0); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape') setTimeout(clear,0); });
+  (function(){ if(!pageSvc) return; var s=cur; cur=pageSvc; svcSync(); cur=s; })();
 })();
 </script>
 </body>
