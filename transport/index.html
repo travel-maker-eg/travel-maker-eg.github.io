@@ -762,10 +762,11 @@ footer{max-width:var(--w);margin:64px auto 0;padding:0 40px 40px}
     Array.prototype.forEach.call(form.querySelectorAll('input[name=bkt]'),function(c){ c.addEventListener('change',syncSum); });
   }
 
+  function homeSync(){ if(form&&form.classList.contains('svc-mode')) return; syncSum(); }
   if(form){
-    form.addEventListener('input',syncSum);
-    form.addEventListener('change',syncSum);
-    setInterval(syncSum,800);
+    form.addEventListener('input',homeSync);
+    form.addEventListener('change',homeSync);
+    setInterval(homeSync,800);
     form.addEventListener('submit',function(e){
       e.preventDefault();
       if(!bName.value.trim() || !bPhone.value.trim() || !bArr.value || !bDep.value){
