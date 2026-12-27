@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Travel Maker — Business</title>
+<meta name="description" content="List your apartment, car or venue with Travel Maker. Send your details, we review the listing, then it goes live with the rest of the site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#080a0b; --bg2:#0c0e10; --card:#101418; --card2:#141a1f;
+  --line:rgba(255,255,255,.13); --txt:#f5f2ec; --mut:#a8a29a; --accent:#f17724;
+  --nav:rgba(8,10,11,.86); --shot:rgba(255,255,255,.05);
+  --sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;
+  --disp:'Anton','Arial Narrow',Impact,sans-serif;
+  --w:1240px;
+}
+html[data-theme="light"]{
+  --bg:#f7f4ee; --bg2:#ffffff; --card:#ffffff; --card2:#fdfaf6;
+  --line:#e4dbcf; --txt:#14283F; --mut:#6b6158; --nav:rgba(247,244,238,.9);
+  --shot:rgba(20,40,63,.06);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:var(--sans);font-size:16px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;transition:background .25s ease,color .25s ease}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font-family:inherit}
+.wrap{width:100%;max-width:var(--w);margin:0 auto;padding:0 40px}
+
+/* ---------- header ---------- */
+.bnav{position:sticky;top:0;z-index:60;background:var(--nav);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line)}
+.bnav .in{display:flex;align-items:center;gap:22px;padding:14px 40px;max-width:var(--w);margin:0 auto}
+.brand{display:flex;align-items:center;flex:none;text-decoration:none}
+.brand img{height:30px;width:auto}
+html[data-theme="dark"] .brand img{filter:brightness(0) invert(1);opacity:.95}
+.bnav .sep{width:1px;height:20px;background:var(--line);flex:none}
+.bnav .links{display:flex;align-items:center;gap:24px}
+.bnav .links a{text-decoration:none;font-size:10.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--mut);padding:6px 0;position:relative}
+.bnav .links a:hover,.bnav .links a.on{color:var(--txt)}
+.bnav .links a.on:after{content:"";position:absolute;left:0;bottom:0;width:16px;height:2px;background:var(--accent)}
+.bnav .right{margin-inline-start:auto;display:flex;align-items:center;gap:8px}
+.iconbtn{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:transparent;
+  color:var(--txt);display:grid;place-items:center;cursor:pointer}
+.iconbtn:hover{background:var(--shot)}
+.langbtn{border:1px solid var(--line);background:transparent;color:var(--txt);border-radius:999px;
+  padding:7px 12px;font-size:10.5px;letter-spacing:.08em;cursor:pointer}
+.langbtn:hover{background:var(--shot)}
+.cta{display:inline-flex;align-items:center;gap:9px;background:var(--accent);color:#fff;text-decoration:none;
+  border:0;border-radius:999px;padding:11px 18px;font-size:11px;font-weight:600;letter-spacing:.1em;
+  text-transform:uppercase;cursor:pointer;white-space:nowrap}
+.cta:hover{filter:brightness(1.07)}
+.cta.sm{padding:10px 15px;font-size:10px}
+.burger{display:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:transparent;
+  color:var(--txt);place-items:center;cursor:pointer}
+html[data-theme="light"] .ic-moon{display:none}
+html[data-theme="dark"] .ic-sun{display:none}
+
+/* ---------- hero ---------- */
+.bhero{display:grid;grid-template-columns:1.02fr .98fr;gap:52px;align-items:center;padding:66px 0 58px}
+.kick{display:inline-block;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--accent);
+  font-weight:600;margin-bottom:18px}
+.bhero h1{font-family:var(--disp);font-size:clamp(36px,4.9vw,62px);line-height:1.02;margin:0 0 18px;
+  letter-spacing:.005em}
+.bhero p{color:var(--mut);font-size:16px;max-width:46ch;margin:0 0 26px}
+.acts{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.ghost{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;
+  padding:11px 18px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;
+  color:var(--txt);font-weight:600;cursor:pointer;background:transparent}
+.ghost:hover{background:var(--shot)}
+.note{display:flex;align-items:center;gap:8px;margin-top:22px;font-size:12.5px;color:var(--mut)}
+.note svg{flex:none;color:var(--accent)}
+.shots{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:12px;height:420px}
+.shots img{width:100%;height:100%;object-fit:cover;border-radius:16px;border:1px solid var(--line)}
+.shots img:first-child{grid-row:span 2}
+
+/* ---------- sections ---------- */
+.sec{padding:56px 0;border-top:1px solid var(--line)}
+.sec h2{font-family:var(--disp);font-size:clamp(26px,3.4vw,40px);line-height:1.08;margin:8px 0 10px}
+.sec .lead{color:var(--mut);max-width:60ch;margin:0 0 32px}
+
+/* ---------- type cards ---------- */
+.types{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.tcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;
+  display:flex;flex-direction:column;gap:14px}
+.tcard .ico{width:42px;height:42px;border-radius:12px;background:rgba(241,119,36,.12);color:var(--accent);
+  display:grid;place-items:center}
+.tcard h3{margin:0;font-size:18px;font-weight:600}
+.tcard p{margin:0;color:var(--mut);font-size:13.5px;line-height:1.55}
+.tcard ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.tcard li{position:relative;padding-inline-start:18px;font-size:13px;color:var(--txt);opacity:.9}
+.tcard li:before{content:"";position:absolute;inset-inline-start:0;top:8px;width:6px;height:6px;border-radius:50%;
+  background:var(--accent)}
+
+/* ---------- how ---------- */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.step{border:1px solid var(--line);border-radius:16px;padding:22px;background:var(--card2)}
+.step b{display:block;font-family:var(--disp);font-size:26px;color:var(--accent);line-height:1;margin-bottom:10px}
+.step h4{margin:0 0 6px;font-size:15px;font-weight:600}
+.step p{margin:0;color:var(--mut);font-size:13px;line-height:1.55}
+.review{margin-top:20px;display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);
+  border-radius:14px;padding:16px 18px;background:var(--card2);font-size:13px;color:var(--mut)}
+.review b{color:var(--txt);font-weight:600}
+
+/* ---------- form ---------- */
+.formcard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;margin-top:8px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.tab{border:1px solid var(--line);background:transparent;color:var(--mut);border-radius:999px;padding:9px 16px;
+  font-size:12px;font-weight:600;cursor:pointer}
+.tab.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fld{display:flex;flex-direction:column;gap:6px}
+.fld.full{grid-column:1/-1}
+.fld label{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);font-weight:600}
+.fld input,.fld select,.fld textarea{font-family:inherit;font-size:14px;color:var(--txt);background:var(--bg2);
+  border:1px solid var(--line);border-radius:11px;padding:11px 13px;outline:none;width:100%}
+.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--accent)}
+.fld textarea{resize:vertical;min-height:84px}
+.checks{display:flex;flex-wrap:wrap;gap:10px}
+.checks label{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:999px;
+  padding:8px 13px;font-size:12.5px;cursor:pointer;color:var(--txt);background:var(--bg2);text-transform:none;
+  letter-spacing:0;font-weight:500}
+.checks input{width:auto;margin:0;accent-color:var(--accent)}
+.pane{display:none}
+.pane.on{display:block}
+.hr{height:1px;background:var(--line);margin:22px 0}
+.agree{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--mut);margin:18px 0 4px}
+.agree input{margin-top:3px;accent-color:var(--accent)}
+.send{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--accent);color:#fff;
+  border:0;border-radius:999px;padding:14px 26px;font-size:12.5px;font-weight:600;letter-spacing:.06em;
+  text-transform:uppercase;cursor:pointer;width:100%;margin-top:16px}
+.send:hover{filter:brightness(1.07)}
+.send[disabled]{opacity:.55;cursor:not-allowed}
+.err{color:#e0552f;font-size:12.5px;margin-top:12px;display:none}
+.err.on{display:block}
+.done{display:none;text-align:center;padding:26px 6px}
+.done.on{display:block}
+.done .big{font-family:var(--disp);font-size:clamp(24px,3.4vw,34px);line-height:1.1;margin:10px 0 12px}
+.done p{color:var(--mut);font-size:14px;max-width:52ch;margin:0 auto 8px}
+.done .ref{display:inline-block;margin:6px 0 14px;padding:9px 16px;border:1px dashed var(--line);border-radius:10px;
+  font-weight:600;letter-spacing:.08em}
+.done .wa{display:inline-flex;align-items:center;gap:9px;background:var(--accent);color:#fff;text-decoration:none;
+  border-radius:999px;padding:12px 22px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+
+/* ---------- footer ---------- */
+.bfoot{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--mut);font-size:12.5px}
+.bfoot .in{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.bfoot a{color:var(--mut);text-decoration:none}
+.bfoot a:hover{color:var(--txt)}
+
+[dir="rtl"] body{font-family:'Tajawal',var(--sans)}
+[dir="rtl"] .bhero h1,[dir="rtl"] .sec h2,[dir="rtl"] .done .big,[dir="rtl"] .step b{font-family:'Tajawal',sans-serif;
+  font-weight:700;line-height:1.25}
+[dir="rtl"] .bnav .links a,[dir="rtl"] .kick,[dir="rtl"] .cta,[dir="rtl"] .ghost{letter-spacing:0}
+[dir="rtl"] .shots img:first-child{grid-row:span 2}
+
+@media(max-width:980px){
+  .bhero{grid-template-columns:1fr;gap:28px;padding:40px 0 36px}
+  .shots{height:260px}
+  .types{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .grid2{grid-template-columns:1fr}
+}
+@media(max-width:820px){
+  .wrap{padding:0 20px}
+  .bnav .in{padding:12px 20px;gap:12px}
+  .bnav .links{display:none;position:absolute;top:100%;left:0;right:0;background:var(--bg2);
+    border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:0;padding:8px 20px 14px}
+  .bnav.open .links{display:flex}
+  .bnav .links a{padding:12px 0;width:100%;font-size:12px}
+  .bnav .links a.on:after{display:none}
+  .bnav .sep{display:none}
+  .burger{display:grid}
+  .bnav .right{gap:6px}
+  .cta.sm{padding:9px 12px;font-size:9.5px;letter-spacing:.06em}
+  .bhero h1{font-size:clamp(30px,8.6vw,44px)}
+  .bhero p{font-size:14.5px}
+  .sec{padding:38px 0}
+  .formcard{padding:20px}
+  .shots{grid-template-rows:1fr 1fr;height:230px}
+}
+.cta .lbl-short{display:none}
+@media(max-width:560px){
+  .cta .lbl-full{display:none}
+  .cta .lbl-short{display:inline}
+}
+</style>
+</head>
+<body>
+
+<header class="bnav" id="bnav">
+  <div class="in">
+    <a class="brand" href="/preview/business/" aria-label="Travel Maker">
+      <img src="https://travel-maker-eg.github.io/media/logo-dark.png" alt="Travel Maker">
+    </a>
+    <span class="sep"></span>
+    <nav class="links">
+      <a href="https://travel-maker-eg.github.io/" data-en="Home" data-ar="الرئيسية">Home</a>
+      <a href="https://travel-maker-eg.github.io/#destinations" data-en="Destinations" data-ar="وجهات">Destinations</a>
+      <a href="https://travel-maker-eg.github.io/#services" data-en="Services" data-ar="خدمات">Services</a>
+      <a href="https://travel-maker-eg.github.io/#bookform" data-en="Booking" data-ar="الحجز">Booking</a>
+      <a href="https://travel-maker-eg.github.io/about/" data-en="About us" data-ar="من نحن">About us</a>
+      <a href="https://travel-maker-eg.github.io/#contact" data-en="Contact" data-ar="تواصل معنا">Contact</a>
+    </nav>
+    <div class="right">
+      <button type="button" class="iconbtn" id="theme" aria-label="Dark / light">
+        <svg class="ic-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></svg>
+        <svg class="ic-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6"/></svg>
+      </button>
+      <button type="button" class="langbtn" id="lang">عربي</button>
+      <a class="cta sm" href="#register"><span class="lbl-full" data-en="Register as Business" data-ar="سجّل شغلك">Register as Business</span><span class="lbl-short" data-en="Register" data-ar="سجّل">Register</span></a>
+      <button type="button" class="burger" id="burger" aria-label="Menu" aria-expanded="false">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <section class="bhero">
+      <div>
+        <span class="kick" data-en="Travel Maker · Business" data-ar="ترافيل ميكر · للأعمال">Travel Maker · Business</span>
+        <h1 data-en="Put your business on Travel Maker" data-ar="حط شغلك على ترافيل ميكر">Put your business on Travel Maker</h1>
+        <p data-en="Apartments, cars and venues. Send your details, we check them, and your listing goes up next to the places we already run." data-ar="شقق وعربيات وأماكن. ابعت بياناتك، بنراجعها، وبعدين شغلك يظهر على الموقع جنب الأماكن اللي بنشغلها.">Apartments, cars and venues. Send your details, we check them, and your listing goes up next to the places we already run.</p>
+        <div class="acts">
+          <a class="cta" href="#register" data-en="Register as Business" data-ar="سجّل شغلك">Register as Business</a>
+          <a class="ghost" href="#how" data-en="How it works" data-ar="بيتم إزاي">How it works</a>
+        </div>
+        <div class="note">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          <span data-en="Every listing is reviewed before it goes live. Nothing is published automatically." data-ar="كل إعلان بنراجعه قبل ما ينزل. مفيش حاجة بتتنشر لوحدها.">Every listing is reviewed before it goes live. Nothing is published automatically.</span>
+        </div>
+      </div>
+      <div class="shots">
+        <img src="https://travel-maker-eg.github.io/media/svc-apartment.jpg" alt="">
+        <img src="https://travel-maker-eg.github.io/media/svc-cars.jpg" alt="">
+        <img src="https://travel-maker-eg.github.io/media/svc-venues-eg.jpg" alt="">
+      </div>
+    </section>
+  </div>
+
+  <section class="sec">
+    <div class="wrap">
+      <span class="kick" data-en="Who it is for" data-ar="لمين">Who it is for</span>
+      <h2 data-en="Three kinds of business" data-ar="تلات أنواع من الشغل">Three kinds of business</h2>
+      <p class="lead" data-en="If you own the place, the car or the venue, you can list it here. Pick the one that fits and we ask only for what we need." data-ar="لو عندك المكان أو العربية أو القاعة، تقدر تسجلها معانا. اختار نوع شغلك وهنسألك على اللي محتاجينه بس.">If you own the place, the car or the venue, you can list it here. Pick the one that fits and we ask only for what we need.</p>
+      <div class="types">
+        <article class="tcard">
+          <span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 4l9 6.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Z"/><path d="M9.5 21v-6h5v6"/></svg></span>
+          <h3 data-en="Accommodation" data-ar="إقامة">Accommodation</h3>
+          <p data-en="Flats, serviced apartments, villas and hotels." data-ar="شقق مفروشة وفيلات وفنادق.">Flats, serviced apartments, villas and hotels.</p>
+          <ul>
+            <li data-en="City and district" data-ar="المدينة والمنطقة">City and district</li>
+            <li data-en="Rooms and how many guests" data-ar="عدد الغرف وكام ضيف">Rooms and how many guests</li>
+            <li data-en="The nightly price you want" data-ar="سعر الليلة اللي عايزه">The nightly price you want</li>
+            <li data-en="Photos and what the place has" data-ar="صور وإيه اللي موجود في المكان">Photos and what the place has</li>
+          </ul>
+        </article>
+        <article class="tcard">
+          <span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16.5V13l1.7-4.4A2 2 0 0 1 7.6 7.2h8.8a2 2 0 0 1 1.9 1.4L20 13v3.5"/><path d="M3 16.5h18V19a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H6v1a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Z"/><path d="M7 13h10"/></svg></span>
+          <h3 data-en="Transport" data-ar="مواصلات">Transport</h3>
+          <p data-en="Limo and car companies, drivers, vans and minibuses." data-ar="شركات ليموزين وعربيات، سواقين، فانات وميني باص.">Limo and car companies, drivers, vans and minibuses.</p>
+          <ul>
+            <li data-en="Vehicle types you run" data-ar="أنواع العربيات اللي عندك">Vehicle types you run</li>
+            <li data-en="The areas you cover" data-ar="المناطق اللي بتشتغل فيها">The areas you cover</li>
+            <li data-en="Day rate and airport transfers" data-ar="سعر اليوم والترانسفير من المطار">Day rate and airport transfers</li>
+            <li data-en="Driver and vehicle papers" data-ar="أوراق السواق والعربية">Driver and vehicle papers</li>
+          </ul>
+        </article>
+        <article class="tcard">
+          <span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M6 20V9l6-4 6 4v11"/><path d="M10 20v-5h4v5"/></svg></span>
+          <h3 data-en="Venues" data-ar="أماكن ومناسبات">Venues</h3>
+          <p data-en="Rooftops, restaurants, beach spots, halls and cafes." data-ar="أسطح ومطاعم وأماكن على البحر وقاعات وكافيهات.">Rooftops, restaurants, beach spots, halls and cafes.</p>
+          <ul>
+            <li data-en="Type of place and capacity" data-ar="نوع المكان وعدد الأفراد">Type of place and capacity</li>
+            <li data-en="Tables and minimum spend" data-ar="الترابيزات والحد الأدنى">Tables and minimum spend</li>
+            <li data-en="The days you are open" data-ar="الأيام اللي بتفتح فيها">The days you are open</li>
+            <li data-en="Photos of the space" data-ar="صور المكان">Photos of the space</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="how">
+    <div class="wrap">
+      <span class="kick" data-en="The steps" data-ar="الخطوات">The steps</span>
+      <h2 data-en="How it works" data-ar="بيتم إزاي">How it works</h2>
+      <p class="lead" data-en="Three steps, and one person from our team follows your listing from the first message." data-ar="تلات خطوات، وشخص واحد من الفريق بيتابع شغلك من أول رسالة.">Three steps, and one person from our team follows your listing from the first message.</p>
+      <div class="steps">
+        <div class="step">
+          <b>01</b>
+          <h4 data-en="You send the details" data-ar="تبعت البيانات">You send the details</h4>
+          <p data-en="One form: who you are, what you list, and the price you want." data-ar="فورم واحد: مين انت، بتسجل إيه، والسعر اللي عايزه.">One form: who you are, what you list, and the price you want.</p>
+        </div>
+        <div class="step">
+          <b>02</b>
+          <h4 data-en="We review it" data-ar="بنراجعها">We review it</h4>
+          <p data-en="We check the details, the photos and the papers. A listing is not published automatically." data-ar="بنراجع البيانات والصور والأوراق. الإعلان مش بينزل لوحده.">We check the details, the photos and the papers. A listing is not published automatically.</p>
+        </div>
+        <div class="step">
+          <b>03</b>
+          <h4 data-en="It goes live" data-ar="بينزل على الموقع">It goes live</h4>
+          <p data-en="Once it is approved it sits with the apartments, cars and venues we already run." data-ar="لما يتوافق عليه، يظهر مع الشقق والعربيات والأماكن اللي بنشغلها.">Once it is approved it sits with the apartments, cars and venues we already run.</p>
+        </div>
+      </div>
+      <div class="review">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:2px;color:var(--accent)"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+        <span><b data-en="Reviewed by a person, not a robot." data-ar="مراجعة بشر، مش أوتوماتيك.">Reviewed by a person, not a robot.</b>
+        <span data-en=" We come back to you on WhatsApp within 24 hours, either way." data-ar=" بنرجعلك على واتساب خلال ٢٤ ساعة، سواء قبلنا أو لأ."> We come back to you on WhatsApp within 24 hours, either way.</span></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="register">
+    <div class="wrap">
+      <span class="kick" data-en="Register" data-ar="التسجيل">Register</span>
+      <h2 data-en="Register as Business" data-ar="سجّل شغلك">Register as Business</h2>
+      <p class="lead" data-en="Fill this in and we come back on WhatsApp. Photos and papers we take after that, on the same thread." data-ar="املا الفورم وبنرجعلك على واتساب. الصور والأوراق بناخدها بعد كده على نفس المحادثة.">Fill this in and we come back on WhatsApp. Photos and papers we take after that, on the same thread.</p>
+
+      <form class="formcard" id="bizform" novalidate>
+        <div class="tabs" role="tablist">
+          <button type="button" class="tab on" data-type="accommodation" data-en="Accommodation" data-ar="إقامة">Accommodation</button>
+          <button type="button" class="tab" data-type="transport" data-en="Transport" data-ar="مواصلات">Transport</button>
+          <button type="button" class="tab" data-type="venue" data-en="Venue" data-ar="أماكن ومناسبات">Venue</button>
+        </div>
+
+        <div class="grid2">
+          <span class="fld"><label data-en="Your name" data-ar="اسمك">Your name</label><input id="f-name" type="text" autocomplete="name"></span>
+          <span class="fld"><label data-en="Business name" data-ar="اسم الشغل">Business name</label><input id="f-biz" type="text"></span>
+          <span class="fld"><label data-en="Phone (WhatsApp)" data-ar="الموبايل (واتساب)">Phone (WhatsApp)</label><input id="f-phone" type="tel" placeholder="+20 100 000 0000"></span>
+          <span class="fld"><label data-en="Email (optional)" data-ar="الإيميل (اختياري)">Email (optional)</label><input id="f-email" type="email"></span>
+          <span class="fld full"><label data-en="City" data-ar="المدينة">City</label>
+            <select id="f-city">
+              <option>Cairo</option><option>Alexandria</option><option>North Coast</option><option>El Gouna</option>
+              <option data-en="Another city" data-ar="مدينة تانية">Another city</option>
+            </select>
+          </span>
+        </div>
+
+        <div class="hr"></div>
+
+        <section class="pane on" data-pane="accommodation">
+          <div class="grid2">
+            <span class="fld"><label data-en="Property type" data-ar="نوع العقار">Property type</label>
+              <select id="a-type"><option data-en="Serviced apartment" data-ar="شقة فندقية">Serviced apartment</option><option data-en="Flat" data-ar="شقة">Flat</option><option data-en="Villa" data-ar="فيلا">Villa</option><option data-en="Hotel" data-ar="فندق">Hotel</option></select>
+            </span>
+            <span class="fld"><label data-en="Rooms" data-ar="عدد الغرف">Rooms</label>
+              <select id="a-rooms"><option data-en="Studio" data-ar="ستوديو">Studio</option><option data-en="1 bedroom" data-ar="غرفة واحدة">1 bedroom</option><option data-en="2 bedrooms" data-ar="غرفتين">2 bedrooms</option><option data-en="3 bedrooms" data-ar="٣ غرف">3 bedrooms</option><option data-en="4 or more" data-ar="٤ أو أكتر">4 or more</option></select>
+            </span>
+            <span class="fld"><label data-en="Guests it fits" data-ar="بتشيل كام ضيف">Guests it fits</label><input id="a-guests" type="number" min="1" max="30" value="2"></span>
+            <span class="fld"><label data-en="Nightly price you want (EGP)" data-ar="سعر الليلة اللي عايزه (ج.م)">Nightly price you want (EGP)</label><input id="a-price" type="text" inputmode="numeric" placeholder="—"></span>
+            <span class="fld full"><label data-en="What the place has" data-ar="إيه اللي موجود في المكان">What the place has</label>
+              <div class="checks">
+                <label><input type="checkbox" data-a="a-am" value="Wi-Fi"> Wi-Fi</label>
+                <label><input type="checkbox" data-a="a-am" value="Air conditioning"> <span data-en="Air conditioning" data-ar="تكييف">Air conditioning</span></label>
+                <label><input type="checkbox" data-a="a-am" value="Kitchen"> <span data-en="Kitchen" data-ar="مطبخ">Kitchen</span></label>
+                <label><input type="checkbox" data-a="a-am" value="Pool"> <span data-en="Pool" data-ar="حمام سباحة">Pool</span></label>
+                <label><input type="checkbox" data-a="a-am" value="Sea view"> <span data-en="Sea view" data-ar="منظر بحر">Sea view</span></label>
+                <label><input type="checkbox" data-a="a-am" value="Parking"> <span data-en="Parking" data-ar="جراج">Parking</span></label>
+              </div>
+            </span>
+          </div>
+        </section>
+
+        <section class="pane" data-pane="transport">
+          <div class="grid2">
+            <span class="fld full"><label data-en="Vehicle types" data-ar="أنواع العربيات">Vehicle types</label>
+              <div class="checks">
+                <label><input type="checkbox" data-a="t-veh" value="Sedan"> Sedan</label>
+                <label><input type="checkbox" data-a="t-veh" value="SUV"> SUV</label>
+                <label><input type="checkbox" data-a="t-veh" value="Van"> <span data-en="Van" data-ar="فان">Van</span></label>
+                <label><input type="checkbox" data-a="t-veh" value="Minibus"> <span data-en="Minibus" data-ar="ميني باص">Minibus</span></label>
+              </div>
+            </span>
+            <span class="fld"><label data-en="How many cars" data-ar="كام عربية">How many cars</label><input id="t-count" type="number" min="1" max="200" value="1"></span>
+            <span class="fld"><label data-en="Day rate you want (EGP)" data-ar="سعر اليوم اللي عايزه (ج.م)">Day rate you want (EGP)</label><input id="t-rate" type="text" inputmode="numeric" placeholder="—"></span>
+            <span class="fld full"><label data-en="Areas you cover" data-ar="المناطق اللي بتشتغل فيها">Areas you cover</label><input id="t-areas" type="text" placeholder="Cairo, airport, North Coast…"></span>
+            <span class="fld full"><label data-en="Airport transfers" data-ar="ترانسفير المطار">Airport transfers</label>
+              <div class="checks">
+                <label><input type="radio" name="airport" value="Yes" checked> <span data-en="Yes" data-ar="أيوه">Yes</span></label>
+                <label><input type="radio" name="airport" value="No"> <span data-en="No" data-ar="لأ">No</span></label>
+              </div>
+            </span>
+          </div>
+        </section>
+
+        <section class="pane" data-pane="venue">
+          <div class="grid2">
+            <span class="fld"><label data-en="Type of place" data-ar="نوع المكان">Type of place</label>
+              <select id="v-type"><option data-en="Rooftop" data-ar="سطح">Rooftop</option><option data-en="Restaurant" data-ar="مطعم">Restaurant</option><option data-en="Beach" data-ar="مكان على البحر">Beach</option><option data-en="Hall" data-ar="قاعة">Hall</option><option data-en="Cafe" data-ar="كافيه">Cafe</option></select>
+            </span>
+            <span class="fld"><label data-en="Capacity" data-ar="بتشيل كام فرد">Capacity</label><input id="v-cap" type="number" min="1" max="2000" value="50"></span>
+            <span class="fld"><label data-en="Minimum spend (EGP)" data-ar="الحد الأدنى (ج.م)">Minimum spend (EGP)</label><input id="v-min" type="text" inputmode="numeric" placeholder="—"></span>
+            <span class="fld"><label data-en="Days you are open" data-ar="الأيام اللي بتفتح فيها">Days you are open</label><input id="v-days" type="text" placeholder="Thu–Sat"></span>
+          </div>
+        </section>
+
+        <div class="hr"></div>
+
+        <span class="fld full"><label data-en="Anything else we should know" data-ar="أي حاجة تانية محتاجين نعرفها">Anything else we should know</label>
+          <textarea id="f-notes" placeholder=""></textarea></span>
+
+        <label class="agree">
+          <input type="checkbox" id="f-agree">
+          <span data-en="I understand the listing is reviewed before it goes live, and that sending this is not an approval." data-ar="فاهم إن الإعلان بيتراجع قبل ما ينزل، وإن إرسال الفورم مش موافقة نهائية.">I understand the listing is reviewed before it goes live, and that sending this is not an approval.</span>
+        </label>
+
+        <button class="send" id="f-send" type="submit">
+          <span data-en="Send for review" data-ar="ابعت للمراجعة">Send for review</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+        </button>
+        <div class="err" id="f-err"></div>
+      </form>
+
+      <div class="formcard done" id="bizdone">
+        <span class="kick" data-en="Received" data-ar="وصلنا">Received</span>
+        <div class="big" data-en="Thanks, we have your details" data-ar="شكرًا، وصلتنا بياناتك">Thanks, we have your details</div>
+        <p data-en="Your reference is below. A person from the team reviews the listing and comes back to you on WhatsApp within 24 hours." data-ar="رقمك المرجعي تحت. حد من الفريق بيراجع الإعلان ويرجعلك على واتساب خلال ٢٤ ساعة.">Your reference is below. A person from the team reviews the listing and comes back to you on WhatsApp within 24 hours.</p>
+        <div class="ref" id="bizref">BM-0000</div>
+        <div><a class="wa" id="bizwa" href="https://wa.me/201044344942" target="_blank" rel="noopener" data-en="Send on WhatsApp" data-ar="ابعت على واتساب">Send on WhatsApp</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="bfoot">
+  <div class="wrap in">
+    <span>© 2026 Travel Maker</span>
+    <span>
+      <a href="https://travel-maker-eg.github.io/" data-en="Back to the site" data-ar="ارجع للموقع">Back to the site</a>
+      &nbsp;·&nbsp;
+      <a href="https://wa.me/201044344942" target="_blank" rel="noopener">WhatsApp +20 104 434 4942</a>
+    </span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement;
+
+  /* ---------- theme ---------- */
+  var TKEY='tm-theme';
+  function setTheme(t){ root.setAttribute('data-theme',t); try{ localStorage.setItem(TKEY,t); }catch(e){} }
+  var st='dark'; try{ st=localStorage.getItem(TKEY)||'dark'; }catch(e){}
+  setTheme(st==='light'?'light':'dark');
+  var tb=document.getElementById('theme');
+  if(tb) tb.addEventListener('click',function(){
+    setTheme(root.getAttribute('data-theme')==='light'?'dark':'light');
+  });
+
+  /* ---------- language ---------- */
+  var LKEY='tm-lang';
+  var dict={};
+  function applyLang(l){
+    var ar=(l==='ar');
+    root.setAttribute('lang',ar?'ar':'en');
+    root.setAttribute('dir',ar?'rtl':'ltr');
+    Array.prototype.forEach.call(document.querySelectorAll('[data-en]'),function(el){
+      var v=ar?el.getAttribute('data-ar'):el.getAttribute('data-en');
+      if(v!==null&&v!==undefined) el.textContent=v;
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('option[data-en]'),function(el){
+      var v=ar?el.getAttribute('data-ar'):el.getAttribute('data-en');
+      if(v) el.textContent=v;
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-ph-en]'),function(el){
+      var v=ar?el.getAttribute('data-ph-ar'):el.getAttribute('data-ph-en');
+      if(v!==null) el.setAttribute('placeholder',v);
+    });
+    var lb=document.getElementById('lang');
+    if(lb) lb.textContent=ar?'EN':'عربي';
+    document.title=ar?'ترافيل ميكر — للأعمال':'Travel Maker — Business';
+    try{ localStorage.setItem(LKEY,l); }catch(e){}
+    if(window.__syncForm) window.__syncForm();
+  }
+  var start='en'; try{ start=localStorage.getItem(LKEY)||'en'; }catch(e){}
+  applyLang(start==='ar'?'ar':'en');
+  var lb=document.getElementById('lang');
+  if(lb) lb.addEventListener('click',function(){
+    applyLang(root.getAttribute('lang')==='ar'?'en':'ar');
+  });
+
+  /* ---------- mobile menu ---------- */
+  var burger=document.getElementById('burger'), nav=document.getElementById('bnav');
+  if(burger&&nav){
+    burger.addEventListener('click',function(){
+      var o=nav.classList.toggle('open');
+      burger.setAttribute('aria-expanded',o?'true':'false');
+    });
+    Array.prototype.forEach.call(nav.querySelectorAll('.links a'),function(a){
+      a.addEventListener('click',function(){ nav.classList.remove('open'); burger.setAttribute('aria-expanded','false'); });
+    });
+  }
+
+  /* ---------- listing type tabs ---------- */
+  var type='accommodation';
+  Array.prototype.forEach.call(document.querySelectorAll('.tab'),function(t){
+    t.addEventListener('click',function(){
+      type=t.getAttribute('data-type');
+      Array.prototype.forEach.call(document.querySelectorAll('.tab'),function(x){ x.classList.toggle('on',x===t); });
+      Array.prototype.forEach.call(document.querySelectorAll('.pane'),function(p){
+        p.classList.toggle('on',p.getAttribute('data-pane')===type);
+      });
+    });
+  });
+
+  /* ---------- helpers ---------- */
+  function L(en,ar){ return root.getAttribute('lang')==='ar'?ar:en; }
+  function v(id){ var e=document.getElementById(id); return e?String(e.value||'').trim():''; }
+  function checked(name){ return Array.prototype.slice.call(document.querySelectorAll('[data-a="'+name+'"]:checked')).map(function(c){ return c.value; }); }
+  function isAr(){ return root.getAttribute('lang')==='ar'; }
+  function typeLabel(){
+    if(type==='transport') return L('Transport','مواصلات');
+    if(type==='venue') return L('Venue','أماكن ومناسبات');
+    return L('Accommodation','إقامة');
+  }
+  var err=document.getElementById('f-err');
+  function fail(msg){ if(err){ err.textContent=msg; err.classList.add('on'); } }
+
+  window.__syncForm=function(){
+    Array.prototype.forEach.call(document.querySelectorAll('.pane'),function(p){
+      var on=p.classList.contains('on');
+      Array.prototype.forEach.call(p.querySelectorAll('input,select,textarea'),function(f){ f.disabled=!on; });
+    });
+  };
+  window.__syncForm();
+
+  /* ---------- submit ---------- */
+  var REQ='minaadel18497@gmail.com';
+  function newRef(){ return 'BM-'+Math.random().toString(36).slice(2,6).toUpperCase(); }
+  var form=document.getElementById('bizform');
+  if(form) form.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(err) err.classList.remove('on');
+    if(!v('f-name')||!v('f-phone')){ fail(L('Add your name and a phone number so we can come back to you.','اكتب اسمك ورقم موبايلك عشان نقدر نرجعلك.')); return; }
+    if(!document.getElementById('f-agree').checked){ fail(L('Tick the box to confirm you understand the listing is reviewed first.','علّم على المربع إنك فاهم إن الإعلان بيتراجع الأول.')); return; }
+
+    var ref=newRef();
+    var lines=[L('Travel Maker business registration','تسجيل شغل على ترافيل ميكر')+' '+ref];
+    lines.push(L('Type: ','النوع: ')+typeLabel());
+    lines.push(L('Your name: ','الاسم: ')+v('f-name'));
+    if(v('f-biz')) lines.push(L('Business name: ','اسم الشغل: ')+v('f-biz'));
+    lines.push(L('Phone: ','الموبايل: ')+v('f-phone'));
+    if(v('f-email')) lines.push(L('Email: ','الإيميل: ')+v('f-email'));
+    lines.push(L('City: ','المدينة: ')+v('f-city'));
+
+    if(type==='accommodation'){
+      lines.push(L('Property type: ','نوع العقار: ')+v('a-type'));
+      lines.push(L('Rooms: ','الغرف: ')+v('a-rooms'));
+      lines.push(L('Guests: ','الضيوف: ')+v('a-guests'));
+      lines.push(L('Nightly price (EGP): ','سعر الليلة (ج.م): ')+v('a-price'));
+      var am=checked('a-am'); if(am.length) lines.push(L('Amenities: ','المميزات: ')+am.join(', '));
+    } else if(type==='transport'){
+      var veh=checked('t-veh'); if(veh.length) lines.push(L('Vehicles: ','العربيات: ')+veh.join(', '));
+      lines.push(L('Cars: ','عدد العربيات: ')+v('t-count'));
+      lines.push(L('Day rate (EGP): ','سعر اليوم (ج.م): ')+v('t-rate'));
+      if(v('t-areas')) lines.push(L('Areas: ','المناطق: ')+v('t-areas'));
+      var ap=document.querySelector('input[name="airport"]:checked');
+      if(ap) lines.push(L('Airport transfers: ','ترانسفير المطار: ')+ap.value);
+    } else {
+      lines.push(L('Place type: ','نوع المكان: ')+v('v-type'));
+      lines.push(L('Capacity: ','العدد: ')+v('v-cap'));
+      lines.push(L('Minimum spend (EGP): ','الحد الأدنى (ج.م): ')+v('v-min'));
+      if(v('v-days')) lines.push(L('Days open: ','الأيام: ')+v('v-days'));
+    }
+    if(v('f-notes')) lines.push(L('Notes: ','ملاحظات: ')+v('f-notes'));
+
+    var payload={_subject:'Travel Maker business registration '+ref,_template:'table',request:lines.join('\n'),_captcha:'false'};
+    if(v('f-email')) payload.email=v('f-email');
+    fetch('https://formsubmit.co/ajax/'+REQ,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload)}).catch(function(){});
+
+    var done=document.getElementById('bizdone');
+    document.getElementById('bizref').textContent=ref;
+    var wa=document.getElementById('bizwa');
+    if(wa) wa.href='https://wa.me/201044344942?text='+encodeURIComponent(lines.join('\n'));
+    form.style.display='none';
+    done.classList.add('on');
+    done.scrollIntoView({block:'center'});
+  });
+})();
+</script>
+</body>
+</html>
