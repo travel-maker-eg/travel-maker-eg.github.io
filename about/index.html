@@ -38,8 +38,8 @@ h1{font-family:'Anton',sans-serif;font-weight:400;font-size:clamp(34px,6vw,62px)
 footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:13px;color:var(--muted)}
 footer .row{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
 footer a{text-decoration:none}
-[data-lang="en"] [data-only="ar"]{display:none}
-[data-lang="ar"] [data-only="en"]{display:none}
+body[data-lang="en"] [data-only="ar"],html[lang="en"] [data-only="ar"]{display:none !important}
+body[data-lang="ar"] [data-only="en"],html[lang="ar"] [data-only="en"]{display:none !important}
 @media(max-width:760px){.cards{grid-template-columns:1fr}header.nav nav{gap:12px}}
 </style>
 </head>
