@@ -1800,7 +1800,7 @@ html[data-theme="light"] .nav.open{background:rgba(8,10,12,.55)}
     pop.addEventListener('click',function(e){ var b=e.target.closest('button[data-v]'); if(!b) return;
       sel.value=b.getAttribute('data-v'); btn.textContent=sel.value;
       sel.dispatchEvent(new Event('change',{bubbles:true})); pop.hidden=true; });
-    document.addEventListener('click',function(e){ if(!pop.hidden && !pop.contains(e.target) && !btn.contains(e.target)) pop.hidden=true; });
+    document.addEventListener('click',function(e){ if(!pop.hidden && e.target.isConnected && !pop.contains(e.target) && !btn.contains(e.target)) pop.hidden=true; });
     window.addEventListener('resize',function(){ pop.hidden=true; });
   }
   function upgradeDest(sel){
@@ -1857,7 +1857,7 @@ html[data-theme="light"] .nav.open{background:rgba(8,10,12,.55)}
     }
     function open(){ render(); place(); }
     function commit(){
-      inEl.value = start?iso(start):''; outEl.value = end?iso(end):(start?iso(start):'');
+      inEl.value = start?iso(start):''; outEl.value = end?iso(end):'';
       inEl.dispatchEvent(new Event('change',{bubbles:true})); outEl.dispatchEvent(new Event('change',{bubbles:true}));
       syncLabels();
     }
@@ -1873,7 +1873,7 @@ html[data-theme="light"] .nav.open{background:rgba(8,10,12,.55)}
       commit(); render(); place();
       if(end){ pop.hidden=true; }
     });
-    document.addEventListener('click',function(e){ if(!pop.hidden && !pop.contains(e.target) && !host.contains(e.target)) pop.hidden=true; });
+    document.addEventListener('click',function(e){ if(!pop.hidden && e.target.isConnected && !pop.contains(e.target) && !host.contains(e.target)) pop.hidden=true; });
     host.addEventListener('click',function(e){
       if(e.target.closest('.tpop,.ipop,#q-trav,#i-trav')) return;
       e.preventDefault(); if(pop.hidden) open(); else pop.hidden=true;
