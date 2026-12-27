@@ -343,6 +343,44 @@ footer{max-width:var(--w);margin:64px auto 0;padding:0 40px 40px}
 .sgrid-3 .scard .bd{padding:22px 22px 26px}
 @media(max-width:820px){.sgrid-3{grid-template-columns:1fr}}
 </style>
+<style>/* ---------- live pickers (both search strips) ---------- */
+.livev{display:block;background:none;border:0;padding:0;margin:0;font:inherit;font-size:15px;font-weight:600;
+  color:inherit;text-align:start;cursor:pointer;width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sbar .livev{color:var(--ink);font-size:14.5px}
+.istrip .livev{color:#14181c}
+html:not([data-theme="light"]) .istrip .livev{color:#fff}
+.sg.last,#q-trav{position:relative}
+#q-trav::after,#i-trav::after{content:"";position:absolute;inset:0;cursor:pointer}
+.lpop{position:fixed;z-index:1200;background:#fff;color:#14181c;border:1px solid #e8ded2;border-radius:16px;
+  box-shadow:0 26px 60px rgba(0,0,0,.3);padding:12px;font-family:var(--sans);font-size:13px;text-align:start}
+html:not([data-theme="light"]) .lpop{background:#10161a;color:#fff;border-color:rgba(255,255,255,.14);
+  box-shadow:0 26px 60px rgba(0,0,0,.6)}
+.dmenu{min-width:214px;padding:8px}
+.dmenu button{display:block;width:100%;text-align:start;background:none;border:0;color:inherit;font:inherit;
+  padding:10px 12px;border-radius:10px;cursor:pointer}
+.dmenu button:hover{background:rgba(241,119,36,.16)}
+.lcalpop{width:min(560px,calc(100vw - 24px));max-height:min(76vh,440px);overflow:auto}
+.lcalhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.lcalhead .lmtitle{font-size:12.5px;font-weight:600;letter-spacing:.02em}
+.lcalhead .lnav{width:30px;height:30px;border-radius:50%;border:1px solid currentColor;background:none;color:inherit;
+  cursor:pointer;opacity:.55;font-size:15px;line-height:1}
+.lgrids{display:flex;gap:16px}
+.lmonth{flex:1 1 0;min-width:0}
+.lcw,.lcd{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.lcw i{font-style:normal;font-size:9.5px;opacity:.5;text-align:center;padding:4px 0}
+.lday{height:32px;border:0;background:none;color:inherit;border-radius:8px;cursor:pointer;font:inherit;font-size:12.5px}
+.lday:hover{background:rgba(241,119,36,.16)}
+.lday.loff{opacity:.22;cursor:default}
+.lday.lin{background:rgba(241,119,36,.18)}
+.lday.lstart,.lday.lend{background:var(--accent);color:#fff}
+.lfoot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding-top:10px;
+  border-top:1px solid rgba(128,128,128,.28)}
+.lfoot .lclr{background:none;border:0;color:inherit;opacity:.6;cursor:pointer;font:inherit;font-size:12px}
+.lfoot .lsel{font-size:12px;opacity:.85}
+.istrip .ifield,.istrip .ival,.sbar .sg,.sbar .v,.lcalpop,.dmenu{user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+@media(max-width:760px){ .lcalpop{width:calc(100vw - 20px)} .lgrids{gap:10px} }
+
+</style>
 </head>
 <body>
 
@@ -350,7 +388,7 @@ footer{max-width:var(--w);margin:64px auto 0;padding:0 40px 40px}
   <img class="bg on" src="https://travel-maker-eg.github.io/media/apt-nile-hero-8700dfe3.jpg" alt="">
   <div class="veil"></div>
   <header class="nav">
-    <a class="brand" href="#top"><img src="https://travel-maker-eg.github.io/media/logo-dark.png" alt="Travel Maker"></a>
+    <a class="brand" href="/"><img src="https://travel-maker-eg.github.io/media/logo-dark.png" alt="Travel Maker"></a>
     <span class="sep"></span>
     <nav class="links">
       <a href="/?v=20261227b">Home</a>
@@ -726,13 +764,16 @@ footer{max-width:var(--w);margin:64px auto 0;padding:0 40px 40px}
   function syncSum(){
     if(!sumTrip) return;
     var a=bArr.value, b=bDep.value;
-    var when = (a&&b) ? (short(a)+' to '+short(b)) : (a ? short(a)+' · departure to pick' : 'dates to pick');
+    var AR=(document.documentElement.lang==='ar'), DD=(window.TMDICT&&window.TMDICT.ar)||{};
+    var AL=function(s){ return (AR&&DD[s]!==undefined)?DD[s]:s; };
+    var sd=function(x){ var s=short(x); return AR? s.replace(/[A-Za-z]{3,}/g,function(m){ return AL(m); }) : s; };
+    var when = (a&&b) ? (sd(a)+(AR?' لحد ':' to ')+sd(b)) : (a ? sd(a)+' · '+AL('out to pick') : AL('dates to pick'));
     sumTrip.textContent = bDest.value+' · '+when;
     var ad=+bAd.value||2, kd=+bKid.value||0;
-    sumTrav.textContent = ad+' adult'+(ad===1?'':'s')+(kd ? ' · '+kd+' child'+(kd===1?'':'ren') : '');
+    sumTrav.textContent = ad+' '+AL(ad===1?'adult':'adults')+(kd ? ' · '+kd+' '+AL(kd===1?'child':'children') : '');
     var t=trips();
-    var need = bAcc.value==='No accommodation needed' ? 'No stay' : bAcc.value;
-    sumNeed.textContent = need + (t.length ? ' · '+t.join(', ') : '');
+    var need = AL(bAcc.value);
+    sumNeed.textContent = need + (t.length ? ' · '+t.map(AL).join(', ') : '');
     var sb=$('sum-bud'), sbr=$('sum-bud-row');
     if(sb){ var bv=bBud?String(bBud.value||'').trim():''; if(bv){ sb.textContent=bv; if(sbr) sbr.style.display=''; } else { if(sbr) sbr.style.display='none'; } }
   }
@@ -1364,5 +1405,153 @@ html[data-theme="light"] .nav.open{background:rgba(8,10,12,.55)}
 #bookform.svc-done .ov-head h3{font-size:26px;letter-spacing:-.01em}
 @media(max-width:760px){#bookform.svc-done .ov-head h3{font-size:21px}}
 </style>
+
+<script>
+(function(){
+  function isAr(){ var r=document.documentElement; return r.getAttribute('dir')==='rtl'||r.getAttribute('lang')==='ar'; }
+  function t(en,ar){ return isAr()?ar:en; }
+  var MEN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var MAR=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  var WEN=['M','T','W','T','F','S','S'];
+  var WAR=['ن','ث','ر','خ','ج','س','ح'];
+  function pad(n){ return (n<10?'0':'')+n; }
+  function iso(d){ return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
+  function piso(s){ if(!s) return null; var p=String(s).split('-'); if(p.length!==3) return null;
+    var d=new Date(+p[0],+p[1]-1,+p[2]); return isNaN(d.getTime())?null:d; }
+  function fmt(d){ if(!d) return ''; var m=isAr()?MAR[d.getMonth()]:MEN[d.getMonth()].slice(0,3); return d.getDate()+' '+m; }
+  var today=new Date(); today.setHours(0,0,0,0);
+
+  /* ----- destination menu ----- */
+  function destMenu(sel,btn){
+    var pop=document.createElement('div'); pop.className='lpop dmenu'; pop.hidden=true;
+    Array.prototype.forEach.call(sel.options,function(o){
+      var b=document.createElement('button'); b.type='button'; b.textContent=o.textContent.trim();
+      b.setAttribute('data-v',o.value||o.textContent.trim()); pop.appendChild(b);
+    });
+    document.body.appendChild(pop);
+    function place(){ var r=btn.getBoundingClientRect(); pop.style.visibility='hidden'; pop.hidden=false;
+      pop.style.minWidth=Math.max(214,Math.round(r.width))+'px';
+      var w=pop.offsetWidth,h=pop.offsetHeight, top=r.bottom+8;
+      if(top+h>window.innerHeight-12) top=Math.max(12,r.top-h-8);
+      pop.style.top=Math.round(top)+'px';
+      pop.style.left=Math.round(Math.max(12,Math.min(r.left,window.innerWidth-12-w)))+'px';
+      pop.style.visibility=''; }
+    btn.addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation();
+      if(pop.hidden){ place(); } else { pop.hidden=true; } });
+    pop.addEventListener('click',function(e){ var b=e.target.closest('button[data-v]'); if(!b) return;
+      sel.value=b.getAttribute('data-v'); btn.textContent=b.textContent.trim();
+      sel.dispatchEvent(new Event('change',{bubbles:true})); pop.hidden=true; });
+    document.addEventListener('click',function(e){ if(!pop.hidden && e.target.isConnected && !pop.contains(e.target) && !btn.contains(e.target)) pop.hidden=true; });
+    window.addEventListener('resize',function(){ pop.hidden=true; });
+  }
+  function upgradeDest(sel){
+    if(!sel) return;
+    var btn=document.createElement('button'); btn.type='button'; btn.className='livev';
+    var lbl=function(){ var o=sel.options[sel.selectedIndex]; return o?o.textContent.trim():sel.value; };
+    btn.textContent=lbl();
+    sel.parentNode.insertBefore(btn,sel); sel.style.display='none';
+    sel.addEventListener('change',function(){ btn.textContent=lbl(); });
+    destMenu(sel,btn);
+  }
+
+  /* ----- date range calendar ----- */
+  function calFor(inEl,outEl,host,labIn,labOut,host2){
+    var pop=document.createElement('div'); pop.className='lpop lcalpop'; pop.hidden=true; document.body.appendChild(pop);
+    var cur=new Date(today.getFullYear(),today.getMonth(),1);
+    var start=piso(inEl.value), end=piso(outEl.value);
+    function syncLabels(){
+      if(labIn) labIn.textContent=start?fmt(start):t('Add date','أضف تاريخ');
+      if(labOut) labOut.textContent=end?fmt(end):t('Add date','أضف تاريخ');
+    }
+    function render(){
+      var wide=window.innerWidth>=760, months=wide?2:1;
+      var m2=new Date(cur.getFullYear(),cur.getMonth()+1,1);
+      var html='<div class="lcalhead"><button type="button" class="lnav" data-nav="-1" aria-label="Previous month">&#8249;</button>'+
+        '<div class="lmtitle">'+(isAr()?MAR[cur.getMonth()]+' '+cur.getFullYear():MEN[cur.getMonth()]+' '+cur.getFullYear())+
+        (wide? ' · '+(isAr()?MAR[m2.getMonth()]:MEN[m2.getMonth()]) : '')+'</div>'+
+        '<button type="button" class="lnav" data-nav="1" aria-label="Next month">&#8250;</button></div><div class="lgrids">';
+      for(var m=0;m<months;m++){
+        var base=new Date(cur.getFullYear(),cur.getMonth()+m,1);
+        var off=(base.getDay()+6)%7, days=new Date(base.getFullYear(),base.getMonth()+1,0).getDate();
+        html+='<div class="lmonth"><div class="lcw">';
+        (isAr()?WAR:WEN).forEach(function(x){ html+='<i>'+x+'</i>'; });
+        html+='</div><div class="lcd">';
+        for(var b=0;b<off;b++) html+='<span></span>';
+        for(var d=1;d<=days;d++){
+          var dt=new Date(base.getFullYear(),base.getMonth(),d);
+          var dis=dt<today;
+          var cls='lday'+(dis?' loff':'')+((start&&end&&dt>=start&&dt<=end)?' lin':'')+
+            ((start&&dt.getTime()===start.getTime())?' lstart':'')+((end&&dt.getTime()===end.getTime())?' lend':'');
+          html+='<button type="button" class="'+cls+'" data-d="'+iso(dt)+'"'+(dis?' disabled':'')+'>'+d+'</button>';
+        }
+        html+='</div></div>';
+      }
+      html+='</div><div class="lfoot"><button type="button" class="lclr">'+t('Clear','مسح')+'</button>'+
+        '<span class="lsel">'+((start&&end)?(fmt(start)+' → '+fmt(end)):(start?t('Now pick the check-out date','دلوقتي اختار تاريخ المغادرة'):t('Pick your dates','اختار التواريخ')))+'</span></div>';
+      pop.innerHTML=html;
+    }
+    function place(){
+      var r=host.getBoundingClientRect(); pop.style.visibility='hidden'; pop.hidden=false;
+      var w=pop.offsetWidth,h=pop.offsetHeight, top=r.bottom+8;
+      if(top+h>window.innerHeight-10) top=Math.max(10,r.top-h-8);
+      pop.style.top=Math.round(top)+'px';
+      pop.style.left=Math.round(Math.max(10,Math.min(r.left,window.innerWidth-10-w)))+'px';
+      pop.style.visibility='';
+    }
+    function open(){ render(); place(); }
+    function commit(){
+      inEl.value = start?iso(start):''; outEl.value = end?iso(end):'';
+      inEl.dispatchEvent(new Event('change',{bubbles:true})); outEl.dispatchEvent(new Event('change',{bubbles:true}));
+      syncLabels();
+    }
+    pop.addEventListener('click',function(e){
+      var nav=e.target.closest('[data-nav]');
+      if(nav){ cur=new Date(cur.getFullYear(),cur.getMonth()+(+nav.getAttribute('data-nav')),1); render(); place(); return; }
+      if(e.target.closest('.lclr')){ start=null; end=null; commit(); render(); place(); return; }
+      var b=e.target.closest('button.lday'); if(!b||b.disabled) return;
+      var d=piso(b.getAttribute('data-d')); if(!d) return;
+      if(!start||(start&&end)){ start=d; end=null; }
+      else if(d<=start){ start=d; end=null; }
+      else { end=d; }
+      commit(); render(); place();
+      if(end){ pop.hidden=true; }
+    });
+    document.addEventListener('click',function(e){ if(!pop.hidden && e.target.isConnected && !pop.contains(e.target) && !host.contains(e.target) && !(host2&&host2.contains(e.target))) pop.hidden=true; });
+    host.addEventListener('click',function(e){
+      if(e.target.closest('.tpop,.ipop,#q-trav,#i-trav')) return;
+      e.preventDefault(); if(pop.hidden) open(); else pop.hidden=true;
+    });
+    window.addEventListener('resize',function(){ pop.hidden=true; });
+    syncLabels();
+    return {sync:syncLabels, ensure:function(){ if(pop.hidden){ open(); } else { render(); place(); } }};
+  }
+
+  /* ----- wire the site bar (.sbar) ----- */
+  (function(){
+    var qDest=document.getElementById('q-dest');
+    if(qDest) upgradeDest(qDest);
+    var qi=document.getElementById('q-in'), qo=document.getElementById('q-out');
+    if(qi&&qo){
+      qi.style.pointerEvents='none'; qo.style.pointerEvents='none';
+      var g1=qi.closest('.sg'), g2=qo.closest('.sg');
+      if(g1&&g2){ var c1=calFor(qi,qo,g1,document.getElementById('qv-in'),document.getElementById('qv-out'),g2);
+        g2.addEventListener('click',function(e){ if(!e.target.closest('.lpop')) c1.ensure(); }); }
+    }
+  })();
+
+  /* ----- wire the intro strip (.istrip) ----- */
+  (function(){
+    var iDest=document.getElementById('i-dest');
+    if(iDest) upgradeDest(iDest);
+    var ii=document.getElementById('i-in'), io=document.getElementById('i-out');
+    if(ii&&io){
+      ii.style.pointerEvents='none'; io.style.pointerEvents='none';
+      var f1=ii.closest('.ifield'), f2=io.closest('.ifield');
+      if(f1&&f2){ var c2=calFor(ii,io,f1,document.getElementById('i-in-v'),document.getElementById('i-out-v'),f2);
+        f2.addEventListener('click',function(e){ if(!e.target.closest('.lpop')) c2.ensure(); }); }
+    }
+  })();
+})();
+</script>
 </body>
 </html>
