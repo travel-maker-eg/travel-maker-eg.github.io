@@ -1,115 +1,1174 @@
-<!doctype html>
-<html lang="en" dir="ltr" data-theme="light">
+<!DOCTYPE html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>About Travel Maker — one team, one thread, one price</title>
-<meta name="description" content="Travel Maker arranges furnished apartments, cars and drivers, and venues across Cairo, Alexandria, the North Coast and El Gouna. One request, one reference, one price agreed before anything is paid.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About us — Travel Maker</title>
+<meta name="description" content="Furnished apartments, cars and drivers, venues and occasions across Egypt. One team, one thread, one price agreed before anything is paid.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#14283F;--ink:#14283F;--orange:#f17724;--ivory:#FAF8F4;--sand:#F3EDE4;--line:rgba(20,40,63,.14);--muted:#6B6459;--sans:'Inter',system-ui,sans-serif}
+:root{
+  --dk:#0c0e10; --dk2:#121518; --ivory:#f5f2ec; --mute:#a8a29a;
+  --line:#efe8e1; --dkline:rgba(255,255,255,.14); --accent:#f17724;
+  --dark:#14181c; --ink:#14181c; --ink2:#6b6158; --muted:#9a9089; --sand:#fdf7f2; --line2:#efe8e1;
+  --sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;
+  --disp:'Anton','Arial Narrow',Impact,sans-serif;
+  --w:1240px;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--ivory);color:var(--ink);font-family:var(--sans);line-height:1.6}
-[dir="rtl"] body{font-family:'Tajawal',var(--sans)}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--dk);color:var(--ivory);font-family:var(--sans);font-size:16px;line-height:1.55;
+  -webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
 a{color:inherit}
-.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
-header.nav{display:flex;align-items:center;gap:18px;padding:18px 0;border-bottom:1px solid var(--line)}
-header.nav .brand img{height:26px;display:block}
-header.nav nav{margin-left:auto;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
-header.nav nav a{font-size:13px;text-decoration:none;color:var(--ink);opacity:.8}
-header.nav nav a.on{opacity:1;font-weight:600}
-.langsw{display:flex;gap:6px}
-.langsw button{background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:20px;padding:4px 12px;font:inherit;font-size:12px;cursor:pointer}
-.langsw button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
-.hero{padding:64px 0 40px}
-.kick{display:block;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
-h1{font-family:'Anton',sans-serif;font-weight:400;font-size:clamp(34px,6vw,62px);line-height:1.03;letter-spacing:-.01em;margin:0 0 18px;text-transform:uppercase}
-[dir="rtl"] h1{font-family:'Tajawal',sans-serif;font-weight:700;text-transform:none;font-size:clamp(28px,5vw,46px)}
-.lead{font-size:19px;max-width:62ch;color:#33302b}
-.body{max-width:66ch;font-size:16.5px;color:#3b3731}
-.body p{margin:0 0 18px}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:34px 0 10px}
-.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}
-.card h3{margin:0 0 8px;font-size:15px}
-.card p{margin:0;font-size:14px;color:var(--muted)}
-.cta{display:inline-flex;align-items:center;gap:10px;background:var(--orange);color:#fff;text-decoration:none;padding:14px 24px;border-radius:40px;font-weight:600;margin:26px 0 60px}
-footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:13px;color:var(--muted)}
-footer .row{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
-footer a{text-decoration:none}
-body[data-lang="en"] [data-only="ar"],html[lang="en"] [data-only="ar"]{display:none !important}
-body[data-lang="ar"] [data-only="en"],html[lang="ar"] [data-only="en"]{display:none !important}
-@media(max-width:760px){.cards{grid-template-columns:1fr}header.nav nav{gap:12px}}
+button{font-family:inherit}
+.wrap{width:100%;max-width:var(--w);margin:0 auto;padding:0 40px}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:min(94vh,880px);overflow:hidden;background:#080a0b;display:flex;flex-direction:column}
+.hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;
+  transition:opacity .9s ease,transform 1.4s ease;transform:scale(1.05)}
+.hero .bg.on{opacity:1;transform:scale(1)}
+.veil{position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,rgba(6,8,10,.9) 0%,rgba(6,8,10,.62) 40%,rgba(6,8,10,.3) 66%,rgba(6,8,10,.66) 100%),
+             linear-gradient(180deg,rgba(6,8,10,.66) 0%,rgba(6,8,10,.08) 26%,rgba(6,8,10,.3) 62%,rgba(6,8,10,.9) 100%)}
+
+.nav{position:relative;z-index:6;display:flex;align-items:center;gap:26px;padding:26px 40px}
+.nav .brand{flex:none;display:flex;align-items:center;min-width:0}
+.nav .brand img{height:26px;width:auto;max-width:none;flex:none;display:block;filter:brightness(0) invert(1);opacity:.95}
+.nav .sep{width:1px;height:20px;background:rgba(255,255,255,.28);flex:none}
+.nav .links{display:flex;align-items:center;gap:26px}
+.nav .links a{position:relative;text-decoration:none;font-size:10.5px;font-weight:500;letter-spacing:.2em;
+  text-transform:uppercase;color:rgba(255,255,255,.7);padding:6px 0}
+.nav .links a:after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--accent);
+  transition:width .22s ease}
+.nav .links a:hover,.nav .links a.on{color:#fff}
+.nav .links a:hover:after,.nav .links a.on:after{width:16px}
+.nav .right{margin-left:auto;display:flex;align-items:center;gap:10px}
+.nav .ico{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.24);display:grid;
+  place-items:center;color:#fff;text-decoration:none;background:transparent;cursor:pointer}
+.nav .ico:hover{background:rgba(255,255,255,.1)}
+.nav .cta{border:1px solid rgba(255,255,255,.34);border-radius:999px;padding:10px 18px;font-size:10.5px;
+  letter-spacing:.18em;text-transform:uppercase;color:#fff;text-decoration:none;font-weight:500}
+.nav .cta:hover{background:rgba(255,255,255,.12)}
+.burger{display:none;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.24);
+  background:transparent;color:#fff;place-items:center;cursor:pointer;margin-left:auto}
+
+.stage{position:relative;z-index:5;flex:1;display:grid;grid-template-columns:minmax(0,1fr) auto;
+  align-items:end;gap:48px;padding:40px 40px 26px;max-width:var(--w);width:100%;margin:0 auto}
+.copy{max-width:560px;min-width:0}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:10px;letter-spacing:.24em;
+  text-transform:uppercase;color:rgba(255,255,255,.72)}
+.eyebrow:before{content:"";width:22px;height:1px;background:var(--accent)}
+.copy h1{margin:16px 0 0;font-family:var(--disp);font-weight:400;text-transform:uppercase;
+  font-size:clamp(52px,7.1vw,104px);line-height:.96;letter-spacing:.005em;color:#fff;overflow-wrap:normal}
+.copy .sub{margin:16px 0 0;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.66)}
+.copy .line{margin:20px 0 0;font-size:14.5px;line-height:1.6;color:rgba(255,255,255,.72);max-width:430px}
+.acts{display:flex;align-items:center;gap:12px;margin-top:28px}
+.act-round{width:54px;height:54px;border-radius:50%;border:0;background:var(--accent);color:#fff;
+  display:grid;place-items:center;cursor:pointer;flex:none;transition:filter .18s ease}
+.act-round:hover{filter:brightness(1.08)}
+.act-line{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(255,255,255,.34);
+  border-radius:999px;padding:15px 24px;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;
+  color:#fff;text-decoration:none;font-weight:500;background:transparent}
+.act-line:hover{background:rgba(255,255,255,.1)}
+
+.cards{display:flex;gap:12px;align-items:flex-end}
+.dcard{position:relative;display:block;width:clamp(84px,8.2vw,106px);aspect-ratio:.5;border-radius:10px;
+  overflow:hidden;background:linear-gradient(150deg,#252a2f,#14171a);border:1px solid rgba(255,255,255,.12);cursor:pointer;padding:0;
+  text-align:left;transition:border-color .22s ease,transform .3s ease}
+.dcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.22,.61,.36,1)}
+.dcard:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,8,10,0) 34%,rgba(6,8,10,.55) 66%,rgba(6,8,10,.9) 100%)}
+.dcard .txt{position:absolute;left:10px;right:10px;bottom:10px;z-index:2;color:#fff}
+.dcard .lbl{display:block;font-size:7.5px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.62);
+  margin-bottom:5px}
+.dcard .nm{display:block;font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;line-height:1.2}
+.dcard:hover{border-color:rgba(255,255,255,.34)}
+.dcard:hover img{transform:scale(1.05)}
+.dcard.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+
+.hfoot{position:relative;z-index:5;display:flex;align-items:center;gap:22px;padding:0 40px 30px;
+  max-width:var(--w);width:100%;margin:0 auto}
+.prog{position:relative;flex:1;height:1px;background:rgba(255,255,255,.2)}
+.prog i{position:absolute;top:-2px;left:0;width:6px;height:6px;border-radius:50%;background:var(--accent);
+  transition:left .4s cubic-bezier(.22,.61,.36,1)}
+.harrows{display:flex;gap:10px}
+.harrows button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.26);
+  background:transparent;color:#fff;display:grid;place-items:center;cursor:pointer}
+.harrows button:hover{background:rgba(255,255,255,.12)}
+.num{font-family:var(--disp);font-size:32px;line-height:1;color:#fff;letter-spacing:.02em;
+  font-variant-numeric:tabular-nums;min-width:56px;text-align:right}
+
+/* ---------- search band ---------- */
+.band{padding:38px 40px 0;max-width:var(--w);margin:0 auto}
+.barwrap{position:static;margin:0}
+.sbar{box-shadow:0 30px 60px -30px rgba(0,0,0,.7)}
+.sg .h{color:#9a9089}
+
+/* ---------- sections ---------- */
+.sec{max-width:var(--w);margin:0 auto;padding:82px 40px 0}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:30px}
+.sec-head h2{margin:0;font-family:var(--disp);font-weight:400;text-transform:uppercase;
+  font-size:clamp(30px,4.4vw,58px);line-height:1.06;letter-spacing:.01em;color:#fff}
+.sec-head p{margin:12px 0 0;font-size:14px;color:var(--mute);max-width:430px}
+.kick{display:inline-flex;align-items:center;gap:10px;font-size:9.5px;letter-spacing:.24em;
+  text-transform:uppercase;color:var(--accent);margin-bottom:16px}
+.kick:before{content:"";width:18px;height:1px;background:var(--accent)}
+
+.sgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.scard{background:var(--dk2);border:1px solid var(--dkline);border-radius:14px;overflow:hidden;
+  display:flex;flex-direction:column}
+.scard .ph{aspect-ratio:16/10;overflow:hidden;background:#181b1e}
+.scard .ph img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.22,.61,.36,1);
+  filter:saturate(.95)}
+.scard:hover .ph img{transform:scale(1.05)}
+.scard .bd{padding:24px 24px 26px;display:flex;flex-direction:column;flex:1}
+.scard h3{margin:0 0 10px;font-family:var(--disp);font-weight:400;text-transform:uppercase;font-size:22px;
+  letter-spacing:.02em;color:#fff}
+.scard p{margin:0 0 18px;font-size:13.5px;line-height:1.65;color:var(--mute)}
+.scard ul{margin:0 0 22px;padding:0;list-style:none}
+.scard li{font-size:12.5px;color:rgba(255,255,255,.74);padding:9px 0;border-top:1px solid var(--dkline);
+  display:flex;gap:10px}
+.scard li:first-child{border-top:0}
+.scard li:before{content:"";width:4px;height:4px;border-radius:50%;background:var(--accent);margin-top:8px;flex:none}
+.scard .go{margin-top:auto;display:inline-flex;align-items:center;gap:9px;font-size:10.5px;font-weight:600;
+  letter-spacing:.18em;text-transform:uppercase;color:#fff;text-decoration:none;
+  border-top:1px solid var(--dkline);padding-top:18px}
+.scard .go span{transition:transform .2s ease;color:var(--accent)}
+.scard .go:hover span{transform:translateX(4px)}
+
+/* ---------- plan ---------- */
+.plan{max-width:var(--w);margin:84px auto 0;padding:0 40px}
+.pband{position:relative;border-radius:16px;overflow:hidden;padding:56px 52px;
+  background:radial-gradient(120% 130% at 88% 0%,#24282d 0%,#14171a 55%,#0e1113 100%);
+  border:1px solid var(--dkline)}
+.pband h2{margin:0 0 14px;font-family:var(--disp);font-weight:400;text-transform:uppercase;
+  font-size:clamp(32px,5vw,64px);line-height:1.1;color:#fff}
+.pband p{margin:0 0 26px;color:var(--mute);font-size:14.5px;max-width:460px}
+.pbtn{display:inline-flex;align-items:center;gap:12px;background:var(--accent);color:#fff;border:0;
+  border-radius:999px;padding:16px 28px;font-size:10.5px;font-weight:600;letter-spacing:.18em;
+  text-transform:uppercase;cursor:pointer;text-decoration:none}
+.pbtn:hover{filter:brightness(1.08)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);margin-top:44px;border-top:1px solid var(--dkline)}
+.steps div{padding:24px 22px 0 0;border-right:1px solid var(--dkline)}
+.steps div:last-child{border-right:0}
+.steps em{font-style:normal;display:block;font-size:10px;letter-spacing:.24em;color:var(--accent);margin-bottom:12px}
+.steps b{display:block;font-size:14px;font-weight:600;margin-bottom:6px;color:#fff;text-transform:uppercase;
+  letter-spacing:.06em}
+.steps span{display:block;font-size:12.5px;color:var(--mute);line-height:1.55}
+
+/* ---------- trust + footer ---------- */
+.trust{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;max-width:var(--w);margin:70px auto 0;padding:0 40px}
+.trust div{border-top:1px solid var(--dkline);padding-top:18px}
+.trust b{display:block;font-family:var(--disp);font-weight:400;font-size:24px;letter-spacing:.02em;color:#fff}
+.trust span{display:block;font-size:11.5px;color:var(--mute);margin-top:6px;letter-spacing:.04em}
+
+footer{max-width:var(--w);margin:64px auto 0;padding:0 40px 40px}
+.frow{display:flex;align-items:center;gap:18px;padding:26px 0;border-top:1px solid var(--dkline);flex-wrap:wrap}
+.frow img{height:22px;width:auto;max-width:none;flex:none;filter:brightness(0) invert(1);opacity:.85}
+.socials{display:flex;gap:10px;margin-left:auto}
+.socials a{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;
+  border:1px solid var(--dkline);text-decoration:none}
+.socials a:hover{background:rgba(255,255,255,.1)}
+.fmeta{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--mute);text-align:right}
+.fmeta b{font-size:14px;color:#fff;font-weight:600;letter-spacing:.02em}
+.fcopy{display:flex;justify-content:space-between;gap:16px;font-size:11px;color:#6f6a64;flex-wrap:wrap}
+/* ---------- search bar ---------- */
+.barwrap{position:relative;z-index:7;margin:-50px 34px 0}
+.sbar{display:grid;grid-template-columns:1.06fr .94fr .94fr 1fr auto;align-items:center;
+  background:#fff;border-radius:18px;padding:8px 8px 8px 6px;
+  box-shadow:0 26px 54px -22px rgba(74,38,16,.48),0 1px 0 rgba(255,255,255,.8) inset}
+.sg{position:relative;display:flex;align-items:center;gap:11px;padding:11px 18px;border-right:1px solid var(--line);min-width:0}
+.sg.last{border-right:0}
+.sg .ic{color:#8d8379;flex:none;display:flex}
+.sg .box{min-width:0;width:100%}
+.sg .v{display:block;font-size:14.5px;font-weight:600;color:var(--ink);line-height:1.25;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sg .h{display:block;font-size:10.5px;color:var(--muted);margin-top:2px;letter-spacing:.02em}
+.sg select{-webkit-appearance:none;appearance:none;border:0;background:transparent;outline:0;
+  font-family:inherit;font-size:14.5px;font-weight:600;color:var(--ink);padding:0;width:100%;cursor:pointer}
+.sg select::-ms-expand{display:none}
+.sg input[type=date]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;padding:0}
+.sg .tbtn{border:0;background:transparent;padding:0;margin:0;text-align:left;width:100%;cursor:pointer}
+.sg:focus-within .h{color:var(--accent)}
+.sgo{width:52px;height:52px;border-radius:14px;border:0;background:var(--dark);color:#fff;
+  display:grid;place-items:center;cursor:pointer;margin-left:8px;transition:background .18s ease}
+.sgo:hover{background:#000}
+.tpop{position:absolute;left:4px;top:calc(100% + 12px);width:264px;background:#fff;border:1px solid var(--line);
+  border-radius:16px;box-shadow:0 28px 60px -20px rgba(74,38,16,.36);padding:14px 18px 16px;z-index:20}
+.tpop[hidden]{display:none}
+.trow{display:flex;align-items:center;justify-content:space-between;padding:10px 0;font-size:14px}
+.trow b{font-weight:600}
+.step{display:flex;align-items:center;gap:12px}
+.step button{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:#fff;
+  color:var(--ink);font-size:15px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0}
+.step button:hover{border-color:#c9bdb2}
+.step button:disabled{opacity:.28;cursor:default;border-color:var(--line)}
+.step i{font-style:normal;min-width:16px;text-align:center;font-weight:600;font-size:14px}
+.tdone{width:100%;margin-top:10px;border:0;border-radius:999px;background:var(--dark);color:#fff;
+  font-size:13px;font-weight:500;padding:11px;cursor:pointer}
+
+/* ---------- booking overlay ---------- */
+.ov{position:fixed;inset:0;z-index:60;display:none}
+.ov.open{display:block}
+.ov-bg{position:absolute;inset:0;background:rgba(20,12,7,.55);backdrop-filter:blur(3px)}
+.ov-panel{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(980px,calc(100vw - 32px));
+  max-height:calc(100vh - 40px);overflow:auto;background:#fff;border-radius:24px;
+  box-shadow:0 50px 100px -30px rgba(20,10,4,.6)}
+.ov-x{position:absolute;top:14px;right:16px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);
+  background:#fff;font-size:18px;line-height:1;cursor:pointer;color:#3d352f;z-index:3}
+.ov-head{padding:30px 34px 6px}
+.ov-head h3{margin:0 0 8px;font-family:var(--serif);font-weight:500;font-size:30px;letter-spacing:-.015em}
+.ov-head p{margin:0;color:var(--ink2);font-size:14px;max-width:560px}
+.ov-body{display:grid;grid-template-columns:1.25fr .85fr;gap:28px;padding:22px 34px 34px}
+.grp{margin-bottom:22px}
+.grp h4{margin:0 0 12px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#a2938a;font-weight:600}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.row2 + .row2{margin-top:14px}
+.fld{display:flex;flex-direction:column;gap:6px;min-width:0}
+.fld label{font-size:11.5px;color:#6b6158;font-weight:500}
+.fld input,.fld select,.fld textarea{font-family:inherit;font-size:14px;color:var(--ink);background:var(--sand);
+  border:1px solid var(--line);border-radius:11px;padding:11px 13px;width:100%;outline:0}
+.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:#d8c6b6;background:#fff}
+.fld textarea{resize:vertical;min-height:74px}
+.checks{display:flex;flex-wrap:wrap;gap:8px}
+.checks label{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;background:var(--sand);
+  border:1px solid var(--line);border-radius:999px;padding:8px 13px;cursor:pointer;color:#3d352f}
+.checks input{accent-color:var(--accent);width:15px;height:15px;padding:0;margin:0;flex:none;border:0;background:none}
+.checks label{white-space:nowrap}
+.rail{background:var(--sand);border:1px solid var(--line);border-radius:18px;padding:20px 20px 22px;height:fit-content}
+.rail h5{margin:0 0 14px;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:#a2938a}
+.sum div{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px dashed #e4d8cd;font-size:13px}
+.sum div:last-child{border-bottom:0}
+.sum i{font-style:normal;color:#8a7d72;flex:none}
+.sum span{text-align:right;font-weight:500}
+.how{margin:18px 0 20px;font-size:12px;color:#7d7168}
+.how ol{margin:8px 0 0;padding-left:18px}
+.how li{margin-bottom:5px;line-height:1.5}
+.rail .send{width:100%;justify-content:center}
+.err{margin:10px 0 0;font-size:12px;color:#c0392b;display:none}
+.err.on{display:block}
+.done{display:none}
+.done.on{display:block}
+.done h6{margin:0 0 10px;font-size:14px}
+.done .ref{font-weight:600;color:var(--accent)}
+.done p{font-size:12.5px;color:#6b6158;line-height:1.6}
+.done a{display:block;text-align:center;margin-top:10px}
+.done .tel{background:#fff;color:var(--ink);border:1px solid var(--line)}
+
+
+
+/* ---------- overlay surface fixes ---------- */
+.ov-panel{color:var(--ink)}
+.ov-panel .pill{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:999px;
+  background:var(--accent);color:#fff;padding:14px 22px;font-size:12.5px;font-weight:600;cursor:pointer;
+  text-decoration:none;line-height:1}
+.ov-panel .pill:hover{filter:brightness(1.06)}
+.ov-panel .pill.tel{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.ov-panel .rail .send{width:100%;margin-top:6px}
+
+/* ---------- responsive ---------- */
+@media(max-width:1080px){
+  .stage{grid-template-columns:1fr;gap:26px;padding-bottom:18px}
+  .cards{order:2}
+  .dcard{width:clamp(100px,22vw,150px)}
+  .sgrid{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .steps div:nth-child(2){border-right:0}
+  .trust{grid-template-columns:1fr 1fr}
+  .sbar{grid-template-columns:1fr 1fr}
+  .sg:nth-child(1),.sg:nth-child(2){border-bottom:1px solid var(--line)}
+  .sg:nth-child(2){border-right:0}
+  .sg.last{border-bottom:1px solid var(--line)}
+  .sgo{grid-column:1/-1;width:100%;margin:6px 0 0;border-radius:12px;height:46px}
+  .ov-body{grid-template-columns:1fr;gap:20px}
+}
+@media(max-width:820px){
+  .nav{padding:18px 20px;gap:14px}
+  .nav .links,.nav .sep,.nav .cta{display:none}
+  .burger{display:grid}
+  .stage{padding:20px 20px 14px}
+  .hfoot{padding:0 20px 22px;gap:14px}
+  .num{font-size:26px;min-width:44px}
+  .wrap{padding:0 20px}
+  .band{padding:26px 20px 0}
+  .sec{padding:56px 20px 0}
+  .plan{margin-top:56px;padding:0 20px}
+  .pband{padding:32px 24px;border-radius:14px}
+  .steps{grid-template-columns:1fr;margin-top:30px}
+  .steps div{border-right:0;border-top:1px solid var(--dkline);padding:16px 0 0}
+  .trust{margin-top:48px;padding:0 20px;gap:14px}
+  footer{padding:0 20px 30px;margin-top:44px}
+  .fmeta{text-align:left;width:100%}
+  .fcopy{flex-direction:column;gap:4px}
+  .sec-head{flex-direction:column;align-items:flex-start;gap:14px}
+  .ov-head{padding:26px 22px 4px}
+  .ov-body{padding:18px 22px 26px}
+  .ov-head h3{font-size:25px}
+}
+@media(max-width:560px){
+  .nav{gap:10px;padding:16px 16px}
+  .nav .ico{width:36px;height:36px}
+  .burger{width:36px;height:36px}
+  .copy h1{font-size:clamp(46px,13vw,64px)}
+  .copy .line{font-size:13.5px}
+  .act-round{width:48px;height:48px}
+  .act-line{padding:13px 18px;font-size:9.5px}
+  .cards{gap:8px}
+  .dcard{width:calc((100% - 24px)/4);aspect-ratio:.5;border-radius:9px}
+  .dcard .txt{left:8px;right:8px;bottom:9px}
+  .dcard .nm{font-size:9.5px}
+  .dcard .lbl{font-size:7px;letter-spacing:.12em}
+  .sbar{grid-template-columns:1fr 1fr;padding:6px}
+  .sg{padding:10px 12px;border-right:1px solid var(--line)}
+  .sg:nth-child(1){grid-column:1/-1;border-right:0;border-bottom:1px solid var(--line)}
+  .sg:nth-child(2){border-bottom:1px solid var(--line)}
+  .sg:nth-child(3){border-right:0;border-bottom:1px solid var(--line)}
+  .sg.last{border-right:1px solid var(--line);border-bottom:0}
+  .sgo{grid-column:auto;width:100%;height:56px;border-radius:12px;margin:0}
+  .tpop{left:0;width:min(280px,calc(100vw - 60px))}
+  .row2{grid-template-columns:1fr}
+  .trust{grid-template-columns:1fr 1fr}
+}
+</style>
+<style>
+.hero.page{min-height:min(64vh,600px)}
+.hero.page .stage{grid-template-columns:1fr;align-items:center;padding:34px 40px 44px}
+.hero.page .copy{max-width:720px}
+.hero.page h1{font-size:clamp(44px,6.2vw,88px)}
+@media(max-width:560px){.hero.page .stage{padding:18px 20px 26px}.hero.page{min-height:min(58vh,520px)}}
+.sgrid-3{grid-template-columns:repeat(3,1fr)}
+.sgrid-3 .scard .bd{padding:22px 22px 26px}
+@media(max-width:820px){.sgrid-3{grid-template-columns:1fr}}
 </style>
 </head>
-<body data-lang="en">
-<div class="wrap">
+<body>
+
+<div class="hero page" id="top">
+  <img class="bg on" src="https://travel-maker-eg.github.io/media/apt-nile-hero-8700dfe3.jpg" alt="">
+  <div class="veil"></div>
   <header class="nav">
-    <a class="brand" href="/"><img src="https://travel-maker-eg.github.io/preview/media/logo-dark.png" alt="Travel Maker"></a>
-    <nav>
-      <a href="/"><span data-only="en">Home</span><span data-only="ar">الرئيسية</span></a>
-      <a href="/apartment/"><span data-only="en">Apartments</span><span data-only="ar">إقامة</span></a>
-      <a href="/transport/"><span data-only="en">Transport</span><span data-only="ar">مواصلات</span></a>
-      <a href="/venue/"><span data-only="en">Venues</span><span data-only="ar">حفلات</span></a>
-      <a class="on" href="/about/"><span data-only="en">About</span><span data-only="ar">من نحن</span></a>
-      <a href="https://wa.me/201044344942" target="_blank" rel="noopener">WhatsApp</a>
-      <span class="langsw"><button type="button" data-lang-btn="en" class="on">EN</button><button type="button" data-lang-btn="ar">عربي</button></span>
+    <a class="brand" href="#top"><img src="https://travel-maker-eg.github.io/preview/media/logo-dark.png" alt="Travel Maker"></a>
+    <span class="sep"></span>
+    <nav class="links">
+      <a href="/">Home</a>
+      <a href="/#destinations">Destinations</a>
+      <a href="/#services">Services</a>
+      <a href="#bookform" class="js-book">Booking</a>
+      <a href="/about/">About us</a>
+      <a href="#contact">Contact</a>
     </nav>
+    <div class="right">
+      <a class="ico" href="https://wa.me/201044344942" target="_blank" rel="noopener" aria-label="WhatsApp">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.5a8.4 8.4 0 0 0-7.2 12.7L3.6 20.5l4.4-1.1A8.4 8.4 0 1 0 12 3.5Zm4.6 11.7c-.2.5-1.1 1-1.6 1.1-.4.1-1 .1-1.6-.1a9 9 0 0 1-4.6-4c-.4-.7-.7-1.4-.6-2 .1-.6.5-1 .8-1.2.2-.2.4-.2.6-.2h.5c.2 0 .3.1.4.4l.6 1.4c.1.2 0 .4-.1.5l-.4.5c-.1.2-.2.3 0 .6.4.7 1.4 1.6 2.1 1.9.3.1.4.1.6-.1l.6-.6c.2-.2.3-.1.5 0l1.4.7c.2.1.3.2.3.3 0 .2 0 .5-.1.8Z"/></svg>
+      </a>
+      <button type="button" class="themetog" id="themetog" aria-label="Switch between light and dark" title="Light / dark">
+        <svg class="ic-moon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></svg>
+        <svg class="ic-sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6"/></svg>
+      </button>
+      <div class="langsw" role="group" aria-label="Language">
+        <button type="button" data-lang="en" class="on">EN</button>
+        <button type="button" data-lang="ar">عربي</button>
+      </div>
+      <a class="cta js-book" href="#bookform">Plan a trip</a>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
   </header>
-
-  <section class="hero">
-    <span class="kick" data-only="en">About us</span>
-    <span class="kick" data-only="ar">من نحن</span>
-    <h1 data-only="en">One team, one thread, one price</h1>
-    <h1 data-only="ar">فريق واحد، محادثة واحدة، سعر واحد</h1>
-    <p class="lead" data-only="en">Travel Maker arranges the three things a trip in Egypt actually needs: a furnished apartment that is checked before you arrive, a car and a driver who are booked and confirmed before you travel, and a venue for a group, a birthday or an occasion, with one person handling it from the first message to the day itself.</p>
-    <p class="lead" data-only="ar">ترافيل ميكر بترتب التلات حاجات اللي أي رحلة في مصر بتحتاجها فعلًا: شقة مفروشة بنراجعها قبل وصولك، وعربية بسواق محجوزين ومتأكدين قبل ما تسافر، ومكان لمجموعة أو عيد ميلاد أو مناسبة، وشخص واحد بيتابع الترتيب من أول رسالة ليوم المناسبة.</p>
-  </section>
-
-  <section class="body">
-    <p data-only="en">We work in Cairo, Alexandria, the North Coast and El Gouna. You send one request and get one reference. The same team answers on WhatsApp, and one price is agreed before anything is paid. We reply within 24 hours.</p>
-    <p data-only="ar">بنشتغل في القاهرة والإسكندرية والساحل الشمالي والجونة. تبعت طلب واحد وتاخد رقم مرجعي واحد، ونفس الفريق بيرد عليك على واتساب، وسعر واحد بيتفق عليه قبل أي دفع. وبنرد عليك خلال ٢٤ ساعة.</p>
-    <p data-only="en">Nothing here takes your money by itself. You tell us the dates and who is coming, we come back with the stays, cars and venues that fit, and you decide. Every apartment is looked at before you arrive, every car is confirmed with its driver before you fly, and every venue is arranged by the person who will be there on the night.</p>
-    <p data-only="ar">مفيش حاجة هنا بتاخد فلوسك لوحدها. إنت بتقولنا التواريخ والضيوف، وإحنا نرجعلك بالإقامة والعربيات والأماكن اللي تناسبك، وإنت اللي تقرر. كل شقة بنشوفها قبل وصولك، وكل عربية بتتأكد مع سواقها قبل ما تسافر، وكل مكان بيتابعه الشخص اللي هيكون موجود في الليلة نفسها.</p>
-
-    <div class="cards">
-      <div class="card"><h3 data-only="en">Stays</h3><h3 data-only="ar">إقامة</h3><p data-only="en">Furnished apartments checked before every arrival, from a night to a month.</p><p data-only="ar">شقق مفروشة بنراجعها قبل كل وصول، من ليلة لشهر.</p></div>
-      <div class="card"><h3 data-only="en">Cars &amp; drivers</h3><h3 data-only="ar">عربيات وسواقين</h3><p data-only="en">Airport transfers, city to city, or a car by the day, confirmed before you travel.</p><p data-only="ar">ترانسفير مطار، أو من مدينة لمدينة، أو عربية باليوم، متأكدة قبل ما تسافر.</p></div>
-      <div class="card"><h3 data-only="en">Venues &amp; occasions</h3><h3 data-only="ar">أماكن ومناسبات</h3><p data-only="en">Rooftops, restaurants and beach settings, arranged from the first message.</p><p data-only="ar">أسطح ومطاعم وأماكن على البحر، بنرتبها من أول رسالة.</p></div>
+  <div class="stage page">
+    <div class="copy">
+      <span class="eyebrow">About us</span>
+      <h1>One team, one thread, one price</h1>
+      <p class="sub">Who you are dealing with</p>
+      <p class="line">Travel Maker arranges the three things a trip in Egypt actually needs: a furnished apartment that is checked before you arrive, a car and a driver who are booked and confirmed before you travel, and a venue for a group, a birthday or an occasion.</p>
+      <div class="acts">
+        <a class="act-round js-book" href="/#bookform" aria-label="Send a request"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+        <a class="act-line" href="https://wa.me/201044344942" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
     </div>
-
-    <a class="cta" href="/#bookform"><span data-only="en">Send a request</span><span data-only="ar">ابعت طلب</span> <span>→</span></a>
-  </section>
-
-  <footer>
-    <div class="row">
-      <b>+20 104 434 4942</b>
-      <a href="https://wa.me/201044344942" target="_blank" rel="noopener">WhatsApp</a>
-      <a href="https://www.instagram.com/travel_maker132025/" target="_blank" rel="noopener">Instagram</a>
-      <a href="https://www.facebook.com/profile.php?id=61573571586243" target="_blank" rel="noopener">Facebook</a>
-      <a href="https://www.tiktok.com/@travel.maker0" target="_blank" rel="noopener">TikTok</a>
-      <span>© 2026 Travel Maker</span>
-    </div>
-  </footer>
+  </div>
 </div>
+
+<section class="sec" id="about">
+  <div class="sec-head">
+    <div>
+      <span class="kick">About us</span>
+      <h2>Who you are dealing with</h2>
+    </div>
+  </div>
+  <div class="about-body">
+    <p>Travel Maker arranges the three things a trip in Egypt actually needs: a furnished apartment that is checked before you arrive, a car and a driver who are booked and confirmed before you travel, and a venue for a group, a birthday or an occasion, with one person handling it from the first message to the day itself.</p>
+    <p>We work in Cairo, Alexandria, the North Coast and El Gouna. You send one request and get one reference. The same team answers on WhatsApp, and one price is agreed before anything is paid. We reply within 24 hours.</p>
+    <p>Nothing here takes your money by itself. You tell us the dates and who is coming, we come back with the stays, cars and venues that fit, and you decide. Every apartment is looked at before you arrive, every car is confirmed with its driver before you fly, and every venue is arranged by the person who will be there on the night.</p>
+  </div>
+  <div class="sgrid sgrid-3">
+    <article class="scard"><div class="bd"><h3>Stays</h3><p>Furnished apartments checked before every arrival, from a night to a month.</p></div></article>
+    <article class="scard"><div class="bd"><h3>Cars &amp; drivers</h3><p>Airport transfers, city to city, or a car by the day, confirmed before you travel.</p></div></article>
+    <article class="scard"><div class="bd"><h3>Venues &amp; occasions</h3><p>Rooftops, restaurants and beach settings, arranged from the first message.</p></div></article>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="frow">
+    <img src="https://travel-maker-eg.github.io/preview/media/logo-dark.png" alt="Travel Maker">
+    <div class="socials">
+      <a href="https://www.instagram.com/travel_maker132025/" target="_blank" rel="noopener" aria-label="Instagram"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1.1" fill="currentColor" stroke="none"/></svg></a>
+      <a href="https://www.facebook.com/profile.php?id=61573571586243" target="_blank" rel="noopener" aria-label="Facebook"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.3h2.5l.4-2.9h-2.9V9c0-.8.2-1.4 1.5-1.4h1.5V5c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.1H8v2.9h2.6V21h2.9Z"/></svg></a>
+      <a href="https://www.tiktok.com/@travel.maker0" target="_blank" rel="noopener" aria-label="TikTok"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M16.5 3h-2.6v11.4a2.3 2.3 0 1 1-2.3-2.3c.2 0 .4 0 .6.1V9.5a4.9 4.9 0 1 0 4.3 4.9V8.6c.8.7 1.9 1.1 3 1.1V7.1c-1.7 0-3-1.3-3-3.1V3Z"/></svg></a>
+      <a href="https://wa.me/201044344942" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.5a8.4 8.4 0 0 0-7.2 12.7L3.6 20.5l4.4-1.1A8.4 8.4 0 1 0 12 3.5Zm4.6 11.7c-.2.5-1.1 1-1.6 1.1-.4.1-1 .1-1.6-.1a9 9 0 0 1-4.6-4c-.4-.7-.7-1.4-.6-2 .1-.6.5-1 .8-1.2.2-.2.4-.2.6-.2h.5c.2 0 .3.1.4.4l.6 1.4c.1.2 0 .4-.1.5l-.4.5c-.1.2-.2.3 0 .6.4.7 1.4 1.6 2.1 1.9.3.1.4.1.6-.1l.6-.6c.2-.2.3-.1.5 0l1.4.7c.2.1.3.2.3.3 0 .2 0 .5-.1.8Z"/></svg></a>
+    </div>
+    <div class="fmeta"><b>+20 104 434 4942</b><span>WhatsApp, every day</span></div>
+  </div>
+  <div class="fcopy">
+    <span>© 2026 Travel Maker · Cairo · Alexandria · North Coast · El Gouna</span>
+  </div>
+</footer>
+<div class="ov" id="ov" aria-hidden="true">
+  <div class="ov-bg" data-close></div>
+  <div class="ov-panel" role="dialog" aria-modal="true" aria-labelledby="ov-title">
+    <button type="button" class="ov-x" data-close aria-label="Close">×</button>
+    <form id="bookform" novalidate>
+      <div class="ov-head">
+        <span class="kick">Booking</span>
+        <h3 id="ov-title">Plan your trip</h3>
+        <p>Tell us the dates and who is coming. We come back with the stays, cars and experiences that fit, and one price agreed before anything is paid.</p>
+      </div>
+      <div class="ov-body">
+        <div>
+<div id="svc-panes"><section class="svc-pane" data-pane="apartment"><div class="grp"><h4>Guest</h4><div class="row2"><span class="fld"><label>First name</label><input data-f="First name" type="text"></span><span class="fld"><label>Last name</label><input data-f="Last name" type="text"></span></div><div class="row2"><span class="fld"><label>Phone</label><input data-f="Phone" type="tel" placeholder="+20 100 000 0000"></span><span class="fld"><label>Email (optional)</label><input data-f="Email (optional)" type="email"></span></div></div><div class="grp"><h4>Dates and travellers</h4><div class="row2"><span class="fld"><label>Check in</label><input data-f="Check in" type="text" placeholder="DD/MM/YY" inputmode="numeric"></span><span class="fld"><label>Check out</label><input data-f="Check out" type="text" placeholder="DD/MM/YY" inputmode="numeric"></span></div><div class="row2"><span class="fld"><label>Adults</label><select data-f="Adults"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8+</option></select></span><span class="fld"><label>Children</label><select data-f="Children"><option>0</option><option>1</option><option>2</option><option>3</option><option>4+</option></select></span></div></div><div class="grp"><h4>The apartment</h4><div class="row2"><span class="fld"><label>Property type</label><select data-f="Property type"><option>Serviced apartment</option></select></span><span class="fld"><label>Room type</label><select data-f="Room type"><option>Studio</option><option>1 bedroom</option><option>2 bedrooms</option><option>3 bedrooms</option><option>4 bedrooms</option></select></span></div><div class="row2"><span class="fld"><label>Meal plan</label><select data-f="Meal plan"><option>Room only</option><option>Bed and breakfast</option><option>Half board</option></select></span><span class="fld"><label>Location</label><select data-f="Location"><option>Cairo</option><option>Alexandria</option><option>North Coast</option><option>El Gouna</option></select></span></div><div class="row2"><span class="fld"><label>District</label><select data-f="District"><option>Zamalek</option><option>New Cairo</option><option>Heliopolis</option><option>Sheikh Zayed</option><option>New Giza</option><option>Kattameya</option><option>Nasr City</option><option>6th of October</option><option>10th of Ramadan</option></select></span><span class="fld"><label>Notes (optional)</label><input data-f="Notes (optional)" type="text" placeholder="Anything we should know"></span></div><div class="row2"><span class="fld"><label>Estimated budget (per night)</label><select data-f="Estimated budget" title="EGP amounts are approximate, converted at today's rate."><option>Under $200 · ≈ EGP 10,800</option><option>$200 - $399 · ≈ EGP 10,800 – 21,500</option><option>$400 - $599 · ≈ EGP 21,600 – 32,300</option><option>$600 and above · ≈ EGP 32,300+</option></select></span></div></div><div class="svc-price"><i>Your price</i><b>Price on confirmation</b><span>Our reservation team will contact you to confirm the price and availability.</span></div></section><section class="svc-pane" data-pane="transport"><div class="grp"><h4>Guest</h4><div class="row2"><span class="fld"><label>First name</label><input data-f="First name" type="text"></span><span class="fld"><label>Last name</label><input data-f="Last name" type="text"></span></div><div class="row2"><span class="fld"><label>Phone</label><input data-f="Phone" type="tel" placeholder="+20 100 000 0000"></span><span class="fld"><label>Email (optional)</label><input data-f="Email (optional)" type="email"></span></div></div><div class="grp"><h4>The trip</h4><div class="row2"><span class="fld"><label>Vehicle type</label><select data-f="Vehicle type"><option>Sedan</option><option>SUV</option><option>Van (7 seats)</option><option>Minibus</option></select></span><span class="fld"><label>Trip type</label><select data-f="Trip type"><option>Airport transfer</option><option>City to city</option><option>By the day</option></select></span></div><div class="row2"><span class="fld"><label>Date</label><input data-f="Date" type="text" placeholder="DD/MM/YY" inputmode="numeric"></span><span class="fld"><label>Pickup time</label><input data-f="Pickup time" type="time"></span></div><div class="row2"><span class="fld"><label>From</label><input data-f="From" type="text" placeholder="Pickup address"></span><span class="fld"><label>To</label><input data-f="To" type="text" placeholder="Drop-off address"></span></div><div class="row2"><span class="fld"><label>Flight details (optional)</label><input data-f="Flight details (optional)" type="text" placeholder="Flight number and time"></span><span class="fld"><label>Location</label><select data-f="Location"><option>Cairo</option><option>Alexandria</option><option>North Coast</option><option>El Gouna</option></select></span></div></div><div class="grp"><h4>Travellers</h4><div class="row2"><span class="fld"><label>Adults</label><select data-f="Adults"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8+</option></select></span><span class="fld"><label>Children</label><select data-f="Children"><option>0</option><option>1</option><option>2</option><option>3</option><option>4+</option></select></span></div><div class="row2"><span class="fld"><label>Bags</label><select data-f="Bags"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5+</option></select></span><span class="fld"><label>Notes (optional)</label><input data-f="Notes (optional)" type="text" placeholder="Anything we should know"></span></div><div class="row2"><span class="fld"><label>Estimated budget (per night)</label><select data-f="Estimated budget" title="EGP amounts are approximate, converted at today's rate."><option>Under $200 · ≈ EGP 10,800</option><option>$200 - $399 · ≈ EGP 10,800 – 21,500</option><option>$400 - $599 · ≈ EGP 21,600 – 32,300</option><option>$600 and above · ≈ EGP 32,300+</option></select></span></div></div><div class="svc-price"><i>Your price</i><b>Price on confirmation</b><span>Our reservation team will contact you to confirm the price and availability.</span></div></section><section class="svc-pane" data-pane="venue"><div class="grp"><h4>Guest</h4><div class="row2"><span class="fld"><label>First name</label><input data-f="First name" type="text"></span><span class="fld"><label>Last name</label><input data-f="Last name" type="text"></span></div><div class="row2"><span class="fld"><label>Phone</label><input data-f="Phone" type="tel" placeholder="+20 100 000 0000"></span><span class="fld"><label>Email (optional)</label><input data-f="Email (optional)" type="email"></span></div></div><div class="grp"><h4>The occasion</h4><div class="row2"><span class="fld"><label>Group type</label><select data-f="Group type"><option>Couples</option><option>Single (male)</option><option>Single (female)</option><option>Mixed group</option></select></span><span class="fld"><label>Adults</label><select data-f="Adults"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8+</option></select></span></div><div class="row2"><span class="fld"><label>Children</label><select data-f="Children"><option>0</option><option>1</option><option>2</option><option>3</option><option>4+</option></select></span><span class="fld"><label>Location</label><select data-f="Location"><option>Cairo</option><option>Alexandria</option><option>North Coast</option><option>El Gouna</option></select></span></div><div class="row2"><span class="fld"><label>Check in</label><input data-f="Check in" type="text" placeholder="DD/MM/YY" inputmode="numeric"></span><span class="fld"><label>Check out</label><input data-f="Check out" type="text" placeholder="DD/MM/YY" inputmode="numeric"></span></div><div class="row2"><span class="fld"><label>District</label><select data-f="District"><option>Zamalek</option><option>New Cairo</option><option>Heliopolis</option><option>Sheikh Zayed</option><option>New Giza</option><option>Kattameya</option><option>Nasr City</option><option>6th of October</option><option>10th of Ramadan</option></select></span><span class="fld"><label>Notes (optional)</label><input data-f="Notes (optional)" type="text" placeholder="Rooftop dinner, a table for eight"></span></div><div class="row2"><span class="fld"><label>Estimated budget (per night)</label><select data-f="Estimated budget" title="EGP amounts are approximate, converted at today's rate."><option>Under $200 · ≈ EGP 10,800</option><option>$200 - $399 · ≈ EGP 10,800 – 21,500</option><option>$400 - $599 · ≈ EGP 21,600 – 32,300</option><option>$600 and above · ≈ EGP 32,300+</option></select></span></div></div><div class="svc-price"><i>Your price</i><b>Price on confirmation</b><span>Our reservation team will contact you to confirm the price and availability.</span></div></section></div>
+          <div class="grp">
+            <h4>The trip</h4>
+            <div class="row2">
+              <span class="fld"><label for="bk-dest">Destination</label>
+                <select id="bk-dest">
+                  <option>Cairo</option>
+                  <option>Alexandria</option>
+                  <option>North Coast</option>
+                  <option>El Gouna</option>
+                  <option>Not sure yet</option>
+                </select>
+              </span>
+              <span class="fld"><label for="bk-acc">Accommodation preference</label>
+                <select id="bk-acc">
+                  <option>Serviced apartment</option>
+                  <option>Hotel</option>
+                  <option>Villa</option>
+                  <option>No accommodation needed</option>
+                </select>
+              </span>
+            </div>
+          </div>
+
+          <div class="grp">
+            <h4>Dates and travellers</h4>
+            <div class="row2">
+              <span class="fld"><label for="bk-arr">Arrival date</label><input id="bk-arr" type="date" required></span>
+              <span class="fld"><label for="bk-dep">Departure date</label><input id="bk-dep" type="date" required></span>
+            </div>
+            <div class="row2">
+              <span class="fld"><label for="bk-adults">Adults</label><input id="bk-adults" type="number" min="1" max="20" value="2"></span>
+              <span class="fld"><label for="bk-kids">Children</label><input id="bk-kids" type="number" min="0" max="20" value="0"></span>
+            </div>
+          </div>
+
+          <div class="grp">
+            <h4>What you need</h4>
+            <div class="fld" style="margin-bottom:14px">
+              <label>Transportation</label>
+              <div class="checks">
+                <label><input type="checkbox" name="bkt" value="Airport transfer"> Airport transfer</label>
+                <label><input type="checkbox" name="bkt" value="Car by the day"> Car by the day</label>
+                <label><input type="checkbox" name="bkt" value="City to city"> City to city</label>
+                <label><input type="checkbox" name="bkt" value="No transport"> No transport</label>
+              </div>
+            </div>
+            <span class="fld" style="margin-bottom:14px"><label for="bk-ev">Events &amp; nightlife</label>
+              <textarea id="bk-ev" placeholder="Rooftop dinner, a boat day, a table for eight..."></textarea>
+            </span>
+            <span class="fld"><label for="bk-budget">Estimated budget (per night)</label>
+              <select id="bk-budget">
+                <option>Under $1,000 · ≈ EGP 53,900</option>
+                <option>$1,000 – $2,500 · ≈ EGP 53,900 – 134,700</option>
+                <option>$2,500 – $5,000 · ≈ EGP 134,700 – 269,400</option>
+                <option>$5,000 – $10,000 · ≈ EGP 269,400 – 538,800</option>
+                <option>Above $10,000 · ≈ EGP 538,800+</option>
+              </select>
+            </span>
+          </div>
+
+          <div class="grp" style="margin-bottom:0">
+            <h4>Contact</h4>
+            <div class="row2">
+              <span class="fld"><label for="bk-name">Name</label><input id="bk-name" type="text" autocomplete="name" required></span>
+              <span class="fld"><label for="bk-phone">Phone (WhatsApp)</label><input id="bk-phone" type="tel" autocomplete="tel" placeholder="+20 100 000 0000" required></span>
+            </div>
+            <div class="row2">
+              <span class="fld"><label for="bk-email">Email (optional)</label><input id="bk-email" type="email" autocomplete="email"></span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="rail">
+          <div id="bk-live">
+            <h5>Your request</h5>
+            <div class="sum">
+              <div><i>Trip</i><span id="sum-trip">—</span></div>
+              <div><i>Travellers</i><span id="sum-trav">—</span></div>
+              <div><i>Needs</i><span id="sum-need">—</span></div>
+              <div id="sum-bud-row" style="display:none"><i>Budget</i><span id="sum-bud"></span></div>
+            </div>
+            <div class="how">
+              <i>How it works</i>
+              <ol>
+                <li>You send the request</li>
+                <li>We come back on WhatsApp with the stays, cars and tables that fit</li>
+                <li>One price agreed before anything is paid</li>
+              </ol>
+            </div>
+            <button class="pill send" type="submit">Send request
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+            </button>
+            <p class="eta">Your booking is confirmed after we contact you.</p>
+            <p class="eta">We reply within 24 hours</p>
+            <p class="err" id="bk-err">Add your name, a phone number and both dates.</p>
+          </div>
+
+          <div class="done" id="bk-done">
+            <h6>Request ready — <span class="ref" id="bk-ref"></span></h6>
+            <p id="bk-summary"></p>
+            <p class="sent" id="bk-sent"></p>
+            <p class="eta">We reply within 24 hours</p>
+            <p>One last step: send it on WhatsApp so it reaches the team. Keep the reference in the message.</p>
+            <a class="pill" id="bk-wa" href="https://wa.me/201044344942" target="_blank" rel="noopener">Send on WhatsApp</a>
+            <a class="pill tel" href="tel:+201044344942">Call +20 104 434 4942</a>
+          </div>
+        </aside>
+      </div>
+    </form>
+  </div>
+</div>
+
+
+<style>
+@media(max-width:820px){
+  .nav.open{background:rgba(8,10,12,.6);backdrop-filter:blur(6px)}
+  .nav.open .links{display:flex;flex-direction:column;align-items:stretch;gap:0;position:absolute;
+    top:calc(100% - 2px);left:14px;right:14px;background:#15181b;border:1px solid var(--dkline);
+    border-radius:14px;padding:6px;box-shadow:0 26px 54px rgba(0,0,0,.5)}
+  .nav.open .links a{color:#fff;font-size:12px;padding:13px 14px;border-bottom:1px solid var(--dkline);
+    letter-spacing:.18em}
+  .nav.open .links a:last-child{border-bottom:0}
+  .nav.open .links a:after{display:none}
+}
+</style>
+
+
 <script>
 (function(){
-  var KEY='tm-lang';
-  function set(lang){
-    document.body.setAttribute('data-lang',lang);
-    document.documentElement.lang=lang;
-    document.documentElement.dir=(lang==='ar'?'rtl':'ltr');
-    Array.prototype.forEach.call(document.querySelectorAll('[data-lang-btn]'),function(b){ b.classList.toggle('on',b.getAttribute('data-lang-btn')===lang); });
-    document.title=(lang==='ar')?'عن ترافيل ميكر — فريق واحد، محادثة واحدة، سعر واحد':'About Travel Maker — one team, one thread, one price';
-    try{ localStorage.setItem(KEY,lang); }catch(e){}
+  function $(id){ return document.getElementById(id); }
+  function pad(n){ return ('0'+n).slice(-2); }
+  function iso(d){ return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
+  var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  function parts(v){ var p=(v||'').split('-'); return p.length===3 ? {d:+p[2],m:+p[1],y:+p[0]} : null; }
+  function short(v){ var p=parts(v); return p ? p.d+' '+MON[p.m-1] : ''; }
+  function long(v){ var p=parts(v); return p ? p.d+' '+MON[p.m-1]+' '+p.y : ''; }
+
+  var today=new Date(), t0=iso(today);
+
+  /* ---------- nav on phones ---------- */
+  var burger=$('burger'), navEl=document.querySelector('.nav');
+  if(burger&&navEl){
+    burger.addEventListener('click',function(){
+      var o=navEl.classList.toggle('open');
+      burger.setAttribute('aria-expanded', o?'true':'false');
+    });
+    Array.prototype.forEach.call(navEl.querySelectorAll('.links a'),function(a){
+      a.addEventListener('click',function(){ navEl.classList.remove('open'); burger.setAttribute('aria-expanded','false'); });
+    });
   }
-  Array.prototype.forEach.call(document.querySelectorAll('[data-lang-btn]'),function(b){
-    b.addEventListener('click',function(){ set(b.getAttribute('data-lang-btn')); });
+
+  /* ---------- search bar ---------- */
+  var qDest=$('q-dest'), qIn=$('q-in'), qOut=$('q-out'), qvIn=$('qv-in'), qvOut=$('qv-out');
+  var qTrav=$('q-trav'), qPop=$('q-pop'), qa=$('q-a'), qk=$('q-k'), qvTrav=$('qv-trav');
+  var adults=2, kids=0;
+
+  function travLabel(){ return adults+' adult'+(adults===1?'':'s')+(kids? ' · '+kids+' child'+(kids===1?'':'ren'):''); }
+  function syncTrav(){ if(qa)qa.textContent=adults; if(qk)qk.textContent=kids; if(qvTrav)qvTrav.textContent=travLabel(); }
+
+  if(qIn&&qOut){
+    qIn.min=t0; qOut.min=t0;
+    qIn.addEventListener('change',function(){
+      qvIn.textContent = qIn.value ? short(qIn.value) : 'Add date';
+      if(qIn.value){ qOut.min=qIn.value; }
+      if(qOut.value && qIn.value && qOut.value<qIn.value){ qOut.value=''; qvOut.textContent='Add date'; }
+    });
+    qOut.addEventListener('change',function(){
+      qvOut.textContent = qOut.value ? short(qOut.value) : 'Add date';
+    });
+  }
+
+  if(qTrav&&qPop){
+    qTrav.addEventListener('click',function(e){
+      e.preventDefault();
+      var willOpen=qPop.hidden;
+      qPop.hidden=!willOpen;
+      qTrav.setAttribute('aria-expanded', willOpen?'true':'false');
+    });
+    Array.prototype.forEach.call(qPop.querySelectorAll('[data-who]'),function(b){
+      b.addEventListener('click',function(){
+        var d=+b.getAttribute('data-d');
+        if(b.getAttribute('data-who')==='a'){ adults=Math.max(1,Math.min(20,adults+d)); }
+        else { kids=Math.max(0,Math.min(20,kids+d)); }
+        syncTrav();
+      });
+    });
+    var qd=$('q-done');
+    if(qd){ qd.addEventListener('click',function(){ qPop.hidden=true; qTrav.setAttribute('aria-expanded','false'); }); }
+    document.addEventListener('click',function(e){
+      if(!qPop.hidden && !qPop.contains(e.target) && !qTrav.contains(e.target)){
+        qPop.hidden=true; qTrav.setAttribute('aria-expanded','false');
+      }
+    });
+  }
+
+  /* ---------- booking overlay ---------- */
+  var ov=$('ov'), form=$('bookform');
+  var bDest=$('bk-dest'), bAcc=$('bk-acc'), bArr=$('bk-arr'), bDep=$('bk-dep'),
+      bAd=$('bk-adults'), bKid=$('bk-kids'), bEv=$('bk-ev'), bBud=$('bk-budget'),
+      bName=$('bk-name'), bPhone=$('bk-phone'), bEmail=$('bk-email');
+  var sumTrip=$('sum-trip'), sumTrav=$('sum-trav'), sumNeed=$('sum-need'), err=$('bk-err');
+  var live=$('bk-live'), done=$('bk-done');
+
+  function trips(){
+    return Array.prototype.slice.call(form.querySelectorAll('input[name=bkt]:checked')).map(function(c){ return c.value; });
+  }
+
+  function syncSum(){
+    if(!sumTrip) return;
+    var a=bArr.value, b=bDep.value;
+    var when = (a&&b) ? (short(a)+' to '+short(b)) : (a ? short(a)+' · departure to pick' : 'dates to pick');
+    sumTrip.textContent = bDest.value+' · '+when;
+    var ad=+bAd.value||2, kd=+bKid.value||0;
+    sumTrav.textContent = ad+' adult'+(ad===1?'':'s')+(kd ? ' · '+kd+' child'+(kd===1?'':'ren') : '');
+    var t=trips();
+    var need = bAcc.value==='No accommodation needed' ? 'No stay' : bAcc.value;
+    sumNeed.textContent = need + (t.length ? ' · '+t.join(', ') : '');
+    var sb=$('sum-bud'), sbr=$('sum-bud-row');
+    if(sb){ var bv=bBud?String(bBud.value||'').trim():''; if(bv){ sb.textContent=bv; if(sbr) sbr.style.display=''; } else { if(sbr) sbr.style.display='none'; } }
+  }
+
+  function openBook(o){
+    o=o||{};
+    if(o.dest){ bDest.value=o.dest; }
+    if(o.acc){ bAcc.value=o.acc; }
+    if(o.arr){ bArr.value=o.arr; }
+    if(o.dep){ bDep.value=o.dep; }
+    if(o.adults){ bAd.value=o.adults; }
+    if(o.kids!==undefined && o.kids!==null && o.kids!==''){ bKid.value=o.kids; }
+    if(o.trans){
+      Array.prototype.forEach.call(form.querySelectorAll('input[name=bkt]'),function(c){ c.checked=(c.value===o.trans); });
+    }
+    bDep.min=bArr.value||t0;
+    live.style.display=''; done.classList.remove('on'); err.classList.remove('on');
+    syncSum();
+    ov.classList.add('open'); ov.setAttribute('aria-hidden','false');
+    document.body.style.overflow='hidden';
+  }
+  function closeBook(){
+    ov.classList.remove('open'); ov.setAttribute('aria-hidden','true');
+    document.body.style.overflow='';
+  }
+
+  var go=$('q-go');
+  if(go){ go.addEventListener('click',function(e){ e.preventDefault(); openBook({dest:qDest.value, arr:qIn.value, dep:qOut.value, adults:adults, kids:kids}); }); }
+
+  Array.prototype.forEach.call(document.querySelectorAll('.js-book'),function(el){
+    el.addEventListener('click',function(e){
+      e.preventDefault();
+      openBook({
+        dest: el.getAttribute('data-dest')||undefined,
+        acc: el.getAttribute('data-acc')||undefined,
+        trans: el.getAttribute('data-trans')||undefined
+      });
+    });
   });
-  var s='en'; try{ s=localStorage.getItem(KEY)||'en'; }catch(e){}
-  set(s);
+
+  if(ov){
+    ov.addEventListener('click',function(e){ if(e.target.hasAttribute('data-close')) closeBook(); });
+    document.addEventListener('keydown',function(e){
+      if(e.key==='Escape'){
+        if(ov.classList.contains('open')) closeBook();
+        if(qPop && !qPop.hidden){ qPop.hidden=true; if(qTrav) qTrav.setAttribute('aria-expanded','false'); }
+      }
+    });
+  }
+
+  if(bArr&&bDep){
+    bArr.addEventListener('change',function(){
+      if(bArr.value){ bDep.min=bArr.value; }
+      if(bDep.value && bArr.value && bDep.value<bArr.value){ bDep.value=''; }
+      syncSum();
+    });
+    bDep.addEventListener('change',syncSum);
+    [bDest,bAcc,bAd,bKid].forEach(function(el){ if(el) el.addEventListener('change',syncSum); });
+    Array.prototype.forEach.call(form.querySelectorAll('input[name=bkt]'),function(c){ c.addEventListener('change',syncSum); });
+  }
+
+  function homeSync(){ if(form&&form.classList.contains('svc-mode')) return; syncSum(); }
+  if(form){
+    form.addEventListener('input',homeSync);
+    form.addEventListener('change',homeSync);
+    setInterval(homeSync,800);
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      if(!bName.value.trim() || !bPhone.value.trim() || !bArr.value || !bDep.value){
+        err.textContent='Add your name, a phone number and both dates.';
+        err.classList.add('on'); return;
+      }
+      if(bDep.value < bArr.value){
+        err.textContent='The departure date is before the arrival date.';
+        err.classList.add('on'); return;
+      }
+      err.classList.remove('on');
+      var ref='TM-'+Math.random().toString(36).slice(2,6).toUpperCase();
+      var t=trips(), ad=+bAd.value||2, kd=+bKid.value||0;
+      var who=ad+' adult'+(ad===1?'':'s')+(kd ? ' · '+kd+' child'+(kd===1?'':'ren') : '');
+      var lines=[
+        'Travel Maker request '+ref,
+        'Destination: '+bDest.value,
+        'Arrival: '+long(bArr.value),
+        'Departure: '+long(bDep.value),
+        'Travellers: '+who,
+        'Accommodation: '+bAcc.value,
+        'Transport: '+(t.length ? t.join(', ') : 'none selected'),
+        'Budget: '+bBud.value,
+        'Events: '+(bEv.value.trim() || 'none'),
+        'Name: '+bName.value.trim(),
+        'Phone: '+bPhone.value.trim()
+      ];
+      if(bEmail.value.trim()){ lines.push('Email: '+bEmail.value.trim()); }
+      $('bk-ref').textContent=ref;
+      $('bk-summary').textContent=bDest.value+' · '+short(bArr.value)+' to '+short(bDep.value)+' · '+who;
+      if(window.TMpost) window.TMpost('Travel Maker request '+ref, lines);
+      $('bk-wa').href='https://wa.me/201044344942?text='+encodeURIComponent(lines.join('\n'));
+      live.style.display='none';
+      done.classList.add('on');
+      done.scrollIntoView({block:'nearest'});
+    });
+  }
 })();
 </script>
+
+<style>
+[dir="rtl"] body{font-family:'Tajawal',var(--sans)}
+[dir="rtl"] .nav .links a,[dir="rtl"] .kick,[dir="rtl"] .eyebrow,[dir="rtl"] .sub,[dir="rtl"] .num,
+[dir="rtl"] .trust span,[dir="rtl"] .trust b,[dir="rtl"] h1,[dir="rtl"] .sec-head h2,[dir="rtl"] .pband h2{letter-spacing:0}
+[dir="rtl"] .copy{text-align:right}
+[dir="rtl"] .veil{transform:scaleX(-1)}
+[dir="rtl"] .copy h1,[dir="rtl"] .sec-head h2,[dir="rtl"] .pband h2{line-height:1.25}
+.langsw{display:flex;align-items:center;gap:5px;margin-left:4px}
+.langsw button{background:transparent;border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:999px;
+  padding:6px 10px;font-size:10.5px;letter-spacing:.05em;cursor:pointer;font-family:inherit;line-height:1.1;opacity:.85}
+.langsw button:hover{opacity:1}
+.langsw button.on{background:#fff;color:#111;border-color:#fff;opacity:1}
+@media(max-width:820px){ .langsw button{padding:6px 8px;font-size:10px} }
+</style>
+<script>
+window.TMDICT = {"ar": {"Send inquiry": "ابعت الطلب", "Home": "الرئيسية", "Accommodation": "اقامة", "Transportation": "مواصلات", "Events": "حفلات", "Contact us": "تواصل معنا", "Cairo": "القاهرة", "Alexandria": "الإسكندرية", "North Coast": "الساحل الشمالي", "El Gouna": "الجونة", "Travel Maker arranges the three things a trip in Egypt actually needs: a furnished apartment that is checked before you arrive, a car and driver who are booked and confirmed before you travel, and a venue with one person arranging it from first message to the day itself. You send one request, you get one reference, and the same team answers on WhatsApp.": "Travel Maker بترتب التلات حاجات اللي أي رحلة في مصر بتحتاجها فعلًا: شقة مفروشة بتراجعها قبل وصولك، وعربية بسواق محترف محجوزين ومتأكدين قبل ما تسافر، ومكان واحد بيتابع ترتيبه من أول رسالة ليوم المناسبة. تبعت طلب واحد، تاخد رقم مرجعي واحد، ونفس الفريق بيرد عليك على واتساب.", "Cairo · Alexandria · North Coast · El Gouna": "القاهرة · الإسكندرية · الساحل الشمالي · الجونة", "Services": "خدمات", "Destinations": "وجهات", "Reference per request": "رقم مرجعي لكل طلب", "Surprises": "مفاجآت", "Our services": "خدماتنا", "Furnished apartments, checked before every arrival": "شقق مفروشة، بنراجعها قبل كل وصول", "Hand-picked places, cleaned and inspected before you arrive. Clear prices, no surprises.": "أماكن مختارة، بتتنضف وبتتراجع قبل وصولك. أسعار واضحة من غير مفاجآت.", "Reliable cars, clear price, professional driver": "عربيات مضمونة، سعر واضح، وسواق محترف", "Venues for groups, birthdays and occasions": "قاعات للمجموعات وأعياد الميلاد والمناسبات", "Booking now": "احجز الآن", "Our destinations": "وجهاتنا", "Price and availability are confirmed before any payment.": "السعر والإتاحة بيتأكدوا قبل أي دفع.", "Your details go to the Travel Maker team on WhatsApp only": "بياناتك بتروح لفريق Travel Maker على واتساب بس", ", and every request gets its own reference.": "، وكل طلب بياخد رقم مرجعي خاص بيه.", "One team, one thread:": "فريق واحد، ومحادثة واحدة:", "© 2026 Travel Maker": "© ٢٠٢٦ Travel Maker", "Hand-picked places in Cairo, Alexandria, the North Coast and El Gouna, cleaned and inspected before you arrive. Send the dates and we come back with the price and availability.": "أماكن مختارة في القاهرة والإسكندرية والساحل الشمالي والجونة، بتتنضف وبتتراجع قبل وصولك. ابعت التواريخ ونرجعلك بالسعر والإتاحة.", "First name": "الاسم الأول", "Last name": "اسم العائلة", "Phone Number": "رقم الموبايل", "Email (optional)": "الإيميل (اختياري)", "Check in": "الوصول", "Check out": "المغادرة", "Adults": "كبار", "Children": "أطفال", "Room type": "نوع الغرفة", "Studio": "ستوديو", "1 bedroom": "غرفة واحدة", "2 bedrooms": "غرفتين", "3 bedrooms": "٣ غرف", "4 bedrooms": "٤ غرف", "Meal plan": "نظام الإقامة", "Room only": "بدون وجبات", "Bed and breakfast": "مع إفطار", "Half board": "نصف إقامة", "Property type": "نوع العقار", "Serviced Apartment": "شقة فندقية", "Hotel": "فندق", "Location": "المكان", "District": "المنطقة", "New Cairo": "القاهرة الجديدة", "Notes (optional)": "ملاحظات (اختياري)", "Your price": "سعرك", "Select your dates to see the price.": "اختار التواريخ عشان تشوف السعر.", "Our Reservation Team will contact you to confirm the price and Availability": "فريق الحجوزات هيتواصل معاك لتأكيد السعر والإتاحة", "Confirm": "تأكيد", "Airport transfers, city to city, or a car by the day. Booked and confirmed before you travel, with one price agreed up front.": "ترانسفير مطار، أو من مدينة لمدينة، أو عربية باليوم. محجوز ومتأكد قبل ما تسافر، بسعر واحد متفق عليه من الأول.", "Vehicle type": "نوع العربية", "Sedan": "سيدان", "SUV": "SUV", "Van (7 seats)": "فان ٧ راكب", "Minibus": "ميني باص", "Trip type": "نوع الرحلة", "Airport transfer": "ترانسفير مطار", "City to city": "من مدينة لمدينة", "By the day": "باليوم", "Requested Date": "التاريخ المطلوب", "Pickup time": "وقت التحرك", "From": "من", "To": "إلى", "Flight details (optional)": "تفاصيل الرحلة (اختياري)", "N. of Bags": "عدد الشنط", "Roofs, restaurants and beach settings arranged from first message to the day itself, with one person handling it.": "أسطح ومطاعم وأماكن على البحر، بنرتبها من أول رسالة ليوم المناسبة، وشخص واحد بيتابعها.", "N. of Adults": "عدد الأفراد", "Group type": "نوع المجموعة", "Couples": "أزواج", "Single (Males)": "فردي (رجال)", "Single (Female)": "فردي (سيدات)", "Mix Group": "مجموعة مختلطة", "No": "لا", "Yes": "نعم", "Contact": "تواصل", "Talk to the Travel Maker team": "كلم فريق Travel Maker", "One team answers apartments, transport and events. Send the form and your message opens in the same WhatsApp thread that handles your booking.": "فريق واحد بيرد على الشقق والترانسفير والمناسبات. ابعت الفورم ورسالتك هتفتح في نفس محادثة الواتساب اللي بتتعامل مع حجزك.", "Send us a message": "ابعتلنا رسالة", "For assistance, questions, or concerns, please fill out the form below and we will respond back as soon as possible.": "لو محتاج مساعدة أو عندك سؤال، املا الفورم اللي تحت وهنرد عليك في أقرب وقت.", "Full Name": "الاسم بالكامل", "E-mail address": "الإيميل", "Phone number": "رقم الموبايل", "Message": "الرسالة", "Send message": "ابعت الرسالة", "Our pages": "صفحاتنا", "Follow": "تابع", "Follow us": "تابعنا", "Every message reaches the same team on WhatsApp.": "كل رسالة بتوصل لنفس الفريق على واتساب.", "Nothing is sent from this page": "مفيش حاجة بتتبعت من الصفحة دي", ", and no payment is taken here.": "، ومفيش دفع هنا.", "Book Now": "احجز الآن", "Stays": "إقامة", "Transport": "مواصلات", "Accommodation service": "شقق فندقية", "Transportation service": "توصيل ومطار", "Events service": "قاعات ومناسبات", "Accommodation · Transportation · Events & Night life": "<span class=\"it\">اقامة</span><span class=\"sep\">·</span><span class=\"it\">مواصلات</span><span class=\"sep\">·</span><span class=\"it\">حفلات</span>", "Apartments": "اقامة", "Venues": "حفلات", "Plan a trip": "احجز الآن", "Cairo, Egypt": "القاهرة، مصر", "Alexandria, Egypt": "الإسكندرية، مصر", "North Coast, Egypt": "الساحل الشمالي، مصر", "El Gouna, Egypt": "الجونة، مصر", "Zamalek · New Cairo · Maadi": "الزمالك · القاهرة الجديدة · المعادي", "Bahary · San Stefano": "البحري · سان ستيفانو", "Summer houses by the sea": "بيوت الصيف على البحر", "Lagoon side · marinas": "على البحيرات · المارينا", "Furnished apartments, cars and drivers, venues and occasions. One team, one thread, one price agreed up front.": "شقق مفروشة، وعربيات بسواقين، وأماكن للفعاليات. فريق واحد، ومحادثة واحدة، وسعر واحد متفق عليه من الأول.", "Plan Cairo": "احجز القاهرة", "Plan Alexandria": "احجز الإسكندرية", "Plan North Coast": "احجز الساحل الشمالي", "Plan El Gouna": "احجز الجونة", "Discover the destination": "اختار الوجهة", "Add date": "التاريخ", "Visitors": "الضيوف", "2 adults": "٢ كبار", "Not sure yet": "لسه مش متأكد", "Done": "تم", "Three things a trip needs": "تلات حاجات أي رحلة بتحتاجها", "Accommodation, transport and the evening, arranged by one team with one reference.": "إقامة ومواصلات وطلعة، بيرتبهم فريق واحد برقم مرجعي واحد.", "Furnished flats checked before you arrive, from a night to a month, in Cairo, on the coast and by the Red Sea.": "أماكن مختارة، بتتنضف وبتتراجع قبل وصولك. أسعار واضحة من غير مفاجآت.", "Cars & drivers": "عربيات وسواقين", "Airport transfers, a car by the day, and city to city. A driver who knows the road, booked before you fly.": "ترانسفير مطار، أو من مدينة لمدينة، أو عربية باليوم. محجوز ومتأكد قبل ما تسافر، بسعر واحد متفق عليه من الأول.", "Venues & occasions": "أماكن ومناسبات", "A table, a rooftop, a night out already booked, and the quiet parts of the trip left quiet.": "أسطح ومطاعم وأماكن على البحر، بنرتبها من أول رسالة ليوم المناسبة، وشخص واحد بيتابعها.", "Enquire": "استفسر", "One team, one thread": "فريق واحد، ومحادثة واحدة", "Your journey, perfectly planned": "فريق واحد، ومحادثة واحدة", "Tell us the dates and who is coming. We come back with the stays, cars and tables that fit, and one price agreed before anything is paid.": "السعر والإتاحة بيتأكدوا قبل أي دفع. بياناتك بتروح لفريق Travel Maker على واتساب بس، وكل طلب بياخد رقم مرجعي خاص بيه.", "Plan your trip": "احجز رحلتك", "3 services": "٣ خدمات", "Stays, transport, venues": "إقامة، مواصلات، مناسبات", "4 destinations": "٤ وجهات", "Cairo to El Gouna": "من القاهرة للجونة", "1 reference": "رقم مرجعي", "Per request, one thread": "رقم مرجعي لكل طلب", "0 surprises": "من غير مفاجآت", "Price agreed up front": "السعر متفق عليه من الأول", "WhatsApp, every day": "واتساب، كل يوم", "© 2026 Travel Maker · Cairo · Alexandria · North Coast · El Gouna": "© ٢٠٢٦ Travel Maker · القاهرة · الإسكندرية · الساحل الشمالي · الجونة", "Booking": "الحجز", "Tell us the dates and who is coming. We come back with the stays, cars and experiences that fit, and one price agreed before anything is paid.": "قولنا التواريخ والضيوف. نرجعلك بالإقامة والعربيات والأماكن اللي تناسبك، وسعر واحد متفق عليه قبل أي دفع.", "The trip": "الرحلة", "Destination": "الوجهة", "Accommodation preference": "نوع الإقامة", "Serviced apartment": "شقة فندقية", "Villa": "فيلا", "No accommodation needed": "مش محتاج إقامة", "Dates and travellers": "التواريخ والضيوف", "Arrival date": "تاريخ الوصول", "Departure date": "تاريخ المغادرة", "What you need": "محتاج إيه", "Car by the day": "باليوم", "No transport": "مش محتاج مواصلات", "Events & nightlife": "حفلات وخروجات", "Estimated budget": "الميزانية التقديرية", "Under $1,000": "أقل من ١٠٠٠ دولار", "$1,000 – $2,500": "١٠٠٠ – ٢٥٠٠ دولار", "$2,500 – $5,000": "٢٥٠٠ – ٥٠٠٠ دولار", "$5,000 – $10,000": "٥٠٠٠ – ١٠٠٠٠ دولار", "Above $10,000": "أكتر من ١٠٠٠٠ دولار", "Name": "الاسم بالكامل", "Phone (WhatsApp)": "رقم الموبايل", "Your request": "طلبك", "Trip": "الرحلة", "Travellers": "الضيوف", "Needs": "الاحتياجات", "How it works": "بيتم إزاي", "You send the request": "تبعت الطلب", "We come back on WhatsApp with the stays, cars and tables that fit": "نرجعلك على واتساب بالإقامة والعربيات والأماكن اللي تناسبك", "One price agreed before anything is paid": "السعر والإتاحة بيتأكدوا قبل أي دفع.", "Send request": "ابعت الطلب", "Add your name, a phone number and both dates.": "اكتب اسمك ورقم موبايلك والتواريخ.", "Request ready": "الطلب جاهز", "Send on WhatsApp": "ابعت على واتساب", "Call +20 104 434 4942": "اتصل +20 104 434 4942", "One last step: send it on WhatsApp so it reaches the team. Keep the reference in the message.": "فاضل خطوة: ابعته على واتساب عشان يوصل للفريق. سيب الرقم المرجعي في الرسالة.", "Cairo · dates to pick": "القاهرة · اختار التواريخ", "Accommodation only": "إقامة بس", "dates to pick": "اختار التواريخ", "Three things": "تلات حاجات", "a trip needs": "أي رحلة بتحتاجها", "Egypt": "مصر", "Plan": "احجز", "Your journey,": "رحلتك،", "perfectly planned": "مرتبة بالكامل", "From airport arrival to departure, we arrange every detail of your Egypt experience.": "من وصولك للمطار لحد المغادرة، بنرتب كل تفصيلة في رحلتك في مصر.", "Plan my trip": "احجز رحلتك", "Budget": "الميزانية", "Under $200": "أقل من ٢٠٠ دولار", "$200 - $400": "٢٠٠ – ٤٠٠ دولار", "$400 - $600": "٤٠٠ – ٦٠٠ دولار", "More than $600": "أكتر من ٦٠٠ دولار", "to": "لحد", "out to pick": "المغادرة لسه", "date to pick": "اختار التاريخ", "adults": "كبار", "adult": "فرد", "children": "أطفال", "child": "طفل", "Venue": "مكان", "Guest": "الضيف", "The apartment": "الشقة", "The occasion": "المناسبة", "Bags": "الشنط", "Phone": "الموبايل", "Request ready —": "الطلب جاهز —", "Zamalek": "الزمالك", "Heliopolis": "مصر الجديدة", "Sheikh Zayed": "الشيخ زايد", "New Giza": "نيو جيزة", "Kattameya": "قطامية", "Nasr City": "مدينة نصر", "6th of October": "٦ أكتوبر", "10th of Ramadan": "١٠ رمضان", "San Stefano": "سان ستيفانو", "Raml Station": "محطة الرمل", "Gleem": "جليم", "Hacienda Bay": "هاسيندا باي", "Cesar Bay": "سيزار باي", "Amwaj": "أمواج", "Ras El Hekma": "رأس الحكمة", "Seashell": "شيل", "Single (female)": "فردي (سيدات)", "Mixed group": "مجموعة مختلطة", "Furnished apartments": "شقق مفروشة", "Checked before every arrival": "بنراجعها قبل كل وصول", "Hand-picked places in Cairo, Alexandria, the North Coast and El Gouna, cleaned and inspected before you arrive.": "أماكن مختارة في القاهرة والإسكندرية والساحل الشمالي والجونة، بننضفها ونراجعها قبل وصولك.", "Inside the apartments": "جوه الشقق", "Studio to four bedrooms": "من ستوديو لأربع غرف", "Studios, one to four bedrooms, serviced apartment or hotel.": "ستوديو، أو من غرفة لأربع غرف، شقة فندقية أو فندق.", "Cleaned and inspected before you arrive, with clear prices and no surprises.": "بننضفها ونراجعها قبل وصولك، بأسعار واضحة ومن غير مفاجآت.", "Room only or with meals": "بدون وجبات أو مع وجبات", "Room only, bed and breakfast, or half board.": "بدون وجبات، أو مع إفطار، أو نصف إقامة.", "The places we keep, by city": "الأماكن اللي بنشتغل فيها، مدينة مدينة", "Our reservation team will contact you to confirm the price and availability.": "فريق الحجوزات هيتواصل معاك لتأكيد السعر والإتاحة.", "Date": "التاريخ", "Anything we should know": "أي حاجة محتاجين نعرفها", "Rooftop dinner, a table for eight": "عشاء على السطح، ترابيزة لتمانية", "Pickup address": "عنوان التحرك", "Drop-off address": "عنوان الوصول", "Flight number and time": "رقم الرحلة ووقتها", "Jan": "يناير", "Feb": "فبراير", "Mar": "مارس", "Apr": "أبريل", "May": "مايو", "Jun": "يونيو", "Jul": "يوليو", "Aug": "أغسطس", "Sep": "سبتمبر", "Oct": "أكتوبر", "Nov": "نوفمبر", "Dec": "ديسمبر", "request": "طلب", "We come back on WhatsApp with the apartment and the dates that fit": "نرجعلك على واتساب بالشقة والتواريخ اللي تناسبك", "We come back on WhatsApp with the car, the driver and the price": "نرجعلك على واتساب بالعربية والسواق والسعر", "We come back on WhatsApp with the venue, the table and the price": "نرجعلك على واتساب بالمكان والترابيزة والسعر", "Sending the request to the team…": "بنبعت طلبك للفريق…", "The request reached the team. Keep the reference for follow-up.": "طلبك وصل للفريق. خلي الرقم المرجعي معاك للمتابعة.", "The automatic send did not go through. Send it on WhatsApp so it reaches the team.": "الإرسال التلقائي ماحصلش. ابعته على واتساب عشان يوصل للفريق.", "The departure date is before the arrival date.": "تاريخ المغادرة قبل تاريخ الوصول. لازم يكون بعديه.", "$200 - $399": "٢٠٠ – ٣٩٩ دولار", "$400 - $599": "٤٠٠ – ٥٩٩ دولار", "$600 and above": "٦٠٠ دولار وأكتر", "Estimated budget (per night)": "الميزانية التقديرية (لليلة)", "We reply within 24 hours": "هنرد عليك خلال ٢٤ ساعة", "EGP amounts are approximate, converted at today's rate.": "مبالغ الجنيه تقديرية، محولة بسعر النهارده.", "Under $200 · ≈ EGP 10,800": "أقل من ٢٠٠ دولار · ≈ ١٠٬٨٠٠ ج.م", "$200 - $399 · ≈ EGP 10,800 – 21,500": "٢٠٠ – ٣٩٩ دولار · ≈ ١٠٬٨٠٠ – ٢١٬٥٠٠ ج.م", "$400 - $599 · ≈ EGP 21,600 – 32,300": "٤٠٠ – ٥٩٩ دولار · ≈ ٢١٬٦٠٠ – ٣٢٬٣٠٠ ج.م", "$600 and above · ≈ EGP 32,300+": "٦٠٠ دولار وأكتر · ≈ ٣٢٬٣٠٠+ ج.م", "Under $1,000 · ≈ EGP 53,900": "أقل من ١٠٠٠ دولار · ≈ ٥٣٬٩٠٠ ج.م", "$1,000 – $2,500 · ≈ EGP 53,900 – 134,700": "١٠٠٠ – ٢٥٠٠ دولار · ≈ ٥٣٬٩٠٠ – ١٣٤٬٧٠٠ ج.م", "$2,500 – $5,000 · ≈ EGP 134,700 – 269,400": "٢٥٠٠ – ٥٠٠٠ دولار · ≈ ١٣٤٬٧٠٠ – ٢٦٩٬٤٠٠ ج.م", "$5,000 – $10,000 · ≈ EGP 269,400 – 538,800": "٥٠٠٠ – ١٠٠٠٠ دولار · ≈ ٢٦٩٬٤٠٠ – ٥٣٨٬٨٠٠ ج.م", "Above $10,000 · ≈ EGP 538,800+": "أكتر من ١٠٠٠٠ دولار · ≈ ٥٣٨٬٨٠٠+ ج.م", "Continue": "كمّل", "Back": "رجوع", "Pick the city and the dates first.": "اختار المدينة والتواريخ الأول.", "Gallery": "معرض الصور", "Price on confirmation": "السعر بيتأكد مع الفريق", "Single (male)": "فردي (رجل)", "Your booking is confirmed after we contact you.": "الحجز بيتأكد بعد ما نتواصل معاك", "About us": "من نحن", "About": "من نحن", "Add a phone number so the team can reply.": "اكتب رقم موبايلك عشان الفريق يقدر يرد عليك.", "Travel Maker request ": "طلب ترافيل ميكر ", "Service: ": "الخدمة: ", "Who you are dealing with": "بتتعامل مع مين", "One team, one thread, one price": "فريق واحد، محادثة واحدة، سعر واحد", "Travel Maker arranges the three things a trip in Egypt actually needs: a furnished apartment that is checked before you arrive, a car and a driver who are booked and confirmed before you travel, and a venue for a group, a birthday or an occasion.": "ترافيل ميكر بترتب التلات حاجات اللي أي رحلة في مصر بتحتاجها فعلًا: شقة مفروشة بنراجعها قبل وصولك، وعربية بسواق محجوزين ومتأكدين قبل ما تسافر، ومكان لمجموعة أو عيد ميلاد أو مناسبة.", "Travel Maker arranges the three things a trip in Egypt actually needs: a furnished apartment that is checked before you arrive, a car and a driver who are booked and confirmed before you travel, and a venue for a group, a birthday or an occasion, with one person handling it from the first message to the day itself.": "ترافيل ميكر بترتب التلات حاجات اللي أي رحلة في مصر بتحتاجها فعلًا: شقة مفروشة بنراجعها قبل وصولك، وعربية بسواق محجوزين ومتأكدين قبل ما تسافر، ومكان لمجموعة أو عيد ميلاد أو مناسبة، وشخص واحد بيتابع الترتيب من أول رسالة ليوم المناسبة.", "We work in Cairo, Alexandria, the North Coast and El Gouna. You send one request and get one reference. The same team answers on WhatsApp, and one price is agreed before anything is paid. We reply within 24 hours.": "بنشتغل في القاهرة والإسكندرية والساحل الشمالي والجونة. تبعت طلب واحد وتاخد رقم مرجعي واحد، ونفس الفريق بيرد عليك على واتساب، وسعر واحد بيتفق عليه قبل أي دفع. وبنرد عليك خلال ٢٤ ساعة.", "Nothing here takes your money by itself. You tell us the dates and who is coming, we come back with the stays, cars and venues that fit, and you decide. Every apartment is looked at before you arrive, every car is confirmed with its driver before you fly, and every venue is arranged by the person who will be there on the night.": "مفيش حاجة هنا بتاخد فلوسك لوحدها. إنت بتقولنا التواريخ والضيوف، وإحنا نرجعلك بالإقامة والعربيات والأماكن اللي تناسبك، وإنت اللي تقرر. كل شقة بنشوفها قبل وصولك، وكل عربية بتتأكد مع سواقها قبل ما تسافر، وكل مكان بيتابعه الشخص اللي هيكون موجود في الليلة نفسها.", "Furnished apartments checked before every arrival, from a night to a month.": "شقق مفروشة بنراجعها قبل كل وصول، من ليلة لشهر.", "Airport transfers, city to city, or a car by the day, confirmed before you travel.": "ترانسفير مطار، أو من مدينة لمدينة، أو عربية باليوم، متأكدة قبل ما تسافر.", "Rooftops, restaurants and beach settings, arranged from the first message.": "أسطح ومطاعم وأماكن على البحر، بنرتبها من أول رسالة."}};
+(function(){
+  var KEY='tm-lang';
+  function translate(lang){
+    var d=window.TMDICT[lang]||{};
+    var w=document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null), nodes=[], n;
+    while((n=w.nextNode())) nodes.push(n);
+    nodes.forEach(function(node){
+      var raw=node.nodeValue, t=raw.trim();
+      if(!t) return;
+      if(node.__en===undefined) node.__en=raw;
+      var e=node.__en, k=e.trim();
+      if(lang!=='en' && d[k]!==undefined){ node.nodeValue=e.replace(k,d[k]); }
+      else { node.nodeValue=e; }
+    });
+  }
+  function ph(lang){
+    var d=window.TMDICT[lang]||{};
+    Array.prototype.forEach.call(document.querySelectorAll('[placeholder]'),function(el){
+      var t=el.getAttribute('placeholder'), k=(t||'').trim();
+      if(!k) return;
+      if(lang!=='en' && d[k]!==undefined){ if(el.__enp===undefined) el.__enp=t; el.setAttribute('placeholder',d[k]); }
+      else if(el.__enp!==undefined){ el.setAttribute('placeholder',el.__enp); }
+    });
+  }
+  window.TMsetLang=function(lang){
+    document.documentElement.lang=lang;
+    document.documentElement.dir=(lang==='ar'?'rtl':'ltr');
+    translate(lang);
+    ph(lang);
+    Array.prototype.forEach.call(document.querySelectorAll('.langsw button'),function(b){
+      b.classList.toggle('on', b.getAttribute('data-lang')===lang);
+    });
+    if(window.TMcarousel) window.TMcarousel.setLang(lang);
+    if(window.TMsync) window.TMsync();
+    var titles={en:'Travel Maker — Apartments, cars and venues across Egypt',
+                ar:'ترافيل ميكر — شقق وعربيات وأماكن في مصر',
+                };
+    document.title=titles[lang]||titles.en;
+    try{ localStorage.setItem(KEY,lang); }catch(e){}
+  };
+  Array.prototype.forEach.call(document.querySelectorAll('.langsw button'),function(b){
+    b.addEventListener('click',function(){ window.TMsetLang(b.getAttribute('data-lang')); });
+  });
+  var start='en'; try{ start=localStorage.getItem(KEY)||'en'; }catch(e){}
+  if(start==='ar'){ window.TMsetLang('ar'); }
+  else if(start!=='en'){ try{ localStorage.setItem(KEY,'en'); }catch(e){} }
+})();
+</script>
+
+<style>
+.themetog{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:transparent;
+  color:#fff;display:grid;place-items:center;cursor:pointer;margin-right:2px;opacity:.9}
+.themetog:hover{opacity:1}
+.themetog .ic-sun{display:none}
+html[data-theme="light"] .themetog .ic-sun{display:block}
+html[data-theme="light"] .themetog .ic-moon{display:none}
+[dir="rtl"] .themetog{margin-right:0;margin-left:2px}
+html[data-theme="light"] body{background:#FAF8F4;color:#14283F}
+html[data-theme="light"] .sbar{background:#fff;border:1px solid #eadfd3;box-shadow:0 26px 54px -34px rgba(20,40,63,.35)}
+html[data-theme="light"] .sg{border-right-color:#ece2d6}
+html[data-theme="light"] .sg .h{color:#8a8078}
+html[data-theme="light"] .sg .ic{color:#8d8379}
+html[data-theme="light"] .sec-head h2{color:#14283F}
+html[data-theme="light"] .sec-head p{color:#6b7787}
+html[data-theme="light"] .kick{color:#a17a4e}
+html[data-theme="light"] .scard{background:#fff;border-color:#e8ded2;box-shadow:0 18px 40px -34px rgba(20,40,63,.45)}
+html[data-theme="light"] .scard h3{color:#14283F}
+html[data-theme="light"] .scard p{color:#5d6b7a}
+html[data-theme="light"] .scard li{color:#4a5b6b;border-top-color:#eee3d8}
+html[data-theme="light"] .scard .go{color:#14283F}
+html[data-theme="light"] .pband{background:#fff;border:1px solid #e8ded2;box-shadow:0 18px 40px -34px rgba(20,40,63,.35)}
+html[data-theme="light"] .pband h2{color:#14283F}
+html[data-theme="light"] .pband p{color:#5d6b7a}
+html[data-theme="light"] .pband .steps{border-top-color:#eee3d8}
+html[data-theme="light"] .pband .steps div{border-right-color:#eee3d8;border-top-color:#eee3d8}
+html[data-theme="light"] .pband .steps span{color:#5d6b7a}
+html[data-theme="light"] .pband .steps b{color:#14283F}
+html[data-theme="light"] .trust div{border-top-color:rgba(20,40,63,.16)}
+html[data-theme="light"] .trust b{color:#14283F}
+html[data-theme="light"] .trust span{color:#6b7787}
+html[data-theme="light"] .frow{border-top-color:rgba(20,40,63,.16)}
+html[data-theme="light"] .frow img{filter:none;opacity:1}
+html[data-theme="light"] .socials a{color:#14283F;border-color:rgba(20,40,63,.18)}
+html[data-theme="light"] .socials a:hover{background:rgba(20,40,63,.06)}
+html[data-theme="light"] .fmeta{color:#6b7787}
+html[data-theme="light"] .fmeta b{color:#14283F}
+html[data-theme="light"] .fcopy{color:#7a8593}
+html[data-theme="light"] footer{color:#14283F}
+html[data-theme="light"] .hero{background:#FAF8F4}
+html[data-theme="light"] .veil{background:
+  linear-gradient(90deg,rgba(250,248,244,.94) 0%,rgba(250,248,244,.72) 42%,rgba(250,248,244,.34) 68%,rgba(250,248,244,.62) 100%),
+  linear-gradient(180deg,rgba(250,248,244,.82) 0%,rgba(250,248,244,.16) 30%,rgba(250,248,244,.5) 66%,rgba(250,248,244,.96) 100%)}
+html[data-theme="light"] .copy,html[data-theme="light"] .copy h1,html[data-theme="light"] .copy .sub{color:#14283F}
+html[data-theme="light"] .copy .eyebrow{color:#4a5b6b}
+html[data-theme="light"] .copy .line{color:#33475c}
+html[data-theme="light"] .copy h1{text-shadow:0 10px 40px rgba(250,248,244,.5)}
+html[data-theme="light"] .nav .links a{color:#14283F}
+html[data-theme="light"] .nav .links a.on{color:#14283F}
+html[data-theme="light"] .nav .brand img{filter:none}
+html[data-theme="light"] .nav .sep{background:rgba(20,40,63,.25)}
+html[data-theme="light"] .nav .ico{color:#14283F;border-color:rgba(20,40,63,.22)}
+html[data-theme="light"] .nav .cta{background:#14283F;border-color:#14283F;color:#fff}
+html[data-theme="light"] .langsw button{color:#14283F;border-color:rgba(20,40,63,.24)}
+html[data-theme="light"] .langsw button.on{background:#14283F;color:#fff;border-color:#14283F}
+html[data-theme="light"] .themetog{color:#14283F;border-color:rgba(20,40,63,.24)}
+html[data-theme="light"] .num{color:#14283F}
+html[data-theme="light"] .prog{background:rgba(20,40,63,.18)}
+html[data-theme="light"] .prog-dot{background:#f17724}
+html[data-theme="light"] button[aria-label="Previous destination"],
+html[data-theme="light"] button[aria-label="Next destination"]{color:#14283F;border-color:rgba(20,40,63,.35);background:rgba(255,255,255,.55)}
+html[data-theme="light"] .act-round{background:#f17724}
+html[data-theme="light"] .act-line{color:#14283F;border-color:rgba(20,40,63,.3)}
+</style>
+<script>
+(function(){
+  var KEY='tm-theme';
+  function apply(t){
+    document.documentElement.setAttribute('data-theme', t);
+    var b=document.getElementById('themetog');
+    if(b) b.setAttribute('aria-pressed', t==='light' ? 'true':'false');
+    try{ localStorage.setItem(KEY,t); }catch(e){}
+  }
+  var start='dark'; try{ start=localStorage.getItem(KEY)||'dark'; }catch(e){}
+  if(start==='light') apply('light');
+  var btn=document.getElementById('themetog');
+  if(btn) btn.addEventListener('click',function(){
+    var now=document.documentElement.getAttribute('data-theme')==='light' ? 'dark':'light';
+    apply(now);
+  });
+})();
+</script>
+<style>
+#svc-panes{display:none}
+form.svc-mode #svc-panes{display:block}
+form.svc-mode .ov-body>div>.grp{display:none}
+.svc-pane{display:none}
+.svc-pane.on{display:block}
+.svc-price{display:block;margin-top:18px;padding:14px 16px;border:1px solid #ecdfd2;border-radius:14px;background:#fdfaf6}
+.svc-price i{display:block;font-style:normal;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#a2938a;font-weight:600;margin-bottom:6px}
+.svc-price b{display:block;font-size:14px;font-weight:600;color:var(--ink)}
+.svc-price span{display:block;margin-top:4px;font-size:12px;color:#7d7168;line-height:1.5}
+</style>
+<script>
+(function(){
+  var ov=document.getElementById('ov'); if(!ov) return;
+  var form=document.getElementById('bookform');
+  var panes=document.getElementById('svc-panes'); if(!form||!panes) return;
+  var title=document.getElementById('ov-title'), kick=ov.querySelector('.ov-head .kick'), desc=ov.querySelector('.ov-head p');
+  var live=document.getElementById('bk-live'), done=document.getElementById('bk-done'), err=document.getElementById('bk-err');
+  var sumTrip=document.getElementById('sum-trip'), sumTrav=document.getElementById('sum-trav'), sumNeed=document.getElementById('sum-need');
+  var howOl=ov.querySelector('.how ol'), sumBox=ov.querySelector('.sum');
+  var DEF={sum:sumBox?sumBox.innerHTML:'',how:howOl?howOl.innerHTML:'',desc:desc?desc.textContent:''};
+  var COPY={
+    apartment:{k:'Accommodation',d:'Tell us the dates and the apartment you need. We come back on WhatsApp with the price and availability before anything is paid.',
+      how:['You send the request','We come back on WhatsApp with the apartment and the dates that fit','One price agreed before anything is paid']},
+    transport:{k:'Transportation',d:'Tell us the trip, the vehicle and the date. We come back on WhatsApp with the price and availability before anything is paid.',
+      how:['You send the request','We come back on WhatsApp with the car, the driver and the price','One price agreed before anything is paid']},
+    venue:{k:'Events',d:'Tell us the occasion, the group and the date. We come back on WhatsApp with the price and availability before anything is paid.',
+      how:['You send the request','We come back on WhatsApp with the venue, the table and the price','One price agreed before anything is paid']}
+  };
+  var DIST={'Cairo':['Zamalek','New Cairo','Heliopolis','Sheikh Zayed','New Giza','Kattameya','Nasr City','6th of October','10th of Ramadan'],
+    'Alexandria':['San Stefano','Raml Station','Gleem'],
+    'North Coast':['Hacienda Bay','Cesar Bay','Amwaj','Ras El Hekma','Seashell'],
+    'El Gouna':['El Gouna']};
+  var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var cur=null;
+  function L(s){ if(!s) return s; if(document.documentElement.lang!=='ar') return s; var d=(window.TMDICT&&window.TMDICT.ar)||{}; return d[s]!==undefined?d[s]:s; }
+  function paneOf(svc){ return panes.querySelector('.svc-pane[data-pane="'+svc+'"]'); }
+  window.TMsync=function(){ if(cur) svcSync(); };
+  function val(p,f){ var el=p.querySelector('[data-f="'+f+'"]'); return el?String(el.value||'').trim():''; }
+  function iso2dm(v){ if(!v) return ''; var a=String(v).split('-'); return a.length===3?(a[2]+'/'+a[1]+'/'+a[0].slice(2)):v; }
+  function short(d){ if(!d) return ''; var a=String(d).replace(/-/g,'/').split('/');
+    if(a.length<3) return d;
+    var day,m;
+    if(a[0].length===4){ m=a[1]; day=a[2]; } else { day=a[0]; m=a[1]; }
+    return (+day)+' '+L(MON[(+m)-1]); }
+  var REQ_EMAIL='minaadel18497@gmail.com';
+  window.TMpost=function(subject,lines){
+    var box=document.getElementById('bk-sent');
+    function set(t){ if(box) box.textContent=t; }
+    set(L('Sending the request to the team…'));
+    var payload={_subject:subject,_template:'table',request:lines.join('\n')};
+    fetch('https://formsubmit.co/ajax/'+REQ_EMAIL,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload)})
+      .then(function(r){ return r.json(); })
+      .then(function(j){ var ok=j&&String(j.success)==='true'; set(ok?L('The request reached the team. Keep the reference for follow-up.'):L('The automatic send did not go through. Send it on WhatsApp so it reaches the team.')); })
+      .catch(function(){ set(L('The automatic send did not go through. Send it on WhatsApp so it reaches the team.')); });
+  };
+  function svcSync(){
+    if(!cur) return; var p=paneOf(cur); if(!p) return;
+    var loc=val(p,'Location')||'Cairo', ad=val(p,'Adults')||'2', kd=val(p,'Children')||'0';
+    var dist=val(p,'District');
+    var a=val(p,'Check in'), b=val(p,'Check out'), when='', trip='';
+    if(cur==='transport'){
+      var dt=val(p,'Date'); when=dt?short(dt):'date to pick';
+      trip=L(loc)+(dist?' · '+L(dist):'')+' · '+L(val(p,'Trip type')||'transfer');
+    }else{
+      when=(a&&b)?(short(a)+' '+L('to')+' '+short(b)):(a?short(a)+' · '+L('out to pick'):L('dates to pick'));
+      trip=L(loc)+(dist?' · '+L(dist):'')+' · '+when;
+    }
+    if(sumTrip) sumTrip.textContent=trip;
+    if(sumTrav){
+      var kids=(kd&&kd!=='0'&&kd!=='No')?' · '+kd+' '+L(kd==='1'?'child':'children'):'';
+      sumTrav.textContent=ad+' '+L(ad==='1'?'adult':'adults')+kids;
+    }
+    if(sumNeed){
+      var need;
+      if(cur==='apartment'){ need=L(val(p,'Property type')||'Serviced apartment'); var rt=val(p,'Room type'), mp=val(p,'Meal plan'); if(rt) need+=' · '+L(rt); if(mp) need+=' · '+L(mp); }
+      else if(cur==='transport') need=L(val(p,'Vehicle type')||'Sedan')+(when?' · '+when:'');
+      else { need=L('Venue'); var gt=val(p,'Group type'); if(gt) need+=' · '+L(gt); }
+      sumNeed.textContent=need;
+    }
+    var bud=val(p,'Estimated budget'), sb=document.getElementById('sum-bud'), sbr=document.getElementById('sum-bud-row');
+    if(sb){ if(bud){ sb.textContent=L(bud); if(sbr) sbr.style.display=''; } else { if(sbr) sbr.style.display='none'; } }
+  }
+  function fillDist(p){
+    var d=p.querySelector('[data-f="District"]'); if(!d||d.tagName!=='SELECT') return;
+    var locTxt=val(p,'Location')||'Cairo', kk=null;
+    for(var k in DIST){ if(k===locTxt||L(k)===locTxt){ kk=k; break; } }
+    var list=kk?DIST[kk]:[];
+    var keep=d.value; d.innerHTML='';
+    for(var i=0;i<list.length;i++){ var o=document.createElement('option'); o.value=list[i]; o.textContent=L(list[i]); d.appendChild(o); }
+    for(var j=0;j<d.options.length;j++){ if(d.options[j].value===keep||d.options[j].text===keep){ d.selectedIndex=j; break; } }
+  }
+  function show(svc){
+    var p=paneOf(svc); if(!p) return;
+    cur=svc;
+    fillDist(p);
+    Array.prototype.forEach.call(panes.querySelectorAll('.svc-pane'),function(x){ x.classList.toggle('on',x===p); });
+    form.classList.add('svc-mode');
+    if(title) title.textContent='Send inquiry';
+    if(kick) kick.textContent=COPY[svc].k;
+    if(desc) desc.textContent=COPY[svc].d;
+    if(howOl) howOl.innerHTML=COPY[svc].how.map(function(t){return '<li>'+L(t)+'</li>';}).join('');
+    if(live) live.style.display='';
+    if(done) done.classList.remove('on');
+    if(err) err.classList.remove('on');
+    svcSync();
+    ov.classList.add('open'); ov.setAttribute('aria-hidden','false');
+    document.body.style.overflow='hidden';
+  }
+  function clear(){
+    cur=null;
+    form.classList.remove('svc-mode');
+    Array.prototype.forEach.call(panes.querySelectorAll('.svc-pane'),function(x){ x.classList.remove('on'); });
+    if(sumBox) sumBox.innerHTML=DEF.sum;
+    if(howOl) howOl.innerHTML=DEF.how;
+    if(desc) desc.textContent=DEF.desc;
+    if(title) title.textContent='Plan your trip';
+    if(kick) kick.textContent='Booking';
+    if(live) live.style.display='';
+    if(done) done.classList.remove('on');
+    if(err) err.classList.remove('on');
+  }
+  function send(){
+    if(!cur) return;
+    var p=paneOf(cur), fields=p.querySelectorAll('[data-f]'), phone='';
+    Array.prototype.forEach.call(fields,function(f){ if(f.getAttribute('data-f')==='Phone') phone=String(f.value||'').trim(); });
+    var _ci=val(p,'Check in'), _co=val(p,'Check out');
+    if(_ci&&_co){
+      function _n(v){ var a=String(v).replace(/-/g,'/').split('/'); if(a.length<3) return null; var d,m,y; if(a[0].length===4){ y=+a[0]; m=+a[1]; d=+a[2]; } else { d=+a[0]; m=+a[1]; y=+('20'+a[2].slice(-2)); } return (isNaN(d)||isNaN(m)||isNaN(y))?null:y*10000+m*100+d; }
+      var _a=_n(_ci), _b=_n(_co);
+      if(_a&&_b&&_b<_a){ if(err){ err.textContent=L('The departure date is before the arrival date.'); err.classList.add('on'); } return; }
+    }
+    if(!phone){
+      if(err){ err.textContent=L('Add a phone number so the team can reply.'); err.classList.add('on'); }
+      return;
+    }
+    if(err) err.classList.remove('on');
+    var ref='TM-'+Math.random().toString(36).slice(2,6).toUpperCase();
+    var lines=[L('Travel Maker request ')+ref,L('Service: ')+L(COPY[cur].k)];
+    Array.prototype.forEach.call(fields,function(f){
+      var v=String(f.value||'').trim();
+      if(v) lines.push(L(f.getAttribute('data-f'))+': '+v);
+    });
+    if(window.TMpost) window.TMpost('Travel Maker request '+ref, lines);
+    var wa=document.getElementById('bk-wa');
+    if(wa) wa.href='https://wa.me/201044344942?text='+encodeURIComponent(lines.join('\n'));
+    var r=document.getElementById('bk-ref'); if(r) r.textContent=ref;
+    var sm=document.getElementById('bk-summary'); if(sm) sm.textContent=L(COPY[cur].k)+' · '+L('request')+' '+ref;
+    if(live) live.style.display='none';
+    if(done){ done.classList.add('on'); done.scrollIntoView({block:'nearest'}); }
+  }
+  var pageSvc=(function(){ var e=document.querySelector('[data-svc]'); return e?e.getAttribute('data-svc'):null; })();
+  function setF(f,v){ if(!v) return; var el=paneOf(pageSvc).querySelector('[data-f="'+f+'"]'); if(!el) return;
+    if(el.tagName==='SELECT'){ for(var i=0;i<el.options.length;i++){ if(el.options[i].text===v||el.options[i].value===v||el.options[i].text===L(v)){ el.selectedIndex=i; return; } } return; }
+    el.value=v; }
+  function carry(){
+    if(!pageSvc) return;
+    var d=document.getElementById('q-dest'), i=document.getElementById('q-in'), o=document.getElementById('q-out');
+    var a=document.getElementById('q-a'), k=document.getElementById('q-k');
+    setF('Location', d?d.value:''); if(d){ var _p=paneOf(pageSvc); if(_p) fillDist(_p); } setF('Check in', i?iso2dm(i.value):''); setF('Check out', o?iso2dm(o.value):''); setF('Date', i?iso2dm(i.value):'');
+    setF('Adults', a?a.textContent.trim():''); setF('Children', k?k.textContent.trim():'');
+    svcSync();
+  }
+  document.addEventListener('click',function(e){
+    var el=e.target.closest?e.target.closest('[data-svc]'):null;
+    if(el){ e.preventDefault(); show(el.getAttribute('data-svc')); return; }
+    if(!pageSvc) return;
+    var g=e.target.closest?e.target.closest('#q-go, .act-round'):null;
+    if(g){ e.preventDefault(); e.stopImmediatePropagation(); show(pageSvc); carry(); }
+  },true);
+  document.addEventListener('submit',function(e){
+    if(e.target!==form||!form.classList.contains('svc-mode')) return;
+    e.preventDefault(); e.stopImmediatePropagation(); send();
+  },true);
+  panes.addEventListener('input',svcSync);
+  panes.addEventListener('change',function(e){
+    if(e.target&&e.target.getAttribute&&e.target.getAttribute('data-f')==='Location'){ fillDist(e.target.closest('.svc-pane')); }
+    svcSync();
+  });
+  ov.addEventListener('click',function(e){ if(e.target.hasAttribute&&e.target.hasAttribute('data-close')) setTimeout(clear,0); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') setTimeout(clear,0); });
+
+  function twoStep(){
+    Array.prototype.forEach.call(panes.querySelectorAll('.svc-pane'),function(p){
+      var grps=p.querySelectorAll('.grp'); if(grps.length<2) return;
+      var guest=grps[0]; guest.classList.add('s2');
+      for(var i=1;i<grps.length;i++) grps[i].classList.add('s1');
+      var back=document.createElement('button');
+      back.type='button'; back.className='link-back'; back.textContent='Back';
+      guest.insertBefore(back, guest.firstChild);
+      back.addEventListener('click',function(){ p.classList.remove('step2'); svcSync(); });
+      var nx=document.createElement('button');
+      nx.type='button'; nx.className='pill step-next'; nx.textContent='Continue';
+      var price=p.querySelector('.svc-price');
+      if(price) p.insertBefore(nx, price); else p.appendChild(nx);
+      nx.addEventListener('click',function(){
+        if(!val(p,'Location')||!(val(p,'Check in')||val(p,'Date'))){
+          if(err){ err.textContent=L('Pick the city and the dates first.'); err.classList.add('on'); }
+          return;
+        }
+        if(err) err.classList.remove('on');
+        p.classList.add('step2');
+        var f=p.querySelector('.s2 input, .s2 select'); if(f) f.focus();
+      });
+    });
+  }
+  twoStep();
+  (function(){ if(!pageSvc) return; var s=cur; cur=pageSvc; svcSync(); cur=s; })();
+})();
+</script>
+<style>
+.gal{padding-top:2px}
+.gal-head{margin-bottom:22px}
+.gal-head h3{margin:8px 0 0;font-family:var(--serif);font-weight:500;font-size:clamp(22px,2.6vw,30px);line-height:1.18;letter-spacing:-.01em;color:#fff}
+.gal-track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-ms-overflow-style:none;padding-bottom:6px}
+.gal-track::-webkit-scrollbar{display:none}
+.gal-slide{position:relative;flex:0 0 calc((100% - 14px) / 2);scroll-snap-align:start;border-radius:12px;overflow:hidden;background:#0d1a24}
+.gal-slide img{display:block;width:100%;height:300px;object-fit:cover;transition:transform .6s ease}
+.gal-slide:hover img{transform:scale(1.04)}
+.gal-tag{position:absolute;left:12px;bottom:12px;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#fff;background:rgba(9,28,38,.62);padding:6px 10px;border-radius:99px}
+html[data-theme="light"] .gal-head h3{color:#14283F}
+html[data-theme="light"] .gal-tag{background:rgba(20,40,63,.72)}
+@media(max-width:820px){
+  .gal-head{margin-bottom:16px}
+  .gal-head h3{font-size:21px}
+  .gal-track{gap:10px}
+  .gal-slide{flex:0 0 calc((100% - 10px) / 2)}
+  .gal-slide img{height:150px}
+}
+</style>
+<script>
+(function(){
+  var t=document.getElementById('galTrack'); if(!t) return;
+  var paused=false, timer=null;
+  function step(){
+    var s=t.querySelector('.gal-slide'); if(!s) return;
+    var cs=getComputedStyle(t);var gap=parseFloat(cs.columnGap||cs.gap)||12;var w=s.getBoundingClientRect().width+gap;
+    if(t.scrollLeft+t.clientWidth>=t.scrollWidth-4){ t.scrollTo({left:0,behavior:'smooth'}); }
+    else { t.scrollBy({left:w,behavior:'smooth'}); }
+  }
+  function start(){ if(timer) clearInterval(timer); timer=setInterval(function(){ if(!paused) step(); },5000); }
+  t.addEventListener('pointerenter',function(){ paused=true; });
+  t.addEventListener('pointerleave',function(){ paused=false; });
+  t.addEventListener('touchstart',function(){ paused=true; },{passive:true});
+  t.addEventListener('touchend',function(){ setTimeout(function(){ paused=false; },4000); },{passive:true});
+  start();
+})();
+</script>
+<style>
+.svc-pane .grp.s2{display:none}
+.svc-pane.step2 .grp.s1{display:none}
+.svc-pane.step2 .grp.s2{display:block}
+.svc-pane .link-back{background:none;border:0;padding:0 0 10px;font:inherit;font-size:12.5px;color:#8a7f76;cursor:pointer;text-decoration:underline}
+.svc-pane .step-next{width:100%;justify-content:center;margin:2px 0 14px}
+</style>
+<style>
+html[data-theme="light"] .nav.open .links a,html[data-theme="light"] .nav.open .links a.on,.nav.open .links a,.nav.open .links a.on,.nav.open .links a:hover{color:#F3F1EC !important}
+.nav.open .links a{border-bottom:1px solid rgba(255,255,255,.12)}
+html[data-theme="light"] .nav.open{background:rgba(8,10,12,.55)}
+</style>
+<style>.about-body{max-width:70ch;font-size:17px;line-height:1.7;color:#3b3731;margin:0 0 26px}.about-body p{margin:0 0 16px}html[data-theme="dark"] .about-body{color:#d8d2c8}[dir="rtl"] .about-body{font-family:'Tajawal',var(--sans);font-size:17.5px}</style>
 </body>
 </html>
