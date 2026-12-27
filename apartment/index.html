@@ -1056,9 +1056,24 @@ form.svc-mode .ov-body>div>.grp{display:none}
     if(live) live.style.display='none';
     if(done){ done.classList.add('on'); done.scrollIntoView({block:'nearest'}); }
   }
+  var pageSvc=(function(){ var e=document.querySelector('[data-svc]'); return e?e.getAttribute('data-svc'):null; })();
+  function setF(f,v){ if(!v) return; var el=paneOf(pageSvc).querySelector('[data-f="'+f+'"]'); if(!el) return;
+    if(el.tagName==='SELECT'){ for(var i=0;i<el.options.length;i++){ if(el.options[i].text===v||el.options[i].value===v){ el.selectedIndex=i; return; } } return; }
+    el.value=v; }
+  function carry(){
+    if(!pageSvc) return;
+    var d=document.getElementById('q-dest'), i=document.getElementById('q-in'), o=document.getElementById('q-out');
+    var a=document.getElementById('q-a'), k=document.getElementById('q-k');
+    setF('Location', d?d.value:''); setF('Check in', i?i.value:''); setF('Check out', o?o.value:''); setF('Date', i?i.value:'');
+    setF('Adults', a?a.textContent.trim():''); setF('Children', k?k.textContent.trim():'');
+    svcSync();
+  }
   document.addEventListener('click',function(e){
     var el=e.target.closest?e.target.closest('[data-svc]'):null;
-    if(el){ e.preventDefault(); show(el.getAttribute('data-svc')); }
+    if(el){ e.preventDefault(); show(el.getAttribute('data-svc')); return; }
+    if(!pageSvc) return;
+    var g=e.target.closest?e.target.closest('#q-go, .act-round'):null;
+    if(g){ e.preventDefault(); e.stopImmediatePropagation(); show(pageSvc); carry(); }
   },true);
   document.addEventListener('submit',function(e){
     if(e.target!==form||!form.classList.contains('svc-mode')) return;
