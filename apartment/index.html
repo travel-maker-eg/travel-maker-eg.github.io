@@ -460,21 +460,17 @@ footer{max-width:var(--w);margin:64px auto 0;padding:0 40px 40px}
       <span class="kick">Inside the apartments</span>
       <h3>The places we keep, by city</h3>
     </div>
-      <div class="gal-row"><span class="gal-city">Cairo</span>
-        <div class="gal-ph"><img src="https://travel-maker-eg.github.io/media/gallery-cairo-1.jpg" alt="Apartment in Cairo" loading="lazy"></div>
-        <div class="gal-ph"><img src="https://travel-maker-eg.github.io/media/gallery-cairo-2.jpg" alt="Apartment in Cairo" loading="lazy"></div>
-        <div class="gal-ph"><img src="https://travel-maker-eg.github.io/media/gallery-cairo-3.jpg" alt="Apartment in Cairo" loading="lazy"></div>
-      </div>
-      <div class="gal-row"><span class="gal-city">Alexandria</span>
-        <div class="gal-ph"><img src="https://travel-maker-eg.github.io/media/gallery-alexandria-1.jpg" alt="Apartment in Alexandria" loading="lazy"></div>
-        <div class="gal-ph"><img src="https://travel-maker-eg.github.io/media/gallery-alexandria-2.jpg" alt="Apartment in Alexandria" loading="lazy"></div>
-        <div class="gal-ph"><img src="https://travel-maker-eg.github.io/media/gallery-alexandria-3.jpg" alt="Apartment in Alexandria" loading="lazy"></div>
-      </div>
-      <div class="gal-row"><span class="gal-city">North Coast</span>
-        <div class="gal-ph"><img src="https://travel-maker-eg.github.io/media/gallery-northcoast-1.jpg" alt="Chalet on the North Coast" loading="lazy"></div>
-        <div class="gal-ph"><img src="https://travel-maker-eg.github.io/media/gallery-northcoast-2.jpg" alt="Chalet on the North Coast" loading="lazy"></div>
-        <div class="gal-ph"><img src="https://travel-maker-eg.github.io/media/gallery-northcoast-3.jpg" alt="Chalet on the North Coast" loading="lazy"></div>
-      </div>
+    <div class="gal-track" id="galTrack">
+      <div class="gal-slide"><img src="https://travel-maker-eg.github.io/media/gallery-cairo-1.jpg" alt="Apartment in Cairo" loading="lazy"><span class="gal-tag">Cairo</span></div>
+      <div class="gal-slide"><img src="https://travel-maker-eg.github.io/media/gallery-cairo-2.jpg" alt="Apartment in Cairo" loading="lazy"><span class="gal-tag">Cairo</span></div>
+      <div class="gal-slide"><img src="https://travel-maker-eg.github.io/media/gallery-cairo-3.jpg" alt="Apartment in Cairo" loading="lazy"><span class="gal-tag">Cairo</span></div>
+      <div class="gal-slide"><img src="https://travel-maker-eg.github.io/media/gallery-alexandria-1.jpg" alt="Apartment in Alexandria" loading="lazy"><span class="gal-tag">Alexandria</span></div>
+      <div class="gal-slide"><img src="https://travel-maker-eg.github.io/media/gallery-alexandria-2.jpg" alt="Apartment in Alexandria" loading="lazy"><span class="gal-tag">Alexandria</span></div>
+      <div class="gal-slide"><img src="https://travel-maker-eg.github.io/media/gallery-alexandria-3.jpg" alt="Apartment in Alexandria" loading="lazy"><span class="gal-tag">Alexandria</span></div>
+      <div class="gal-slide"><img src="https://travel-maker-eg.github.io/media/gallery-northcoast-1.jpg" alt="Chalet on the North Coast" loading="lazy"><span class="gal-tag">North Coast</span></div>
+      <div class="gal-slide"><img src="https://travel-maker-eg.github.io/media/gallery-northcoast-2.jpg" alt="Chalet on the North Coast" loading="lazy"><span class="gal-tag">North Coast</span></div>
+      <div class="gal-slide"><img src="https://travel-maker-eg.github.io/media/gallery-northcoast-3.jpg" alt="Chalet on the North Coast" loading="lazy"><span class="gal-tag">North Coast</span></div>
+    </div>
   </div>
 </section>
 
@@ -1121,24 +1117,38 @@ form.svc-mode .ov-body>div>.grp{display:none}
 })();
 </script>
 <style>
-.gal{padding:0}
 .gal-head{margin-bottom:18px}
 .gal-head h3{margin:6px 0 0;font-family:var(--serif);font-weight:500;font-size:26px;color:#fff;letter-spacing:-.01em}
-.gal-row{display:grid;grid-template-columns:110px repeat(3,1fr);gap:12px;align-items:center;padding:14px 0;border-top:1px solid rgba(255,255,255,.1)}
-.gal-row:first-of-type{border-top:0}
-.gal-city{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.7)}
-.gal-ph{overflow:hidden;border-radius:10px}
-.gal-ph img{display:block;width:100%;height:120px;object-fit:cover;transition:transform .6s ease}
-.gal-ph:hover img{transform:scale(1.04)}
+.gal-track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-ms-overflow-style:none;padding-bottom:4px}
+.gal-track::-webkit-scrollbar{display:none}
+.gal-slide{position:relative;flex:0 0 calc((100% - 24px) / 3);scroll-snap-align:start;border-radius:12px;overflow:hidden;background:#0d1a24}
+.gal-slide img{display:block;width:100%;height:210px;object-fit:cover;transition:transform .6s ease}
+.gal-slide:hover img{transform:scale(1.04)}
+.gal-tag{position:absolute;left:12px;bottom:10px;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#fff;background:rgba(9,28,38,.55);padding:5px 9px;border-radius:99px}
 html[data-theme="light"] .gal-head h3{color:#14283F}
-html[data-theme="light"] .gal-city{color:#6b7787}
-html[data-theme="light"] .gal-row{border-top-color:#e8ded2}
 @media(max-width:820px){
-  .gal-row{grid-template-columns:1fr 1fr 1fr;gap:8px;padding:10px 0}
-  .gal-city{grid-column:1 / -1;margin-bottom:2px}
-  .gal-ph img{height:92px}
+  .gal-slide{flex:0 0 82%}
+  .gal-slide img{height:170px}
   .gal-head h3{font-size:20px}
 }
 </style>
+<script>
+(function(){
+  var t=document.getElementById('galTrack'); if(!t) return;
+  var paused=false, timer=null;
+  function step(){
+    var s=t.querySelector('.gal-slide'); if(!s) return;
+    var w=s.getBoundingClientRect().width+12;
+    if(t.scrollLeft+t.clientWidth>=t.scrollWidth-4){ t.scrollTo({left:0,behavior:'smooth'}); }
+    else { t.scrollBy({left:w,behavior:'smooth'}); }
+  }
+  function start(){ if(timer) clearInterval(timer); timer=setInterval(function(){ if(!paused) step(); },5000); }
+  t.addEventListener('pointerenter',function(){ paused=true; });
+  t.addEventListener('pointerleave',function(){ paused=false; });
+  t.addEventListener('touchstart',function(){ paused=true; },{passive:true});
+  t.addEventListener('touchend',function(){ setTimeout(function(){ paused=false; },4000); },{passive:true});
+  start();
+})();
+</script>
 </body>
 </html>
