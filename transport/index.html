@@ -1081,7 +1081,7 @@ form.svc-mode .ov-body>div>.grp{display:none}
     document.body.style.overflow='hidden';
   }
   function clear(){
-    cur=null; pendingRef=null; var _sr=document.getElementById('sum-ref-row'); if(_sr) _sr.style.display='none';
+    cur=null; pendingRef=null; if(form) form.classList.remove('svc-done'); var _sr=document.getElementById('sum-ref-row'); if(_sr) _sr.style.display='none';
     form.classList.remove('svc-mode');
     Array.prototype.forEach.call(panes.querySelectorAll('.svc-pane'),function(x){ x.classList.remove('on'); });
     if(sumBox) sumBox.innerHTML=DEF.sum;
@@ -1177,7 +1177,9 @@ form.svc-mode .ov-body>div>.grp{display:none}
         if(err) err.classList.remove('on');
         pendingRef=pendingRef||newRef();
         showRef(pendingRef);
-        p.classList.add('step2');
+        if(form) form.classList.add('svc-done');
+        if(title) title.textContent=L('Your request number')+': '+pendingRef;
+        send();
         var f=p.querySelector('.s2 input, .s2 select'); if(f) f.focus();
       });
     });
@@ -1254,6 +1256,13 @@ html[data-theme="light"] .nav.open{background:rgba(8,10,12,.55)}
 .pickup input{accent-color:#f17724}
 .pane-send{width:100%;justify-content:center;margin:6px 0 4px}
 @media(max-width:760px){.pane-strip img{height:74px}}
+</style>
+<style>
+#bookform.svc-done .ov-body>div:first-child{display:none}
+#bookform.svc-done .ov-body{grid-template-columns:1fr}
+#bookform.svc-done .ov-head p{display:none}
+#bookform.svc-done .ov-head h3{font-size:26px;letter-spacing:-.01em}
+@media(max-width:760px){#bookform.svc-done .ov-head h3{font-size:21px}}
 </style>
 </body>
 </html>
