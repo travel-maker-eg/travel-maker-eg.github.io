@@ -513,7 +513,7 @@ html:not([data-theme="light"]) .lpop{background:#10161a;color:#fff;border-color:
   <div class="intro-veil"></div>
 
   <header class="intro-nav">
-    <a class="ibrand" href="#top" aria-label="Travel Maker"><img src="https://travel-maker-eg.github.io/media/logo-dark.png" alt="Travel Maker" width="95" height="26"></a>
+    <a class="ibrand" href="/preview/intro/" aria-label="Travel Maker"><img src="https://travel-maker-eg.github.io/media/logo-dark.png" alt="Travel Maker" width="95" height="26"></a>
     <div class="iright">
       <a class="iico" href="https://wa.me/201044344942" target="_blank" rel="noopener" aria-label="WhatsApp">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.5a8.4 8.4 0 0 0-7.2 12.7L3.6 20.5l4.4-1.1A8.4 8.4 0 1 0 12 3.5Zm4.6 11.7c-.2.5-1.1 1-1.6 1.1-.4.1-1 .1-1.6-.1a9 9 0 0 1-4.6-4c-.4-.7-.7-1.4-.6-2 .1-.6.5-1 .8-1.2.2-.2.4-.2.6-.2h.5c.2 0 .3.1.4.4l.6 1.4c.1.2 0 .4-.1.5l-.4.5c-.1.2-.2.3 0 .6.4.7 1.4 1.6 2.1 1.9.3.1.4.1.6-.1l.6-.6c.2-.2.3-.1.5 0l1.4.7c.2.1.3.2.3.3 0 .2 0 .5-.1.8Z"/></svg>
@@ -598,7 +598,7 @@ html:not([data-theme="light"]) .lpop{background:#10161a;color:#fff;border-color:
   <div class="veil"></div>
 
   <header class="nav">
-    <a class="brand" href="#top"><img src="https://travel-maker-eg.github.io/media/logo-dark.png" alt="Travel Maker"></a>
+    <a class="brand" href="/preview/intro/"><img src="https://travel-maker-eg.github.io/media/logo-dark.png" alt="Travel Maker"></a>
     <span class="sep"></span>
     <nav class="links">
       <a class="on" href="#top">Home</a>
@@ -1818,7 +1818,7 @@ html[data-theme="light"] .nav.open{background:rgba(8,10,12,.55)}
   }
 
   /* ----- date range calendar ----- */
-  function calFor(inEl,outEl,host,labIn,labOut){
+  function calFor(inEl,outEl,host,labIn,labOut,host2){
     var pop=document.createElement('div'); pop.className='lpop lcalpop'; pop.hidden=true; document.body.appendChild(pop);
     var cur=new Date(today.getFullYear(),today.getMonth(),1);
     var start=piso(inEl.value), end=piso(outEl.value);
@@ -1879,7 +1879,7 @@ html[data-theme="light"] .nav.open{background:rgba(8,10,12,.55)}
       commit(); render(); place();
       if(end){ pop.hidden=true; }
     });
-    document.addEventListener('click',function(e){ if(!pop.hidden && e.target.isConnected && !pop.contains(e.target) && !host.contains(e.target)) pop.hidden=true; });
+    document.addEventListener('click',function(e){ if(!pop.hidden && e.target.isConnected && !pop.contains(e.target) && !host.contains(e.target) && !(host2&&host2.contains(e.target))) pop.hidden=true; });
     host.addEventListener('click',function(e){
       if(e.target.closest('.tpop,.ipop,#q-trav,#i-trav')) return;
       e.preventDefault(); if(pop.hidden) open(); else pop.hidden=true;
@@ -1897,7 +1897,7 @@ html[data-theme="light"] .nav.open{background:rgba(8,10,12,.55)}
     if(qi&&qo){
       qi.style.pointerEvents='none'; qo.style.pointerEvents='none';
       var g1=qi.closest('.sg'), g2=qo.closest('.sg');
-      if(g1&&g2){ var c1=calFor(qi,qo,g1,document.getElementById('qv-in'),document.getElementById('qv-out'));
+      if(g1&&g2){ var c1=calFor(qi,qo,g1,document.getElementById('qv-in'),document.getElementById('qv-out'),g2);
         g2.addEventListener('click',function(e){ if(!e.target.closest('.lpop')) c1.ensure(); }); }
     }
   })();
@@ -1910,7 +1910,7 @@ html[data-theme="light"] .nav.open{background:rgba(8,10,12,.55)}
     if(ii&&io){
       ii.style.pointerEvents='none'; io.style.pointerEvents='none';
       var f1=ii.closest('.ifield'), f2=io.closest('.ifield');
-      if(f1&&f2){ var c2=calFor(ii,io,f1,document.getElementById('i-in-v'),document.getElementById('i-out-v'));
+      if(f1&&f2){ var c2=calFor(ii,io,f1,document.getElementById('i-in-v'),document.getElementById('i-out-v'),f2);
         f2.addEventListener('click',function(e){ if(!e.target.closest('.lpop')) c2.ensure(); }); }
     }
   })();
