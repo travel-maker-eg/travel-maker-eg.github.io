@@ -651,6 +651,7 @@ footer{max-width:var(--w);margin:64px auto 0;padding:0 40px 40px}
               <div><i>Trip</i><span id="sum-trip">Cairo · dates to pick</span></div>
               <div><i>Travellers</i><span id="sum-trav">2 adults</span></div>
               <div><i>Needs</i><span id="sum-need">Accommodation only</span></div>
+              <div id="sum-bud-row" style="display:none"><i>Budget</i><span id="sum-bud"></span></div>
             </div>
             <div class="how">
               <i>How it works</i>
@@ -851,6 +852,8 @@ footer{max-width:var(--w);margin:64px auto 0;padding:0 40px 40px}
     var t=trips();
     var need = bAcc.value==='No accommodation needed' ? 'No stay' : bAcc.value;
     sumNeed.textContent = need + (t.length ? ' · '+t.join(', ') : '');
+    var sb=$('sum-bud'), sbr=$('sum-bud-row');
+    if(sb){ var bv=bBud?String(bBud.value||'').trim():''; if(bv){ sb.textContent=bv; if(sbr) sbr.style.display=''; } else { if(sbr) sbr.style.display='none'; } }
   }
 
   function openBook(o){
@@ -1128,8 +1131,8 @@ form.svc-mode .ov-body>div>.grp{display:none}
   function iso2dm(v){ if(!v) return ''; var a=String(v).split('-'); return a.length===3?(a[2]+'/'+a[1]+'/'+a[0].slice(2)):v; }
   function short(d){ if(!d) return ''; var a=String(d).replace(/-/g,'/').split('/');
     if(a.length<3) return d;
-    var y=a[0], m=a[1], day=a[2];
-    if(y.length===2||y.length===4){ } else { day=a[0]; m=a[1]; y=a[2]; }
+    var day,m;
+    if(a[0].length===4){ m=a[1]; day=a[2]; } else { day=a[0]; m=a[1]; }
     return (+day)+' '+MON[(+m)-1]; }
   function svcSync(){
     if(!cur) return; var p=paneOf(cur); if(!p) return;
@@ -1154,6 +1157,8 @@ form.svc-mode .ov-body>div>.grp{display:none}
       else need='Venue'+(val(p,'Group type')?' · '+val(p,'Group type'):'');
       sumNeed.textContent=need;
     }
+    var bud=val(p,'Estimated budget'), sb=document.getElementById('sum-bud'), sbr=document.getElementById('sum-bud-row');
+    if(sb){ if(bud){ sb.textContent=bud; if(sbr) sbr.style.display=''; } else { if(sbr) sbr.style.display='none'; } }
   }
   function fillDist(p){
     var d=p.querySelector('[data-f="District"]'); if(!d||d.tagName!=='SELECT') return;
@@ -1175,9 +1180,7 @@ form.svc-mode .ov-body>div>.grp{display:none}
     if(live) live.style.display='';
     if(done) done.classList.remove('on');
     if(err) err.classList.remove('on');
-    if(sumTrip) sumTrip.textContent=(val(p,'Location')||'Cairo')+' · '+(svc==='transport'?'date to pick':'dates to pick');
-    if(sumTrav) sumTrav.textContent='2 adults';
-    if(sumNeed) sumNeed.textContent=COPY[svc].k+' only';
+    svcSync();
     ov.classList.add('open'); ov.setAttribute('aria-hidden','false');
     document.body.style.overflow='hidden';
   }
