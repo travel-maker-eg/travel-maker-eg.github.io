@@ -1038,7 +1038,7 @@ form.svc-mode .ov-body>div>.grp{display:none}
   var REQ_EMAIL='minaadel18497@gmail.com';
   window.TMpost=function(subject,lines){
     var box=document.getElementById('bk-sent'), box2=document.getElementById('bk-sent2');
-    function set(t){ if(box) box.textContent=t; if(box2) box2.textContent=t; }
+    function set(t,hide2){ if(box) box.textContent=t; if(box2){ box2.textContent=t; box2.style.display=hide2?'none':''; } }
     set(L('Sending the request to the team…'));
     var cust='';
     Array.prototype.forEach.call(lines,function(l){ var m=/^(Email|E-mail|\u0627\u0644\u0625\u064a\u0645\u064a\u0644)\s*:\s*(.+)$/.exec(l); if(m&&!cust) cust=m[2].trim(); });
@@ -1047,7 +1047,7 @@ form.svc-mode .ov-body>div>.grp{display:none}
     if(cust){ payload.email=cust; payload._cc=cust; }
     fetch('https://formsubmit.co/ajax/'+REQ_EMAIL,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload)})
       .then(function(r){ return r.json(); })
-      .then(function(j){ var ok=j&&String(j.success)==='true'; set(ok?L('The request reached the team. Keep the reference for follow-up.'):L('The automatic send did not go through. Send it on WhatsApp so it reaches the team.')); })
+      .then(function(j){ var ok=j&&String(j.success)==='true'; set(ok?L('The request reached the team. Keep the reference for follow-up.'):L('The automatic send did not go through. Send it on WhatsApp so it reaches the team.'),ok); })
       .catch(function(){ set(L('The automatic send did not go through. Send it on WhatsApp so it reaches the team.')); });
   };
   function svcSync(){
