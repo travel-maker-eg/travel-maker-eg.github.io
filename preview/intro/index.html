@@ -345,8 +345,8 @@ footer{max-width:var(--w);margin:64px auto 0;padding:0 40px 40px}
   background:linear-gradient(180deg,rgba(6,8,10,.76) 0%,rgba(6,8,10,.32) 30%,rgba(6,8,10,.48) 62%,rgba(6,8,10,.95) 100%),
              linear-gradient(90deg,rgba(6,8,10,.74) 0%,rgba(6,8,10,.16) 54%,rgba(6,8,10,.5) 100%)}
 .intro-nav{position:relative;z-index:3;display:flex;align-items:center;gap:14px;padding:24px 40px}
-.intro-nav .ibrand{display:flex;align-items:center}
-.intro-nav .ibrand img{height:26px;width:auto;filter:brightness(0) invert(1);opacity:.95}
+.intro-nav .ibrand{display:flex;align-items:center;flex:none}
+.intro-nav .ibrand img{height:26px;width:auto;max-height:26px;max-width:180px;filter:brightness(0) invert(1);opacity:.95}
 .intro-nav .iright{margin-inline-start:auto;display:flex;align-items:center;gap:10px}
 .intro-nav .iico{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.26);
   display:grid;place-items:center;color:#fff;text-decoration:none}
@@ -475,7 +475,7 @@ html[data-theme="light"] .ifield .ilbl{color:#8a8078}
   <div class="intro-veil"></div>
 
   <header class="intro-nav">
-    <a class="ibrand" href="#top" aria-label="Travel Maker"><img src="https://travel-maker-eg.github.io/media/logo-dark.png" alt="Travel Maker"></a>
+    <a class="ibrand" href="#top" aria-label="Travel Maker"><img src="https://travel-maker-eg.github.io/media/logo-dark.png" alt="Travel Maker" width="95" height="26"></a>
     <div class="iright">
       <a class="iico" href="https://wa.me/201044344942" target="_blank" rel="noopener" aria-label="WhatsApp">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.5a8.4 8.4 0 0 0-7.2 12.7L3.6 20.5l4.4-1.1A8.4 8.4 0 1 0 12 3.5Zm4.6 11.7c-.2.5-1.1 1-1.6 1.1-.4.1-1 .1-1.6-.1a9 9 0 0 1-4.6-4c-.4-.7-.7-1.4-.6-2 .1-.6.5-1 .8-1.2.2-.2.4-.2.6-.2h.5c.2 0 .3.1.4.4l.6 1.4c.1.2 0 .4-.1.5l-.4.5c-.1.2-.2.3 0 .6.4.7 1.4 1.6 2.1 1.9.3.1.4.1.6-.1l.6-.6c.2-.2.3-.1.5 0l1.4.7c.2.1.3.2.3.3 0 .2 0 .5-.1.8Z"/></svg>
