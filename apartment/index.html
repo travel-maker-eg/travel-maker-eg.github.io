@@ -604,6 +604,7 @@ footer{max-width:var(--w);margin:64px auto 0;padding:0 40px 40px}
               </ol>
             </div>
             <a class="pill wa2" id="bk-wa2" href="https://wa.me/201044344942" target="_blank" rel="noopener">Send WhatsApp</a>
+            <p class="sent2" id="bk-sent2"></p>
             <button class="pill send" type="submit">Send request
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
             </button>
@@ -1036,8 +1037,8 @@ form.svc-mode .ov-body>div>.grp{display:none}
     return (+day)+' '+L(MON[(+m)-1]); }
   var REQ_EMAIL='minaadel18497@gmail.com';
   window.TMpost=function(subject,lines){
-    var box=document.getElementById('bk-sent');
-    function set(t){ if(box) box.textContent=t; }
+    var box=document.getElementById('bk-sent'), box2=document.getElementById('bk-sent2');
+    function set(t){ if(box) box.textContent=t; if(box2) box2.textContent=t; }
     set(L('Sending the request to the team…'));
     var cust='';
     Array.prototype.forEach.call(lines,function(l){ var m=/^(Email|E-mail|\u0627\u0644\u0625\u064a\u0645\u064a\u0644)\s*:\s*(.+)$/.exec(l); if(m&&!cust) cust=m[2].trim(); });
@@ -1156,6 +1157,7 @@ form.svc-mode .ov-body>div>.grp{display:none}
         if(ss) ss.textContent=v; if(rr) rr.style.display=v?'':'none'; }
       _row('sum-name-row','sum-name',(_gv('First name')+' '+_gv('Last name')).trim());
       _row('sum-phone-row','sum-phone',_gv('Phone'));
+      var _pnum=document.getElementById('sum-phone'); if(_pnum) _pnum.setAttribute('dir','ltr');
       _row('sum-email-row','sum-email',_gv('Email (optional)'));
       if(err) err.classList.remove('on');
       var _w2=document.getElementById('bk-wa2');
@@ -1314,6 +1316,8 @@ form.svc-mode .rail .pill.send{display:none}
 #bookform.svc-sent .rail .pill.wa2{display:inline-flex}
 #bookform.svc-sent .rail #bk-err{display:none!important}
 #bookform.svc-sent .rail .how{opacity:.9}
+.rail .sent2{display:none;margin:10px 0 0;font-size:12px;line-height:1.5;color:#7d7168}
+#bookform.svc-sent .rail .sent2{display:block}
 .svc-pane.step2 .svc-price{display:none}
 .svc-pane .step-next{background:var(--accent,#f17724);color:#fff;border:0;border-radius:999px;padding:12px 18px;font-weight:600;cursor:pointer}
 </style>
