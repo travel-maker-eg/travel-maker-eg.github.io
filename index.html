@@ -557,7 +557,6 @@ footer{max-width:var(--w);margin:64px auto 0;padding:0 40px 40px}
   </div>
   <div class="fcopy">
     <span>© 2026 Travel Maker · Cairo · Alexandria · North Coast · El Gouna</span>
-    <span><a href="/preview/destinations/">Destinations</a> · <a href="/apartment/">Apartments</a> · <a href="/transport/">Transport</a> · <a href="/venue/">Venues</a></span>
   </div>
 </footer>
 <div class="ov" id="ov" aria-hidden="true">
@@ -912,6 +911,9 @@ footer{max-width:var(--w);margin:64px auto 0;padding:0 40px 40px}
   }
 
   if(form){
+    form.addEventListener('input',syncSum);
+    form.addEventListener('change',syncSum);
+    setInterval(syncSum,800);
     form.addEventListener('submit',function(e){
       e.preventDefault();
       if(!bName.value.trim() || !bPhone.value.trim() || !bArr.value || !bDep.value){
