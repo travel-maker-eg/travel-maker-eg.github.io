@@ -1117,7 +1117,8 @@ html:not([data-theme="light"]) .lpop{background:#10161a;color:#fff;border-color:
     var a=bArr.value, b=bDep.value;
     var AR=(document.documentElement.lang==='ar'), DD=(window.TMDICT&&window.TMDICT.ar)||{};
     var AL=function(s){ return (AR&&DD[s]!==undefined)?DD[s]:s; };
-    var when = (a&&b) ? (short(a)+(AR?' لحد ':' to ')+short(b)) : (a ? short(a)+' · '+AL('out to pick') : AL('dates to pick'));
+    var sd=function(x){ var s=short(x); return AR? s.replace(/[A-Za-z]{3,}/g,function(m){ return AL(m); }) : s; };
+    var when = (a&&b) ? (sd(a)+(AR?' لحد ':' to ')+sd(b)) : (a ? sd(a)+' · '+AL('out to pick') : AL('dates to pick'));
     sumTrip.textContent = bDest.value+' · '+when;
     var ad=+bAd.value||2, kd=+bKid.value||0;
     sumTrav.textContent = ad+' '+AL(ad===1?'adult':'adults')+(kd ? ' · '+kd+' '+AL(kd===1?'child':'children') : '');
