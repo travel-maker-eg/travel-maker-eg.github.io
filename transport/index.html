@@ -567,9 +567,9 @@ footer{max-width:var(--w);margin:64px auto 0;padding:0 40px 40px}
           <div id="bk-live">
             <h5>Your request</h5>
             <div class="sum">
-              <div><i>Trip</i><span id="sum-trip">Cairo · dates to pick</span></div>
-              <div><i>Travellers</i><span id="sum-trav">2 adults</span></div>
-              <div><i>Needs</i><span id="sum-need">Accommodation only</span></div>
+              <div><i>Trip</i><span id="sum-trip">—</span></div>
+              <div><i>Travellers</i><span id="sum-trav">—</span></div>
+              <div><i>Needs</i><span id="sum-need">—</span></div>
               <div id="sum-bud-row" style="display:none"><i>Budget</i><span id="sum-bud"></span></div>
             </div>
             <div class="how">
@@ -1082,7 +1082,7 @@ form.svc-mode .ov-body>div>.grp{display:none}
     var a=document.getElementById('q-a'), k=document.getElementById('q-k');
     setF('Location', d?d.value:''); setF('Check in', i?iso2dm(i.value):''); setF('Check out', o?iso2dm(o.value):''); setF('Date', i?iso2dm(i.value):'');
     setF('Adults', a?a.textContent.trim():''); setF('Children', k?k.textContent.trim():'');
-    if(i&&i.value||o&&o.value||(d&&d.value&&d.value!=='Cairo')){ svcSync(); }
+    svcSync();
   }
   document.addEventListener('click',function(e){
     var el=e.target.closest?e.target.closest('[data-svc]'):null;
@@ -1102,6 +1102,7 @@ form.svc-mode .ov-body>div>.grp{display:none}
   });
   ov.addEventListener('click',function(e){ if(e.target.hasAttribute&&e.target.hasAttribute('data-close')) setTimeout(clear,0); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape') setTimeout(clear,0); });
+  (function(){ if(!pageSvc) return; var s=cur; cur=pageSvc; svcSync(); cur=s; })();
 })();
 </script>
 </body>
