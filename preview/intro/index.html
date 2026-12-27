@@ -1115,13 +1115,15 @@ html:not([data-theme="light"]) .lpop{background:#10161a;color:#fff;border-color:
   function syncSum(){
     if(!sumTrip) return;
     var a=bArr.value, b=bDep.value;
-    var when = (a&&b) ? (short(a)+' to '+short(b)) : (a ? short(a)+' · departure to pick' : 'dates to pick');
+    var AR=(document.documentElement.lang==='ar'), DD=(window.TMDICT&&window.TMDICT.ar)||{};
+    var AL=function(s){ return (AR&&DD[s]!==undefined)?DD[s]:s; };
+    var when = (a&&b) ? (short(a)+(AR?' لحد ':' to ')+short(b)) : (a ? short(a)+' · '+AL('out to pick') : AL('dates to pick'));
     sumTrip.textContent = bDest.value+' · '+when;
     var ad=+bAd.value||2, kd=+bKid.value||0;
-    sumTrav.textContent = ad+' adult'+(ad===1?'':'s')+(kd ? ' · '+kd+' child'+(kd===1?'':'ren') : '');
+    sumTrav.textContent = ad+' '+AL(ad===1?'adult':'adults')+(kd ? ' · '+kd+' '+AL(kd===1?'child':'children') : '');
     var t=trips();
-    var need = bAcc.value==='No accommodation needed' ? 'No stay' : bAcc.value;
-    sumNeed.textContent = need + (t.length ? ' · '+t.join(', ') : '');
+    var need = AL(bAcc.value);
+    sumNeed.textContent = need + (t.length ? ' · '+t.map(AL).join(', ') : '');
     var sb=$('sum-bud'), sbr=$('sum-bud-row');
     if(sb){ var bv=bBud?String(bBud.value||'').trim():''; if(bv){ sb.textContent=bv; if(sbr) sbr.style.display=''; } else { if(sbr) sbr.style.display='none'; } }
   }
