@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -10,7 +10,7 @@
 <link rel="icon" href="https://travel-maker-eg.github.io/icons/favicon-32.png" sizes="32x32">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="hero-desktop.webp" media="(min-width:761px)" fetchpriority="high">
 <link rel="preload" as="image" href="hero-mobile.webp" media="(max-width:760px)" fetchpriority="high">
 <style>
@@ -20,20 +20,35 @@
     --dk:#0c0e10;
     --disp:'Anton','Arial Narrow',Impact,sans-serif;
     --sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;
+    --sans-ar:'Tajawal','Segoe UI',system-ui,sans-serif;
   }
   *{box-sizing:border-box}
   html,body{margin:0;height:100%}
   body{background:var(--dk);color:#fff;font-family:var(--sans);-webkit-font-smoothing:antialiased}
+  html[dir="rtl"] body{font-family:var(--sans-ar)}
   .page{min-height:100dvh;display:flex;flex-direction:column}
 
   /* ---------- stage ---------- */
   .stage{position:relative;flex:1 1 auto;min-height:0;display:flex;flex-direction:column;isolation:isolate;overflow:hidden}
   .bg{position:absolute;inset:0;z-index:-2}
+  .bg picture{display:block;width:100%;height:100%}
   .bg img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+  html[dir="rtl"] .bg picture{transform:scaleX(-1)}
   .bg::after{content:"";position:absolute;inset:0;
     background:
       linear-gradient(to bottom,rgba(8,12,20,.34) 0%,rgba(8,12,20,.08) 24%,rgba(8,12,20,0) 44%),
       linear-gradient(to top,rgba(6,9,14,.86) 0%,rgba(6,9,14,.55) 22%,rgba(6,9,14,.18) 42%,rgba(6,9,14,0) 58%)}
+
+  /* ---------- language switch ---------- */
+  .langsw{position:absolute;top:clamp(12px,2.2vh,24px);right:clamp(12px,2vw,24px);z-index:6;
+    display:flex;align-items:center;gap:5px}
+  html[dir="rtl"] .langsw{right:auto;left:clamp(12px,2vw,24px)}
+  .langsw button{font-family:var(--sans);background:transparent;border:1px solid rgba(255,255,255,.3);
+    color:#fff;border-radius:999px;padding:6px 10px;font-size:11px;line-height:1;cursor:pointer;
+    letter-spacing:.02em;transition:background .15s ease,color .15s ease,border-color .15s ease}
+  .langsw button:hover{border-color:rgba(255,255,255,.6)}
+  .langsw button.on{background:#fff;color:#111;border-color:#fff}
+  .langsw button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
   /* ---------- top: brand + headline ---------- */
   .top{padding:clamp(16px,2.6vh,30px) 20px 0;text-align:center}
@@ -42,6 +57,7 @@
   .arc{display:block;width:min(900px,88vw);height:auto;margin:clamp(2px,.8vh,12px) auto 0;overflow:visible}
   .arc text{font-family:var(--disp);font-size:61px;letter-spacing:.6px;fill:#fff;
     filter:drop-shadow(0 2px 14px rgba(6,10,18,.55))}
+  html[dir="rtl"] .arc text{font-family:var(--sans-ar);font-weight:700;letter-spacing:0}
 
   /* ---------- bottom: features, promise, cta ---------- */
   .bottom{margin-top:auto;padding:0 clamp(14px,4vw,40px) clamp(12px,2vh,22px);text-align:center}
@@ -49,6 +65,8 @@
     gap:0;margin:0 auto clamp(12px,2vh,20px);padding:0;max-width:960px}
   .features li{flex:1 1 0;min-width:0;padding:0 clamp(8px,1.8vw,26px);border-left:1px solid rgba(255,255,255,.22)}
   .features li:first-child{border-left:0}
+  html[dir="rtl"] .features li{border-left:0;border-right:1px solid rgba(255,255,255,.22)}
+  html[dir="rtl"] .features li:first-child{border-right:0}
   .ico{width:clamp(38px,4.6vh,46px);height:clamp(38px,4.6vh,46px);margin:0 auto clamp(7px,1.2vh,10px);
     border:1px solid rgba(255,255,255,.6);border-radius:50%;display:grid;place-items:center;
     background:rgba(10,14,20,.30);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
@@ -57,9 +75,14 @@
     text-transform:uppercase;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.55)}
   .lbl b{display:block;font-weight:600}
   .lbl span{display:block;font-weight:400;opacity:.74;letter-spacing:.1em;font-size:.92em}
+  html[dir="rtl"] .lbl{text-transform:none;letter-spacing:0;font-size:clamp(11px,1.32vh,12.5px);line-height:1.5}
+  html[dir="rtl"] .lbl b{font-weight:700}
+  html[dir="rtl"] .lbl span{letter-spacing:0;font-size:.88em}
+  html[dir="rtl"] .lbl b:empty{display:none}
   .promise{margin:0 auto clamp(10px,1.8vh,16px);max-width:640px;
     font-size:clamp(13.5px,1.8vh,17.5px);font-weight:500;line-height:1.45;letter-spacing:.005em;
     text-shadow:0 2px 18px rgba(0,0,0,.65)}
+  html[dir="rtl"] .promise{letter-spacing:0;line-height:1.6}
   .cta{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:#14181c;
     font-weight:700;font-size:clamp(12px,1.5vh,14px);letter-spacing:.1em;text-transform:uppercase;
     padding:clamp(11px,1.5vh,14px) clamp(22px,2.6vw,30px);border-radius:999px;text-decoration:none;
@@ -67,6 +90,8 @@
   .cta:hover{transform:translateY(-1px);box-shadow:0 12px 34px rgba(241,119,36,.38)}
   .cta:focus-visible{outline:2px solid #fff;outline-offset:3px}
   .cta svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  html[dir="rtl"] .cta{letter-spacing:0;text-transform:none;font-size:clamp(13px,1.6vh,15px);flex-direction:row-reverse}
+  html[dir="rtl"] .cta svg{transform:scaleX(-1)}
 
   /* ---------- contact bar ---------- */
   .bar{flex:0 0 auto;background:var(--dk);border-top:1px solid rgba(255,255,255,.10);
@@ -76,6 +101,7 @@
   .bar a{display:inline-flex;align-items:center;gap:10px;color:#ece8e2;text-decoration:none;
     font-size:clamp(11.5px,1.45vh,13.5px);letter-spacing:.02em}
   .bar a:hover{color:#fff}
+  html[dir="rtl"] .bar a{letter-spacing:0}
   .bi{width:23px;height:23px;flex:0 0 auto;border:1px solid rgba(255,255,255,.45);border-radius:50%;
     display:grid;place-items:center}
   .bi svg{width:12px;height:12px;stroke:#fff;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
@@ -88,11 +114,19 @@
     .features{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2.6vh,22px) 0;max-width:420px}
     .features li{padding:0 6px}
     .features li:nth-child(3){border-left:0}
+    html[dir="rtl"] .features li:nth-child(3){border-right:0}
+    html[dir="rtl"] .features li:nth-child(odd){border-right:0}
     .promise{max-width:34ch;font-size:clamp(13.5px,1.9vh,16px)}
+    html[dir="rtl"] .promise{max-width:30ch}
     .bar{gap:18px}
+    .langsw button{padding:5px 8px;font-size:10px}
+  }
+  @media (max-height:640px){
+    .bg img{object-position:50% 34%}
   }
   @media (max-width:380px){
     .lbl{font-size:9px;letter-spacing:.1em}
+    html[dir="rtl"] .lbl{font-size:10.5px;letter-spacing:0}
   }
   @media (max-height:830px) and (min-width:761px){
     .bg img{object-position:50% 20%}
@@ -112,18 +146,26 @@
     <div class="bg">
       <picture>
         <source media="(max-width:760px)" srcset="hero-mobile.webp" width="941" height="1956">
-        <img src="hero-desktop.webp" width="1672" height="1129"
+        <img src="hero-desktop.webp" width="1672" height="1129" id="heroImg"
+             data-alt-en="A man in a suit stands at dusk on a lit path that forks toward tall panels showing a Nile-view apartment, a car with a driver, a rooftop table and a lit riverboat."
+             data-alt-ar="راجل بالبدلة واقف وقت المغرب على ممشى منوّر بيتفرع لبوابات طويلة فيها شقة على النيل، وعربية بسواق، وترابيزة على السطح، وباخرة منوّرة على النيل."
              alt="A man in a suit stands at dusk on a lit path that forks toward tall panels showing a Nile-view apartment, a car with a driver, a rooftop table and a lit riverboat."
              fetchpriority="high" decoding="async">
       </picture>
     </div>
 
+    <div class="langsw" role="group" aria-label="Language">
+      <button type="button" data-lang="en" class="on">EN</button>
+      <button type="button" data-lang="ar">عربي</button>
+    </div>
+
     <div class="top">
       <img class="logo" src="logo.png" alt="Travel Maker" width="511" height="140">
-      <h1 class="vh">Confused about choosing the right stay?</h1>
+      <h1 class="vh" id="headlineText" data-en="Confused about choosing the right stay?" data-ar="محتار تختار إقامتك فين؟">Confused about choosing the right stay?</h1>
       <svg class="arc" viewBox="0 0 1200 210" role="img" aria-hidden="true" focusable="false">
         <path id="arcPath" d="M80 185 Q600 28 1120 185" fill="none"/>
-        <text><textPath href="#arcPath" startOffset="50%" text-anchor="middle">CONFUSED ABOUT CHOOSING THE RIGHT STAY?</textPath></text>
+        <text id="arcText"><textPath href="#arcPath" startOffset="50%" text-anchor="middle">CONFUSED ABOUT CHOOSING THE RIGHT STAY?</textPath></text>
+        <g id="arcWords"></g>
       </svg>
     </div>
 
@@ -131,40 +173,161 @@
       <ul class="features">
         <li>
           <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3.5" width="14" height="13" rx="1.6"/><path d="M9 7h2M13 7h2M9 10.5h2M13 10.5h2"/><path d="M2.5 20.5c1.7-1.3 3.3-1.3 5 0s3.3 1.3 5 0 3.3-1.3 5 0"/></svg></span>
-          <span class="lbl"><b>Nile-view</b><b>apartments</b><span>Checked before arrival</span></span>
+          <span class="lbl"><b data-en="Nile-view" data-ar="شقق على النيل">Nile-view</b><b data-en="apartments" data-ar="">apartments</b><span data-en="Checked before arrival" data-ar="بنراجعها قبل وصولك">Checked before arrival</span></span>
         </li>
         <li>
           <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16.6v-3.3l1.7-4A2 2 0 0 1 8.5 8.1h6.9a2 2 0 0 1 1.8 1.1l1.8 4.2v3.2"/><path d="M5 13.3h13.9"/><circle cx="7.6" cy="17" r="1.6"/><circle cx="16.4" cy="17" r="1.6"/><path d="M3.6 19.4h16.8"/></svg></span>
-          <span class="lbl"><b>Cars and</b><b>drivers</b><span>Airport and city to city</span></span>
+          <span class="lbl"><b data-en="Cars and" data-ar="عربيات وسواقين">Cars and</b><b data-en="drivers" data-ar="">drivers</b><span data-en="Airport and city to city" data-ar="من المطار ومن مدينة لمدينة">Airport and city to city</span></span>
         </li>
         <li>
           <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5v4.6a2 2 0 0 0 4 0V3.5"/><path d="M9 10.2V20.5"/><path d="M16.6 3.5c1.9 1.9 2.6 4.4 2.6 6.9 0 1.4-.9 2.2-2.6 2.2"/><path d="M16.6 12.6v7.9"/></svg></span>
-          <span class="lbl"><b>Rooftops</b><b>and tables</b><span>Venues arranged</span></span>
+          <span class="lbl"><b data-en="Rooftops" data-ar="أسطح وترابيزات">Rooftops</b><b data-en="and tables" data-ar="">and tables</b><span data-en="Venues arranged" data-ar="بنرتبها ونحجزها لك">Venues arranged</span></span>
         </li>
         <li>
           <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.4 4.6h15.2L12 13.3 4.4 4.6Z"/><path d="M12 13.3v7.1"/><path d="M8.6 20.4h6.8"/><circle cx="15.4" cy="8.7" r="1.15"/></svg></span>
-          <span class="lbl"><b>Nights</b><b>out</b><span>Planned for you</span></span>
+          <span class="lbl"><b data-en="Nights" data-ar="حفلات وخروجات">Nights</b><b data-en="out" data-ar="">out</b><span data-en="Planned for you" data-ar="بنرتبهالك">Planned for you</span></span>
         </li>
       </ul>
 
-      <p class="promise">One team, one thread, one price agreed before anything is paid.</p>
+      <p class="promise" data-en="One team, one thread, one price agreed before anything is paid." data-ar="فريق واحد، ومحادثة واحدة، وسعر واحد متفق عليه قبل أي دفع.">One team, one thread, one price agreed before anything is paid.</p>
 
-      <a class="cta" href="/">Enter the site
+      <a class="cta" href="/" data-aria-en="Enter the Travel Maker site" data-aria-ar="ادخل على موقع ترافيل ميكر" aria-label="Enter the Travel Maker site"><span data-en="Enter the site" data-ar="ادخل الموقع">Enter the site</span>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12h14"/><path d="M12.5 5.8 18.7 12l-6.2 6.2"/></svg>
       </a>
     </div>
   </main>
 
   <footer class="bar">
-    <a href="tel:+201044344942" aria-label="Call Travel Maker on +20 104 434 4942">
+    <a href="tel:+201044344942" data-aria-en="Call Travel Maker on +20 104 434 4942" data-aria-ar="اتصل بترافيل ميكر على +20 104 434 4942" aria-label="Call Travel Maker on +20 104 434 4942">
       <span class="bi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.6h2.8l1.5 3.9-2 1.5a11.4 11.4 0 0 0 5.1 5.1l1.5-2 3.9 1.5v2.8a2 2 0 0 1-2.2 2A16.3 16.3 0 0 1 4.6 5.8a2 2 0 0 1 2-2.2Z"/></svg></span>
-      +20 104 434 4942
+      <span dir="ltr">+20 104 434 4942</span>
     </a>
-    <a href="https://travel-maker-eg.github.io/" aria-label="Travel Maker website">
+    <a href="https://travel-maker-eg.github.io/" data-aria-en="Travel Maker website" data-aria-ar="موقع ترافيل ميكر" aria-label="Travel Maker website">
       <span class="bi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M3.4 12h17.2"/><path d="M12 3.4c2.5 2.4 3.8 5.4 3.8 8.6s-1.3 6.2-3.8 8.6c-2.5-2.4-3.8-5.4-3.8-8.6S9.5 5.8 12 3.4Z"/></svg></span>
-      travel-maker-eg.github.io
+      <span dir="ltr">travel-maker-eg.github.io</span>
     </a>
   </footer>
 </div>
+
+<script>
+(function(){
+  // Same switch as the rest of the site: key 'tm-lang', html lang/dir, .langsw buttons.
+  var KEY='tm-lang';
+  var TITLES={
+    en:'Travel Maker — Confused about choosing the right stay?',
+    ar:'ترافيل ميكر — شقق وعربيات وأماكن في مصر'
+  };
+  var AR_HEADLINE='محتار تختار إقامتك فين؟';
+  var EN_HEADLINE='CONFUSED ABOUT CHOOSING THE RIGHT STAY?';
+  function arFs(){ var w=window.innerWidth; return w<=360?54:(w<=760?64:68); }
+  var SVGNS='http://www.w3.org/2000/svg';
+
+  function arcTextEl(){ return document.getElementById('arcText'); }
+  function arcWordsEl(){ return document.getElementById('arcWords'); }
+
+  function buildEnArc(){
+    var tx=arcTextEl(), g=arcWordsEl(); if(!tx) return;
+    if(g) g.innerHTML='';
+    tx.innerHTML='';
+    var tp=document.createElementNS(SVGNS,'textPath');
+    tp.setAttribute('href','#arcPath');
+    tp.setAttribute('startOffset','50%');
+    tp.setAttribute('text-anchor','middle');
+    tp.textContent=EN_HEADLINE;
+    tx.appendChild(tp);
+  }
+
+  // Arabic cannot ride a textPath: the browser lays the glyphs out of order and unjoined.
+  // Place each word on the same arch instead, rotated to the curve, right to left.
+  function buildArArc(){
+    var tx=arcTextEl(), g=arcWordsEl(); var path=document.getElementById('arcPath');
+    if(!tx||!g||!path) return;
+    tx.innerHTML='';
+    var words=AR_HEADLINE.split(' ');
+    var fs=arFs();
+    var cv=document.createElement('canvas').getContext('2d');
+    cv.font='700 '+fs+'px Tajawal, "Segoe UI", sans-serif';
+    var ws=words.map(function(w){ return cv.measureText(w).width; });
+    var sp=fs*0.20;
+    var total=ws.reduce(function(a,b){return a+b;},0)+sp*(words.length-1);
+    var L=path.getTotalLength();
+    var s0=(L-total)/2;
+    g.innerHTML='';
+    var acc=0;
+    words.forEach(function(w,i){
+      var fromLeft=L-(s0+acc+ws[i]/2);
+      acc+=ws[i]+sp;
+      var p=path.getPointAtLength(fromLeft);
+      var a=path.getPointAtLength(Math.max(0,fromLeft-6));
+      var b=path.getPointAtLength(Math.min(L,fromLeft+6));
+      var ang=Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI;
+      var t=document.createElementNS(SVGNS,'text');
+      t.setAttribute('x',p.x.toFixed(1));
+      t.setAttribute('y',p.y.toFixed(1));
+      t.setAttribute('text-anchor','middle');
+      t.setAttribute('transform','rotate('+ang.toFixed(2)+' '+p.x.toFixed(1)+' '+p.y.toFixed(1)+')');
+      t.style.fontSize=fs+'px';
+      t.textContent=w;
+      g.appendChild(t);
+    });
+  }
+  var DESC={
+    en:'Furnished apartments, cars and drivers, venues and occasions across Egypt. One team, one thread, one price agreed before anything is paid.',
+    ar:'شقق مفروشة وعربيات بسواقين وأماكن للمناسبات في مصر. فريق واحد، ومحادثة واحدة، وسعر واحد متفق عليه قبل أي دفع.'
+  };
+
+  function setText(el,v){ if(v!==undefined && v!==null) el.textContent=v; }
+
+  window.TMsetLang=function(lang){
+    var ar = (lang==='ar');
+    document.documentElement.lang = ar ? 'ar' : 'en';
+    document.documentElement.dir  = ar ? 'rtl' : 'ltr';
+
+    Array.prototype.forEach.call(document.querySelectorAll('[data-en]'),function(el){
+      var v = ar ? el.getAttribute('data-ar') : el.getAttribute('data-en');
+      setText(el, v);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-aria-en]'),function(el){
+      var v = ar ? el.getAttribute('data-aria-ar') : el.getAttribute('data-aria-en');
+      if(v) el.setAttribute('aria-label', v);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-alt-en]'),function(el){
+      var v = ar ? el.getAttribute('data-alt-ar') : el.getAttribute('data-alt-en');
+      if(v) el.setAttribute('alt', v);
+    });
+
+    if(ar){ buildArArc(); } else { buildEnArc(); }
+
+    document.title = TITLES[ar?'ar':'en'];
+    var md=document.querySelector('meta[name="description"]');
+    if(md) md.setAttribute('content', DESC[ar?'ar':'en']);
+
+    Array.prototype.forEach.call(document.querySelectorAll('.langsw button'),function(b){
+      b.classList.toggle('on', b.getAttribute('data-lang')===lang);
+    });
+    try{ localStorage.setItem(KEY, lang); }catch(e){}
+  };
+
+  Array.prototype.forEach.call(document.querySelectorAll('.langsw button'),function(b){
+    b.addEventListener('click',function(){ window.TMsetLang(b.getAttribute('data-lang')); });
+  });
+
+  if(document.fonts && document.fonts.ready){
+    document.fonts.ready.then(function(){ if(document.documentElement.dir==='rtl') buildArArc(); });
+  }
+  var rz;
+  window.addEventListener('resize',function(){
+    clearTimeout(rz);
+    rz=setTimeout(function(){ if(document.documentElement.dir==='rtl') buildArArc(); },150);
+  });
+
+  var q=''; try{ q=new URLSearchParams(location.search).get('lang')||''; }catch(e){}
+  var start='en';
+  try{ start=localStorage.getItem(KEY)||'en'; }catch(e){}
+  if(q==='ar'||q==='en') start=q;
+  if(start==='ar'){ window.TMsetLang('ar'); }
+  else if(start!=='en'){ try{ localStorage.setItem(KEY,'en'); }catch(e){} }
+})();
+</script>
 </body>
 </html>
