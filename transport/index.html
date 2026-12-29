@@ -381,11 +381,12 @@ html:not([data-theme="light"]) .lpop{background:#10161a;color:#fff;border-color:
 @media(max-width:760px){ .lcalpop{width:calc(100vw - 20px)} .lgrids{gap:10px} }
 
 </style>
+<style>video.bg,video.intro-bg{display:block;background:#080a0b}</style>
 </head>
 <body>
 
 <div class="hero page" id="top">
-  <img class="bg on" src="https://travel-maker-eg.github.io/media/cars/egypt-hiace-front.jpg" alt="">
+  <video class="bg on" id="hero-vid" data-src="https://travel-maker-eg.github.io/media/video/airport.mp4" poster="https://travel-maker-eg.github.io/media/video/airport.jpg" muted loop playsinline preload="none" aria-hidden="true" disablepictureinpicture></video>
   <div class="veil"></div>
   <header class="nav">
     <a class="brand" href="/"><img src="https://travel-maker-eg.github.io/media/logo-dark.png" alt="Travel Maker"></a>
@@ -1364,8 +1365,6 @@ html[data-theme="light"] .nav.open{background:rgba(8,10,12,.55)}
     var d=new Date(+p[0],+p[1]-1,+p[2]); return isNaN(d.getTime())?null:d; }
   function fmt(d){ if(!d) return ''; var m=isAr()?MAR[d.getMonth()]:MEN[d.getMonth()].slice(0,3); return d.getDate()+' '+m; }
   var today=new Date(); today.setHours(0,0,0,0);
-  var RES=[];
-  document.addEventListener('click',function(){ setTimeout(function(){ for(var i=0;i<RES.length;i++){ try{ RES[i](); }catch(e){} } },90); });
 
   /* ----- destination menu ----- */
   function destMenu(sel,btn){
@@ -1397,7 +1396,6 @@ html[data-theme="light"] .nav.open{background:rgba(8,10,12,.55)}
     btn.textContent=lbl();
     sel.parentNode.insertBefore(btn,sel); sel.style.display='none';
     sel.addEventListener('change',function(){ btn.textContent=lbl(); });
-    RES.push(function(){ btn.textContent=lbl(); });
     destMenu(sel,btn);
   }
 
@@ -1470,7 +1468,6 @@ html[data-theme="light"] .nav.open{background:rgba(8,10,12,.55)}
     });
     window.addEventListener('resize',function(){ pop.hidden=true; });
     syncLabels();
-    RES.push(syncLabels);
     return {sync:syncLabels, ensure:function(){ if(pop.hidden){ open(); } else { render(); place(); } }};
   }
 
@@ -1499,6 +1496,25 @@ html[data-theme="light"] .nav.open{background:rgba(8,10,12,.55)}
         f2.addEventListener('click',function(e){ if(!e.target.closest('.lpop')) c2.ensure(); }); }
     }
   })();
+})();
+</script>
+
+<script>
+(function(){
+  var v=document.getElementById('hero-vid'); if(!v) return;
+  var src=v.getAttribute('data-src'); if(!src) return;
+  var rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(rm) return;
+  function go(){
+    if(!v.dataset.loaded){ v.dataset.loaded='1'; v.src=src; v.load(); }
+    var p=v.play(); if(p&&p.catch) p.catch(function(){});
+  }
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){ for(var i=0;i<es.length;i++){ if(es[i].isIntersecting){ go(); io.disconnect(); break; } } },{threshold:0.2});
+    io.observe(v);
+  } else { go(); }
+  document.addEventListener('visibilitychange',function(){ if(!v.dataset.loaded) return;
+    if(document.hidden){ v.pause(); } else { var p=v.play(); if(p&&p.catch) p.catch(function(){}); } });
 })();
 </script>
 </body>
