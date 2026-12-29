@@ -503,13 +503,11 @@ html:not([data-theme="light"]) .lpop{background:#10161a;color:#fff;border-color:
 @media(max-width:760px){ .lcalpop{width:calc(100vw - 20px)} .lgrids{gap:10px} }
 
 </style>
+<style>video.bg,video.intro-bg{display:block;background:#080a0b}</style>
 </head>
 <body>
 <div class="intro" id="intro">
-  <img class="intro-bg on" src="https://travel-maker-eg.github.io/media/dest6/el-gouna.jpg" alt="">
-  <img class="intro-bg" src="https://travel-maker-eg.github.io/media/dest6/cairo.jpg" alt="">
-  <img class="intro-bg" src="https://travel-maker-eg.github.io/media/areas/alexandria.jpg" alt="">
-  <img class="intro-bg" src="https://travel-maker-eg.github.io/media/dest6/north-coast.jpg" alt="">
+  <video class="intro-bg on" id="hero-vid" data-src="https://travel-maker-eg.github.io/media/video/film.mp4" poster="https://travel-maker-eg.github.io/media/video/film.jpg" muted loop playsinline preload="none" aria-hidden="true" disablepictureinpicture></video>
   <div class="intro-veil"></div>
 
   <header class="intro-nav">
@@ -1918,6 +1916,25 @@ html[data-theme="light"] .nav.open{background:rgba(8,10,12,.55)}
         f2.addEventListener('click',function(e){ if(!e.target.closest('.lpop')) c2.ensure(); }); }
     }
   })();
+})();
+</script>
+
+<script>
+(function(){
+  var v=document.getElementById('hero-vid'); if(!v) return;
+  var src=v.getAttribute('data-src'); if(!src) return;
+  var rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(rm) return;
+  function go(){
+    if(!v.dataset.loaded){ v.dataset.loaded='1'; v.src=src; v.load(); }
+    var p=v.play(); if(p&&p.catch) p.catch(function(){});
+  }
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){ for(var i=0;i<es.length;i++){ if(es[i].isIntersecting){ go(); io.disconnect(); break; } } },{threshold:0.2});
+    io.observe(v);
+  } else { go(); }
+  document.addEventListener('visibilitychange',function(){ if(!v.dataset.loaded) return;
+    if(document.hidden){ v.pause(); } else { var p=v.play(); if(p&&p.catch) p.catch(function(){}); } });
 })();
 </script>
 </body>
